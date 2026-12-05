@@ -1,0 +1,167 @@
+{
+  "device": "cpu",
+  "sentence_transformers": "3.2.1",
+  "torch": "2.5.1",
+  "corpus": "data/knowledge/lab1.jsonl",
+  "dataset": "data/golden/lab1.jsonl",
+  "runs": [
+    {
+      "model": "sentence-transformers/all-MiniLM-L6-v2",
+      "revision": "fa97f6e7cb1a59073dff9e6b13e2715cf7475ac9",
+      "answerable_hits_at_1": 4,
+      "answerable_total": 7,
+      "query_batch_ms": 169,
+      "cases": [
+        {
+          "case": "SM-001",
+          "expected_source": "https://docs.smartmonitor.ru/docs/getting-started/search/",
+          "selected_excerpt": "search-events",
+          "selected_source": "https://docs.smartmonitor.ru/docs/getting-started/search/",
+          "similarity": 0.8027
+        },
+        {
+          "case": "SM-002",
+          "expected_source": "https://docs.smartmonitor.ru/docs/getting-started/search/",
+          "selected_excerpt": "search-events",
+          "selected_source": "https://docs.smartmonitor.ru/docs/getting-started/search/",
+          "similarity": 0.8137
+        },
+        {
+          "case": "SM-003",
+          "expected_source": "https://docs.smartmonitor.ru/docs/getting-started/search/#фильтрация-данных",
+          "selected_excerpt": "search-where",
+          "selected_source": "https://docs.smartmonitor.ru/docs/getting-started/search/#фильтрация-данных",
+          "similarity": 0.6012
+        },
+        {
+          "case": "SM-004",
+          "expected_source": "https://docs.smartmonitor.ru/docs/getting-started/search/#фильтрация-данных",
+          "selected_excerpt": "search-events",
+          "selected_source": "https://docs.smartmonitor.ru/docs/getting-started/search/",
+          "similarity": 0.6693
+        },
+        {
+          "case": "SM-005",
+          "expected_source": "https://docs.smartmonitor.ru/docs/getting-started/visualizations/#визуализация-результатов-поиска",
+          "selected_excerpt": "search-events",
+          "selected_source": "https://docs.smartmonitor.ru/docs/getting-started/search/",
+          "similarity": 0.6608
+        },
+        {
+          "case": "SM-006",
+          "expected_source": "https://docs.smartmonitor.ru/docs/getting-started/visualizations/#работа-с-дашбордами",
+          "selected_excerpt": "search-where",
+          "selected_source": "https://docs.smartmonitor.ru/docs/getting-started/search/#фильтрация-данных",
+          "similarity": 0.6726
+        },
+        {
+          "case": "SM-007",
+          "expected_source": "https://docs.smartmonitor.ru/docs/getting-started/visualizations/#добавление-фильтра",
+          "selected_excerpt": "dashboard-filter",
+          "selected_source": "https://docs.smartmonitor.ru/docs/getting-started/visualizations/#добавление-фильтра",
+          "similarity": 0.6812
+        },
+        {
+          "case": "SM-008",
+          "expected_source": null,
+          "selected_excerpt": "search-events",
+          "selected_source": "https://docs.smartmonitor.ru/docs/getting-started/search/",
+          "similarity": 0.6445
+        },
+        {
+          "case": "SM-009",
+          "expected_source": null,
+          "selected_excerpt": "dashboard-panel",
+          "selected_source": "https://docs.smartmonitor.ru/docs/getting-started/visualizations/#визуализация-результатов-поиска",
+          "similarity": 0.558
+        },
+        {
+          "case": "SM-010",
+          "expected_source": null,
+          "selected_excerpt": "search-events",
+          "selected_source": "https://docs.smartmonitor.ru/docs/getting-started/search/",
+          "similarity": 0.6678
+        }
+      ]
+    },
+    {
+      "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "revision": "8d6b950845285729817bf8e1af1861502c2fed0c",
+      "answerable_hits_at_1": 5,
+      "answerable_total": 7,
+      "query_batch_ms": 142,
+      "cases": [
+        {
+          "case": "SM-001",
+          "expected_source": "https://docs.smartmonitor.ru/docs/getting-started/search/",
+          "selected_excerpt": "search-period",
+          "selected_source": "https://docs.smartmonitor.ru/docs/getting-started/search/",
+          "similarity": 0.5216
+        },
+        {
+          "case": "SM-002",
+          "expected_source": "https://docs.smartmonitor.ru/docs/getting-started/search/",
+          "selected_excerpt": "search-events",
+          "selected_source": "https://docs.smartmonitor.ru/docs/getting-started/search/",
+          "similarity": 0.6144
+        },
+        {
+          "case": "SM-003",
+          "expected_source": "https://docs.smartmonitor.ru/docs/getting-started/search/#фильтрация-данных",
+          "selected_excerpt": "search-events",
+          "selected_source": "https://docs.smartmonitor.ru/docs/getting-started/search/",
+          "similarity": 0.4697
+        },
+        {
+          "case": "SM-004",
+          "expected_source": "https://docs.smartmonitor.ru/docs/getting-started/search/#фильтрация-данных",
+          "selected_excerpt": "search-where",
+          "selected_source": "https://docs.smartmonitor.ru/docs/getting-started/search/#фильтрация-данных",
+          "similarity": 0.5849
+        },
+        {
+          "case": "SM-005",
+          "expected_source": "https://docs.smartmonitor.ru/docs/getting-started/visualizations/#визуализация-результатов-поиска",
+          "selected_excerpt": "dashboard-panel",
+          "selected_source": "https://docs.smartmonitor.ru/docs/getting-started/visualizations/#визуализация-результатов-поиска",
+          "similarity": 0.5258
+        },
+        {
+          "case": "SM-006",
+          "expected_source": "https://docs.smartmonitor.ru/docs/getting-started/visualizations/#работа-с-дашбордами",
+          "selected_excerpt": "dashboard-period",
+          "selected_source": "https://docs.smartmonitor.ru/docs/getting-started/visualizations/#работа-с-дашбордами",
+          "similarity": 0.5632
+        },
+        {
+          "case": "SM-007",
+          "expected_source": "https://docs.smartmonitor.ru/docs/getting-started/visualizations/#добавление-фильтра",
+          "selected_excerpt": "dashboard-period",
+          "selected_source": "https://docs.smartmonitor.ru/docs/getting-started/visualizations/#работа-с-дашбордами",
+          "similarity": 0.668
+        },
+        {
+          "case": "SM-008",
+          "expected_source": null,
+          "selected_excerpt": "dashboard-period",
+          "selected_source": "https://docs.smartmonitor.ru/docs/getting-started/visualizations/#работа-с-дашбордами",
+          "similarity": 0.1499
+        },
+        {
+          "case": "SM-009",
+          "expected_source": null,
+          "selected_excerpt": "dashboard-period",
+          "selected_source": "https://docs.smartmonitor.ru/docs/getting-started/visualizations/#работа-с-дашбордами",
+          "similarity": 0.2369
+        },
+        {
+          "case": "SM-010",
+          "expected_source": null,
+          "selected_excerpt": "dashboard-period",
+          "selected_source": "https://docs.smartmonitor.ru/docs/getting-started/visualizations/#работа-с-дашбордами",
+          "similarity": 0.243
+        }
+      ]
+    }
+  ]
+}

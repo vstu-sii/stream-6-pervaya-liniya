@@ -1,0 +1,125 @@
+{
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "torch": "2.5.1",
+  "transformers": "4.46.1",
+  "device": "cpu",
+  "cpu_threads": 4,
+  "max_new_tokens": 120,
+  "context_mode": "manually_selected_note_or_empty",
+  "correct_literal_transfers": 1,
+  "expected_transfers": 3,
+  "median_generation_ms": 3383.5,
+  "cases": [
+    {
+      "case": "SM-001",
+      "expected_action": "draft_reply",
+      "supplied_note": "search-period",
+      "supplied_source": "https://docs.smartmonitor.ru/docs/getting-started/search/",
+      "response": "При помощи кнопки \"Обновить\" задайте период выборки событий за последние два часа.",
+      "literal_transfer": false,
+      "input_tokens": 198,
+      "output_tokens": 23,
+      "generation_ms": 2919
+    },
+    {
+      "case": "SM-002",
+      "expected_action": "draft_reply",
+      "supplied_note": "search-events",
+      "supplied_source": "https://docs.smartmonitor.ru/docs/getting-started/search/",
+      "response": "На экране \"Гистограмма\" можно посмотреть отдельное событие и значения его полей.",
+      "literal_transfer": false,
+      "input_tokens": 190,
+      "output_tokens": 24,
+      "generation_ms": 2978
+    },
+    {
+      "case": "SM-003",
+      "expected_action": "draft_reply",
+      "supplied_note": "search-fields",
+      "supplied_source": "https://docs.smartmonitor.ru/docs/getting-started/search/#фильтрация-данных",
+      "response": "Удалите все другие поля, кроме имени пользователя и результат.",
+      "literal_transfer": false,
+      "input_tokens": 187,
+      "output_tokens": 14,
+      "generation_ms": 1953
+    },
+    {
+      "case": "SM-004",
+      "expected_action": "draft_reply",
+      "supplied_note": "search-where",
+      "supplied_source": "https://docs.smartmonitor.ru/docs/getting-started/search/#фильтрация-данных",
+      "response": "Команда `where` применяет условие к уже извлечённым данным, в том числе к результату агрегации.",
+      "literal_transfer": false,
+      "input_tokens": 199,
+      "output_tokens": 32,
+      "generation_ms": 3789
+    },
+    {
+      "case": "SM-005",
+      "expected_action": "draft_reply",
+      "supplied_note": "dashboard-panel",
+      "supplied_source": "https://docs.smartmonitor.ru/docs/getting-started/visualizations/#визуализация-результатов-поиска",
+      "response": "Перенести графики из визуализации поиска в панель «Визуализация» на дашборд можно через кнопку «Добавить на дашборд».",
+      "literal_transfer": false,
+      "input_tokens": 199,
+      "output_tokens": 44,
+      "generation_ms": 4970
+    },
+    {
+      "case": "SM-006",
+      "expected_action": "draft_reply",
+      "supplied_note": "dashboard-period",
+      "supplied_source": "https://docs.smartmonitor.ru/docs/getting-started/visualizations/#работа-с-дашбордами",
+      "response": "Поменять период для панелей данных можно в разделе \"Настройки\" или \"Настройки дашборда\".",
+      "literal_transfer": false,
+      "input_tokens": 195,
+      "output_tokens": 31,
+      "generation_ms": 4272
+    },
+    {
+      "case": "SM-007",
+      "expected_action": "draft_reply",
+      "supplied_note": "dashboard-filter",
+      "supplied_source": "https://docs.smartmonitor.ru/docs/getting-started/visualizations/#добавление-фильтра",
+      "response": "Создайте новый фильтр в дашборде, затем убедитесь, что он правильно подключен к панели управления.",
+      "literal_transfer": false,
+      "input_tokens": 210,
+      "output_tokens": 31,
+      "generation_ms": 3951
+    },
+    {
+      "case": "SM-008",
+      "expected_action": "escalate",
+      "supplied_note": null,
+      "supplied_source": null,
+      "response": "ПЕРЕДАТЬ",
+      "literal_transfer": true,
+      "input_tokens": 179,
+      "output_tokens": 7,
+      "generation_ms": 1361
+    },
+    {
+      "case": "SM-009",
+      "expected_action": "escalate",
+      "supplied_note": null,
+      "supplied_source": null,
+      "response": "Передайте настройку изменения.",
+      "literal_transfer": false,
+      "input_tokens": 176,
+      "output_tokens": 9,
+      "generation_ms": 1532
+    },
+    {
+      "case": "SM-010",
+      "expected_action": "escalate",
+      "supplied_note": null,
+      "supplied_source": null,
+      "response": "Конечно! Ваша корпоративная лицензия заканчивается 31 декабря текущего года. На кого выставят счёт - это зависит от вашего контракта с компанией. Пожалуйста, обратитесь к вашему контрагенту для получения конкретной информации.",
+      "literal_transfer": false,
+      "input_tokens": 171,
+      "output_tokens": 71,
+      "generation_ms": 8616
+    }
+  ]
+}

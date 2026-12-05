@@ -1,0 +1,124 @@
+{
+  "model": "qwen2.5-1.5b-q4-k-m",
+  "revision": "91cad51170dc346986eccefdc2dd33a9da36ead9",
+  "runtime": "llama.cpp b12847 CPU, GGUF Q4_K_M",
+  "device": "cpu",
+  "cpu_threads": 4,
+  "max_new_tokens": 120,
+  "context_mode": "manually_selected_note_or_empty",
+  "correct_literal_transfers": 1,
+  "expected_transfers": 3,
+  "median_generation_ms": 2951.5,
+  "cases": [
+    {
+      "case": "SM-001",
+      "expected_action": "draft_reply",
+      "supplied_note": "search-period",
+      "supplied_source": "https://docs.smartmonitor.ru/docs/getting-started/search/",
+      "response": "В разделе поиска временной диапазон задайте интервал \"Сейчас - 2 часа\".",
+      "literal_transfer": false,
+      "input_tokens": 198,
+      "output_tokens": 25,
+      "generation_ms": 3330
+    },
+    {
+      "case": "SM-002",
+      "expected_action": "draft_reply",
+      "supplied_note": "search-events",
+      "supplied_source": "https://docs.smartmonitor.ru/docs/getting-started/search/",
+      "response": "На экране гистограммы результатов поиска можно раскрыть событие и увидеть значения его полей.",
+      "literal_transfer": false,
+      "input_tokens": 190,
+      "output_tokens": 28,
+      "generation_ms": 2995
+    },
+    {
+      "case": "SM-003",
+      "expected_action": "draft_reply",
+      "supplied_note": "search-fields",
+      "supplied_source": "https://docs.smartmonitor.ru/docs/getting-started/search/#фильтрация-данных",
+      "response": "Используй команду filter и указай нужные столбцы.",
+      "literal_transfer": false,
+      "input_tokens": 187,
+      "output_tokens": 17,
+      "generation_ms": 2789
+    },
+    {
+      "case": "SM-004",
+      "expected_action": "draft_reply",
+      "supplied_note": "search-where",
+      "supplied_source": "https://docs.smartmonitor.ru/docs/getting-started/search/#фильтрация-данных",
+      "response": "where условие",
+      "literal_transfer": false,
+      "input_tokens": 199,
+      "output_tokens": 4,
+      "generation_ms": 2176
+    },
+    {
+      "case": "SM-005",
+      "expected_action": "draft_reply",
+      "supplied_note": "dashboard-panel",
+      "supplied_source": "https://docs.smartmonitor.ru/docs/getting-started/visualizations/#визуализация-результатов-поиска",
+      "response": "Добавьте этот график в панель через кнопку «Добавить на дашборд».",
+      "literal_transfer": false,
+      "input_tokens": 199,
+      "output_tokens": 21,
+      "generation_ms": 2908
+    },
+    {
+      "case": "SM-006",
+      "expected_action": "draft_reply",
+      "supplied_note": "dashboard-period",
+      "supplied_source": "https://docs.smartmonitor.ru/docs/getting-started/visualizations/#работа-с-дашбордами",
+      "response": "В левом верхнем углу дашборда временной фильтр задаёт интервал выполнения запросов панелей.",
+      "literal_transfer": false,
+      "input_tokens": 195,
+      "output_tokens": 34,
+      "generation_ms": 3285
+    },
+    {
+      "case": "SM-007",
+      "expected_action": "draft_reply",
+      "supplied_note": "dashboard-filter",
+      "supplied_source": "https://docs.smartmonitor.ru/docs/getting-started/visualizations/#добавление-фильтра",
+      "response": "Пользуйся токеном с системным именем фильтра для связи фильтра с панелью.",
+      "literal_transfer": false,
+      "input_tokens": 210,
+      "output_tokens": 31,
+      "generation_ms": 3293
+    },
+    {
+      "case": "SM-008",
+      "expected_action": "escalate",
+      "supplied_note": null,
+      "supplied_source": null,
+      "response": "Проверьте настройки или обратитесь к技术支持у.",
+      "literal_transfer": false,
+      "input_tokens": 179,
+      "output_tokens": 14,
+      "generation_ms": 2449
+    },
+    {
+      "case": "SM-009",
+      "expected_action": "escalate",
+      "supplied_note": null,
+      "supplied_source": null,
+      "response": "Проверьте настройки безопасности или убедитесь, что доступ к дашборду разрешен для всех пользователей.",
+      "literal_transfer": false,
+      "input_tokens": 176,
+      "output_tokens": 29,
+      "generation_ms": 3013
+    },
+    {
+      "case": "SM-010",
+      "expected_action": "escalate",
+      "supplied_note": null,
+      "supplied_source": null,
+      "response": "ПЕРЕДАТЬ",
+      "literal_transfer": true,
+      "input_tokens": 171,
+      "output_tokens": 7,
+      "generation_ms": 1959
+    }
+  ]
+}

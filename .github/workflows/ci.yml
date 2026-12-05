@@ -1,0 +1,24 @@
+name: Lab checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  lab1:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: python scripts/check_course_files.py
+      - run: python -m unittest discover -s tests
+      - run: docker compose up --build --wait --wait-timeout 60
+      - run: curl --fail --silent --show-error http://127.0.0.1:8000/health
+      - if: always()
+        run: docker compose down
