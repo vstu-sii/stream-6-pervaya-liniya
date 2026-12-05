@@ -23,6 +23,13 @@ docker compose -f compose.dev.yml up --build --wait
 
 ## Публичная заглушка
 
-Публичный адрес пока не назначен. Для развёртывания на Render создайте веб-сервис из публичного учебного репозитория `https://github.com/vstu-sii/stream-6-pervaya-liniya`. Используйте ветку `lab1-solo-initiation`, среду Docker, `Dockerfile` в корне и тариф Free. Задайте переменную `PORT=8000` и путь проверки состояния `/health`. [Настройки веб-сервиса Render](https://render.com/docs/web-services)
+Заглушка развёрнута на Render из коммита `8d39a2c` ветки `lab1-solo-initiation`. В настройках сервиса выбраны источник Public Git Repository, среда Docker, корневой `Dockerfile` и тариф Free. Render направляет запросы на `PORT=8000` и проверяет состояние по `/health`. При изменении кода приложения нужно запустить новый деплой вручную. [Настройки веб-сервиса Render](https://render.com/docs/web-services) · [Первый деплой](https://dashboard.render.com/web/srv-dc9vg13rjlhs738b8tpg/deploys/dep-dc9vg1jrjlhs738b8uu0)
 
-После развёртывания откройте выданный HTTPS-адрес без авторизации. На главной должна появиться страница «Первая линия», а `/health` должен вернуть HTTP 200 и `{"status":"ok"}`. Запишите проверенный адрес в README. После простоя бесплатный сервис может запускаться около минуты. [Ограничения тарифа Free](https://render.com/docs/free#spinning-down-on-idle)
+5 декабря 2026 года оба адреса проверили внешними HTTPS-запросами без авторизации.
+
+| Адрес | Фактический результат |
+|---|---|
+| [Публичная страница](https://stream-6-pervaya-liniya.onrender.com/) | HTTP 200, заголовок «Первая линия» |
+| [Проверка состояния](https://stream-6-pervaya-liniya.onrender.com/health) | HTTP 200, ответ `{"status":"ok"}` |
+
+После простоя бесплатный сервис может запускаться около минуты. [Ограничения тарифа Free](https://render.com/docs/free#spinning-down-on-idle)

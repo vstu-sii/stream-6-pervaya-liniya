@@ -13,6 +13,7 @@
 
 ## Лабораторная № 1
 
+- [Публичная заглушка «Первая линия»](https://stream-6-pervaya-liniya.onrender.com/)
 - [Рабочий список материалов к сдаче](course/lab1.md)
 - [Черновик требований и замеров](docs/prd.md)
 - [План эталонного набора](docs/quality/golden-dataset-plan.md)
@@ -35,4 +36,4 @@ python -m unittest discover -s tests
 
 ## Сдача лабораторной
 
-Ветка `lab1-solo-initiation` содержит материалы первой лабораторной по всем четырём ролям. В PR в `main` укажи артефакты и команды для проверки по [шаблону](course/pr-template.md). Публичный адрес заглушки добавь после развёртывания. После проверки CI отправь ссылку на PR в [карточку работы № 1](https://disputa.ru/app/works/1). [Правила одиночной сдачи](https://disputa.ru/docs/student/submit)
+Ветка `lab1-solo-initiation` содержит материалы первой лабораторной по всем четырём ролям. Артефакты и команды для проверки собраны в [PR № 1](https://github.com/vstu-sii/stream-6-pervaya-liniya/pull/1). После просмотра материалов и проверки CI ссылку на PR можно отправить в [карточку работы № 1](https://disputa.ru/app/works/1). [Правила одиночной сдачи](https://disputa.ru/docs/student/submit)
