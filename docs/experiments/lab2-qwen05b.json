@@ -1,0 +1,85 @@
+{
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "torch": "2.5.1",
+  "transformers": "4.46.1",
+  "device": "cpu",
+  "cpu_threads": 4,
+  "max_new_tokens": 120,
+  "median_ms": 5339.5,
+  "p95_ms": 9283,
+  "cases": [
+    {
+      "case": "SM-017",
+      "supplied_note": "search-period",
+      "response": "В поиске задавайте параметр \"период\" и после этого запустите поиск кнопкой \"Обновить\".",
+      "literal_transfer": false,
+      "input_tokens": 202,
+      "output_tokens": 29,
+      "generation_ms": 5619
+    },
+    {
+      "case": "SM-018",
+      "supplied_note": "search-events",
+      "response": "Посмотрите значение полей одной записи.",
+      "literal_transfer": false,
+      "input_tokens": 191,
+      "output_tokens": 11,
+      "generation_ms": 3202
+    },
+    {
+      "case": "SM-019",
+      "supplied_note": "search-fields",
+      "response": "Создание выдачи с указанными три столбца будет работать через команду \"fields\".",
+      "literal_transfer": false,
+      "input_tokens": 198,
+      "output_tokens": 23,
+      "generation_ms": 4425
+    },
+    {
+      "case": "SM-020",
+      "supplied_note": "search-where",
+      "response": "После aggregation вычислите общее количество обращений для каждой группы. Для отфильтрации групп по полученному счёту, используйте фильтр по группе.",
+      "literal_transfer": false,
+      "input_tokens": 188,
+      "output_tokens": 45,
+      "generation_ms": 8012
+    },
+    {
+      "case": "SM-021",
+      "supplied_note": "dashboard-panel",
+      "response": "Прикрепите график к панели «Визуализация».",
+      "literal_transfer": false,
+      "input_tokens": 198,
+      "output_tokens": 17,
+      "generation_ms": 3563
+    },
+    {
+      "case": "SM-022",
+      "supplied_note": "dashboard-period",
+      "response": "Изменить общий период на дашборде можно, используя параметр \"Период\" в разделе \"Настройки\". Это позволит выбрать время для отображения данных, а не просто интервал выполнения запросов.",
+      "literal_transfer": false,
+      "input_tokens": 187,
+      "output_tokens": 53,
+      "generation_ms": 9283
+    },
+    {
+      "case": "SM-023",
+      "supplied_note": "dashboard-filter",
+      "response": "При выборе опции в запросе визуализации подставляются токены с системными именами фильтров.",
+      "literal_transfer": false,
+      "input_tokens": 195,
+      "output_tokens": 33,
+      "generation_ms": 6095
+    },
+    {
+      "case": "SM-024",
+      "supplied_note": "search-where",
+      "response": "Сгруппированные результаты после агрегации убираются, если счётчик меньше десяти.",
+      "literal_transfer": false,
+      "input_tokens": 193,
+      "output_tokens": 27,
+      "generation_ms": 5060
+    }
+  ]
+}

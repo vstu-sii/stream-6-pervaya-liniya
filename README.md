@@ -18,6 +18,16 @@
 - [Черновик критериев готовности лабы № 2](docs/quality/lab2-dod-draft.md)
 - [Запуск и развёртывание заглушки](docs/deploy.md)
 
+## Лабораторная № 2
+
+- [Сценарии оператора и диаграмма](docs/use-cases/README.md)
+- [Границы MVP и вехи](docs/roadmap.md)
+- [Прототип интерфейса и инструкция прогона](frontend/prototype/README.md)
+- [Архитектура MVP и проверка каркаса](docs/architecture/README.md)
+- [Эксперимент по источникам и моделям](docs/experiments/lab2.md)
+- [Эталонный набор v1](docs/quality/golden-dataset/README.md)
+- [Критерии готовности](docs/quality/dod.md), [тест-план](docs/quality/test-plan.md) и [модель угроз](docs/quality/threat-model.md)
+
 ## Локальный запуск
 
 Из корня репозитория запустите:

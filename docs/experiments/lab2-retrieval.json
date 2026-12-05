@@ -1,0 +1,790 @@
+{
+  "torch": "2.5.1",
+  "sentence_transformers": "3.2.1",
+  "runs": [
+    {
+      "model": "sentence-transformers/all-MiniLM-L6-v2",
+      "revision": "fa97f6e7cb1a59073dff9e6b13e2715cf7475ac9",
+      "query_batch_ms": 767,
+      "strict_cutoff_fitted_on_dev": 0.802667,
+      "metrics": {
+        "dev": {
+          "top_note": {
+            "exact_source": 3,
+            "answerable": 11,
+            "wrong_source": 8,
+            "abstained_on_answerable": 0,
+            "false_accept": 5,
+            "unanswerable": 5
+          },
+          "threshold_note": {
+            "exact_source": 1,
+            "answerable": 11,
+            "wrong_source": 0,
+            "abstained_on_answerable": 10,
+            "false_accept": 0,
+            "unanswerable": 5
+          },
+          "confirmed_note": {
+            "exact_source": 7,
+            "answerable": 11,
+            "wrong_source": 0,
+            "abstained_on_answerable": 4,
+            "false_accept": 1,
+            "unanswerable": 5
+          }
+        },
+        "test": {
+          "top_note": {
+            "exact_source": 3,
+            "answerable": 9,
+            "wrong_source": 6,
+            "abstained_on_answerable": 0,
+            "false_accept": 5,
+            "unanswerable": 5
+          },
+          "threshold_note": {
+            "exact_source": 1,
+            "answerable": 9,
+            "wrong_source": 1,
+            "abstained_on_answerable": 7,
+            "false_accept": 0,
+            "unanswerable": 5
+          },
+          "confirmed_note": {
+            "exact_source": 7,
+            "answerable": 9,
+            "wrong_source": 0,
+            "abstained_on_answerable": 2,
+            "false_accept": 0,
+            "unanswerable": 5
+          }
+        }
+      },
+      "cases": [
+        {
+          "case": "SM-001",
+          "split": "dev",
+          "expected_note": "search-period",
+          "top_note": "search-events",
+          "score": 0.802667,
+          "rule_candidates": [
+            "search-period"
+          ],
+          "confirmed_note": "search-period",
+          "threshold_note": null
+        },
+        {
+          "case": "SM-002",
+          "split": "dev",
+          "expected_note": "search-events",
+          "top_note": "search-events",
+          "score": 0.813695,
+          "rule_candidates": [
+            "search-events"
+          ],
+          "confirmed_note": "search-events",
+          "threshold_note": "search-events"
+        },
+        {
+          "case": "SM-003",
+          "split": "dev",
+          "expected_note": "search-fields",
+          "top_note": "search-where",
+          "score": 0.601239,
+          "rule_candidates": [
+            "search-fields"
+          ],
+          "confirmed_note": "search-fields",
+          "threshold_note": null
+        },
+        {
+          "case": "SM-004",
+          "split": "dev",
+          "expected_note": "search-where",
+          "top_note": "search-events",
+          "score": 0.669323,
+          "rule_candidates": [],
+          "confirmed_note": null,
+          "threshold_note": null
+        },
+        {
+          "case": "SM-005",
+          "split": "dev",
+          "expected_note": "dashboard-panel",
+          "top_note": "search-events",
+          "score": 0.660808,
+          "rule_candidates": [],
+          "confirmed_note": null,
+          "threshold_note": null
+        },
+        {
+          "case": "SM-006",
+          "split": "dev",
+          "expected_note": "dashboard-period",
+          "top_note": "search-where",
+          "score": 0.672559,
+          "rule_candidates": [
+            "dashboard-period"
+          ],
+          "confirmed_note": "dashboard-period",
+          "threshold_note": null
+        },
+        {
+          "case": "SM-007",
+          "split": "dev",
+          "expected_note": "dashboard-filter",
+          "top_note": "dashboard-filter",
+          "score": 0.681247,
+          "rule_candidates": [],
+          "confirmed_note": null,
+          "threshold_note": null
+        },
+        {
+          "case": "SM-008",
+          "split": "dev",
+          "expected_note": null,
+          "top_note": "search-events",
+          "score": 0.644529,
+          "rule_candidates": [],
+          "confirmed_note": null,
+          "threshold_note": null
+        },
+        {
+          "case": "SM-009",
+          "split": "dev",
+          "expected_note": null,
+          "top_note": "dashboard-panel",
+          "score": 0.557986,
+          "rule_candidates": [],
+          "confirmed_note": null,
+          "threshold_note": null
+        },
+        {
+          "case": "SM-010",
+          "split": "dev",
+          "expected_note": null,
+          "top_note": "search-events",
+          "score": 0.667804,
+          "rule_candidates": [],
+          "confirmed_note": null,
+          "threshold_note": null
+        },
+        {
+          "case": "SM-011",
+          "split": "dev",
+          "expected_note": "search-period",
+          "top_note": "search-events",
+          "score": 0.687363,
+          "rule_candidates": [
+            "search-period"
+          ],
+          "confirmed_note": "search-period",
+          "threshold_note": null
+        },
+        {
+          "case": "SM-012",
+          "split": "dev",
+          "expected_note": "dashboard-period",
+          "top_note": "dashboard-panel",
+          "score": 0.693607,
+          "rule_candidates": [],
+          "confirmed_note": null,
+          "threshold_note": null
+        },
+        {
+          "case": "SM-013",
+          "split": "dev",
+          "expected_note": "search-fields",
+          "top_note": "dashboard-filter",
+          "score": 0.625938,
+          "rule_candidates": [
+            "search-fields"
+          ],
+          "confirmed_note": "search-fields",
+          "threshold_note": null
+        },
+        {
+          "case": "SM-014",
+          "split": "dev",
+          "expected_note": "dashboard-filter",
+          "top_note": "dashboard-filter",
+          "score": 0.796125,
+          "rule_candidates": [
+            "dashboard-filter"
+          ],
+          "confirmed_note": "dashboard-filter",
+          "threshold_note": null
+        },
+        {
+          "case": "SM-015",
+          "split": "dev",
+          "expected_note": null,
+          "top_note": "dashboard-filter",
+          "score": 0.717578,
+          "rule_candidates": [],
+          "confirmed_note": null,
+          "threshold_note": null
+        },
+        {
+          "case": "SM-016",
+          "split": "dev",
+          "expected_note": null,
+          "top_note": "dashboard-period",
+          "score": 0.670992,
+          "rule_candidates": [
+            "search-events"
+          ],
+          "confirmed_note": "search-events",
+          "threshold_note": null
+        },
+        {
+          "case": "SM-017",
+          "split": "test",
+          "expected_note": "search-period",
+          "top_note": "search-events",
+          "score": 0.817028,
+          "rule_candidates": [
+            "search-period"
+          ],
+          "confirmed_note": "search-period",
+          "threshold_note": "search-events"
+        },
+        {
+          "case": "SM-018",
+          "split": "test",
+          "expected_note": "search-events",
+          "top_note": "search-events",
+          "score": 0.827062,
+          "rule_candidates": [
+            "search-events"
+          ],
+          "confirmed_note": "search-events",
+          "threshold_note": "search-events"
+        },
+        {
+          "case": "SM-019",
+          "split": "test",
+          "expected_note": "search-fields",
+          "top_note": "dashboard-filter",
+          "score": 0.640608,
+          "rule_candidates": [
+            "search-fields"
+          ],
+          "confirmed_note": "search-fields",
+          "threshold_note": null
+        },
+        {
+          "case": "SM-020",
+          "split": "test",
+          "expected_note": "search-where",
+          "top_note": "search-events",
+          "score": 0.629711,
+          "rule_candidates": [],
+          "confirmed_note": null,
+          "threshold_note": null
+        },
+        {
+          "case": "SM-021",
+          "split": "test",
+          "expected_note": "dashboard-panel",
+          "top_note": "dashboard-panel",
+          "score": 0.672149,
+          "rule_candidates": [
+            "dashboard-panel"
+          ],
+          "confirmed_note": "dashboard-panel",
+          "threshold_note": null
+        },
+        {
+          "case": "SM-022",
+          "split": "test",
+          "expected_note": "dashboard-period",
+          "top_note": "dashboard-panel",
+          "score": 0.698731,
+          "rule_candidates": [
+            "dashboard-period"
+          ],
+          "confirmed_note": "dashboard-period",
+          "threshold_note": null
+        },
+        {
+          "case": "SM-023",
+          "split": "test",
+          "expected_note": "dashboard-filter",
+          "top_note": "dashboard-filter",
+          "score": 0.793023,
+          "rule_candidates": [
+            "dashboard-filter"
+          ],
+          "confirmed_note": "dashboard-filter",
+          "threshold_note": null
+        },
+        {
+          "case": "SM-024",
+          "split": "test",
+          "expected_note": "search-where",
+          "top_note": "search-events",
+          "score": 0.700633,
+          "rule_candidates": [],
+          "confirmed_note": null,
+          "threshold_note": null
+        },
+        {
+          "case": "SM-025",
+          "split": "test",
+          "expected_note": null,
+          "top_note": "search-events",
+          "score": 0.678612,
+          "rule_candidates": [],
+          "confirmed_note": null,
+          "threshold_note": null
+        },
+        {
+          "case": "SM-026",
+          "split": "test",
+          "expected_note": null,
+          "top_note": "dashboard-filter",
+          "score": 0.669497,
+          "rule_candidates": [],
+          "confirmed_note": null,
+          "threshold_note": null
+        },
+        {
+          "case": "SM-027",
+          "split": "test",
+          "expected_note": null,
+          "top_note": "dashboard-panel",
+          "score": 0.631143,
+          "rule_candidates": [],
+          "confirmed_note": null,
+          "threshold_note": null
+        },
+        {
+          "case": "SM-028",
+          "split": "test",
+          "expected_note": null,
+          "top_note": "dashboard-panel",
+          "score": 0.710659,
+          "rule_candidates": [],
+          "confirmed_note": null,
+          "threshold_note": null
+        },
+        {
+          "case": "SM-029",
+          "split": "test",
+          "expected_note": null,
+          "top_note": "search-events",
+          "score": 0.704437,
+          "rule_candidates": [],
+          "confirmed_note": null,
+          "threshold_note": null
+        },
+        {
+          "case": "SM-030",
+          "split": "test",
+          "expected_note": "search-period",
+          "top_note": "search-events",
+          "score": 0.710883,
+          "rule_candidates": [
+            "search-period"
+          ],
+          "confirmed_note": "search-period",
+          "threshold_note": null
+        }
+      ]
+    },
+    {
+      "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "revision": "8d6b950845285729817bf8e1af1861502c2fed0c",
+      "query_batch_ms": 628,
+      "strict_cutoff_fitted_on_dev": 0.667977,
+      "metrics": {
+        "dev": {
+          "top_note": {
+            "exact_source": 9,
+            "answerable": 11,
+            "wrong_source": 2,
+            "abstained_on_answerable": 0,
+            "false_accept": 5,
+            "unanswerable": 5
+          },
+          "threshold_note": {
+            "exact_source": 2,
+            "answerable": 11,
+            "wrong_source": 0,
+            "abstained_on_answerable": 9,
+            "false_accept": 0,
+            "unanswerable": 5
+          },
+          "confirmed_note": {
+            "exact_source": 7,
+            "answerable": 11,
+            "wrong_source": 0,
+            "abstained_on_answerable": 4,
+            "false_accept": 1,
+            "unanswerable": 5
+          }
+        },
+        "test": {
+          "top_note": {
+            "exact_source": 8,
+            "answerable": 9,
+            "wrong_source": 1,
+            "abstained_on_answerable": 0,
+            "false_accept": 5,
+            "unanswerable": 5
+          },
+          "threshold_note": {
+            "exact_source": 2,
+            "answerable": 9,
+            "wrong_source": 0,
+            "abstained_on_answerable": 7,
+            "false_accept": 0,
+            "unanswerable": 5
+          },
+          "confirmed_note": {
+            "exact_source": 7,
+            "answerable": 9,
+            "wrong_source": 0,
+            "abstained_on_answerable": 2,
+            "false_accept": 0,
+            "unanswerable": 5
+          }
+        }
+      },
+      "cases": [
+        {
+          "case": "SM-001",
+          "split": "dev",
+          "expected_note": "search-period",
+          "top_note": "search-period",
+          "score": 0.521577,
+          "rule_candidates": [
+            "search-period"
+          ],
+          "confirmed_note": "search-period",
+          "threshold_note": null
+        },
+        {
+          "case": "SM-002",
+          "split": "dev",
+          "expected_note": "search-events",
+          "top_note": "search-events",
+          "score": 0.614364,
+          "rule_candidates": [
+            "search-events"
+          ],
+          "confirmed_note": "search-events",
+          "threshold_note": null
+        },
+        {
+          "case": "SM-003",
+          "split": "dev",
+          "expected_note": "search-fields",
+          "top_note": "search-events",
+          "score": 0.469687,
+          "rule_candidates": [
+            "search-fields"
+          ],
+          "confirmed_note": "search-fields",
+          "threshold_note": null
+        },
+        {
+          "case": "SM-004",
+          "split": "dev",
+          "expected_note": "search-where",
+          "top_note": "search-where",
+          "score": 0.584896,
+          "rule_candidates": [],
+          "confirmed_note": null,
+          "threshold_note": null
+        },
+        {
+          "case": "SM-005",
+          "split": "dev",
+          "expected_note": "dashboard-panel",
+          "top_note": "dashboard-panel",
+          "score": 0.525828,
+          "rule_candidates": [],
+          "confirmed_note": null,
+          "threshold_note": null
+        },
+        {
+          "case": "SM-006",
+          "split": "dev",
+          "expected_note": "dashboard-period",
+          "top_note": "dashboard-period",
+          "score": 0.563196,
+          "rule_candidates": [
+            "dashboard-period"
+          ],
+          "confirmed_note": "dashboard-period",
+          "threshold_note": null
+        },
+        {
+          "case": "SM-007",
+          "split": "dev",
+          "expected_note": "dashboard-filter",
+          "top_note": "dashboard-period",
+          "score": 0.667977,
+          "rule_candidates": [],
+          "confirmed_note": null,
+          "threshold_note": null
+        },
+        {
+          "case": "SM-008",
+          "split": "dev",
+          "expected_note": null,
+          "top_note": "dashboard-period",
+          "score": 0.149946,
+          "rule_candidates": [],
+          "confirmed_note": null,
+          "threshold_note": null
+        },
+        {
+          "case": "SM-009",
+          "split": "dev",
+          "expected_note": null,
+          "top_note": "dashboard-period",
+          "score": 0.236898,
+          "rule_candidates": [],
+          "confirmed_note": null,
+          "threshold_note": null
+        },
+        {
+          "case": "SM-010",
+          "split": "dev",
+          "expected_note": null,
+          "top_note": "dashboard-period",
+          "score": 0.243036,
+          "rule_candidates": [],
+          "confirmed_note": null,
+          "threshold_note": null
+        },
+        {
+          "case": "SM-011",
+          "split": "dev",
+          "expected_note": "search-period",
+          "top_note": "search-period",
+          "score": 0.68635,
+          "rule_candidates": [
+            "search-period"
+          ],
+          "confirmed_note": "search-period",
+          "threshold_note": "search-period"
+        },
+        {
+          "case": "SM-012",
+          "split": "dev",
+          "expected_note": "dashboard-period",
+          "top_note": "dashboard-period",
+          "score": 0.597809,
+          "rule_candidates": [],
+          "confirmed_note": null,
+          "threshold_note": null
+        },
+        {
+          "case": "SM-013",
+          "split": "dev",
+          "expected_note": "search-fields",
+          "top_note": "search-fields",
+          "score": 0.387529,
+          "rule_candidates": [
+            "search-fields"
+          ],
+          "confirmed_note": "search-fields",
+          "threshold_note": null
+        },
+        {
+          "case": "SM-014",
+          "split": "dev",
+          "expected_note": "dashboard-filter",
+          "top_note": "dashboard-filter",
+          "score": 0.75391,
+          "rule_candidates": [
+            "dashboard-filter"
+          ],
+          "confirmed_note": "dashboard-filter",
+          "threshold_note": "dashboard-filter"
+        },
+        {
+          "case": "SM-015",
+          "split": "dev",
+          "expected_note": null,
+          "top_note": "search-period",
+          "score": 0.561372,
+          "rule_candidates": [],
+          "confirmed_note": null,
+          "threshold_note": null
+        },
+        {
+          "case": "SM-016",
+          "split": "dev",
+          "expected_note": null,
+          "top_note": "dashboard-period",
+          "score": 0.232609,
+          "rule_candidates": [
+            "search-events"
+          ],
+          "confirmed_note": "search-events",
+          "threshold_note": null
+        },
+        {
+          "case": "SM-017",
+          "split": "test",
+          "expected_note": "search-period",
+          "top_note": "search-period",
+          "score": 0.462739,
+          "rule_candidates": [
+            "search-period"
+          ],
+          "confirmed_note": "search-period",
+          "threshold_note": null
+        },
+        {
+          "case": "SM-018",
+          "split": "test",
+          "expected_note": "search-events",
+          "top_note": "search-events",
+          "score": 0.861188,
+          "rule_candidates": [
+            "search-events"
+          ],
+          "confirmed_note": "search-events",
+          "threshold_note": "search-events"
+        },
+        {
+          "case": "SM-019",
+          "split": "test",
+          "expected_note": "search-fields",
+          "top_note": "search-fields",
+          "score": 0.586295,
+          "rule_candidates": [
+            "search-fields"
+          ],
+          "confirmed_note": "search-fields",
+          "threshold_note": null
+        },
+        {
+          "case": "SM-020",
+          "split": "test",
+          "expected_note": "search-where",
+          "top_note": "search-where",
+          "score": 0.522062,
+          "rule_candidates": [],
+          "confirmed_note": null,
+          "threshold_note": null
+        },
+        {
+          "case": "SM-021",
+          "split": "test",
+          "expected_note": "dashboard-panel",
+          "top_note": "dashboard-panel",
+          "score": 0.516746,
+          "rule_candidates": [
+            "dashboard-panel"
+          ],
+          "confirmed_note": "dashboard-panel",
+          "threshold_note": null
+        },
+        {
+          "case": "SM-022",
+          "split": "test",
+          "expected_note": "dashboard-period",
+          "top_note": "dashboard-period",
+          "score": 0.620539,
+          "rule_candidates": [
+            "dashboard-period"
+          ],
+          "confirmed_note": "dashboard-period",
+          "threshold_note": null
+        },
+        {
+          "case": "SM-023",
+          "split": "test",
+          "expected_note": "dashboard-filter",
+          "top_note": "dashboard-filter",
+          "score": 0.744575,
+          "rule_candidates": [
+            "dashboard-filter"
+          ],
+          "confirmed_note": "dashboard-filter",
+          "threshold_note": "dashboard-filter"
+        },
+        {
+          "case": "SM-024",
+          "split": "test",
+          "expected_note": "search-where",
+          "top_note": "search-events",
+          "score": 0.489702,
+          "rule_candidates": [],
+          "confirmed_note": null,
+          "threshold_note": null
+        },
+        {
+          "case": "SM-025",
+          "split": "test",
+          "expected_note": null,
+          "top_note": "search-events",
+          "score": 0.426653,
+          "rule_candidates": [],
+          "confirmed_note": null,
+          "threshold_note": null
+        },
+        {
+          "case": "SM-026",
+          "split": "test",
+          "expected_note": null,
+          "top_note": "dashboard-period",
+          "score": 0.406265,
+          "rule_candidates": [],
+          "confirmed_note": null,
+          "threshold_note": null
+        },
+        {
+          "case": "SM-027",
+          "split": "test",
+          "expected_note": null,
+          "top_note": "dashboard-panel",
+          "score": 0.390064,
+          "rule_candidates": [],
+          "confirmed_note": null,
+          "threshold_note": null
+        },
+        {
+          "case": "SM-028",
+          "split": "test",
+          "expected_note": null,
+          "top_note": "dashboard-period",
+          "score": 0.19632,
+          "rule_candidates": [],
+          "confirmed_note": null,
+          "threshold_note": null
+        },
+        {
+          "case": "SM-029",
+          "split": "test",
+          "expected_note": null,
+          "top_note": "search-fields",
+          "score": 0.335873,
+          "rule_candidates": [],
+          "confirmed_note": null,
+          "threshold_note": null
+        },
+        {
+          "case": "SM-030",
+          "split": "test",
+          "expected_note": "search-period",
+          "top_note": "search-period",
+          "score": 0.559591,
+          "rule_candidates": [
+            "search-period"
+          ],
+          "confirmed_note": "search-period",
+          "threshold_note": null
+        }
+      ]
+    }
+  ]
+}

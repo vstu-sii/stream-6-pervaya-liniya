@@ -1,0 +1,84 @@
+{
+  "model": "Qwen/Qwen2.5-1.5B-Instruct-GGUF",
+  "revision": "91cad51170dc346986eccefdc2dd33a9da36ead9",
+  "runtime": "llama.cpp b12847 CPU, GGUF Q4_K_M",
+  "device": "cpu",
+  "cpu_threads": 4,
+  "max_new_tokens": 120,
+  "median_ms": 3165.0,
+  "p95_ms": 3787,
+  "cases": [
+    {
+      "case": "SM-017",
+      "supplied_note": "search-period",
+      "response": "В разделе поиска задайте временной диапазон, чтобы выбрать прошлую неделю. Запустите запрос кнопкой «Обновить».",
+      "literal_transfer": false,
+      "input_tokens": 202,
+      "output_tokens": 36,
+      "generation_ms": 3787
+    },
+    {
+      "case": "SM-018",
+      "supplied_note": "search-events",
+      "response": "Раскройте событие, чтобы увидеть все значения полей одной записи.",
+      "literal_transfer": false,
+      "input_tokens": 191,
+      "output_tokens": 20,
+      "generation_ms": 3145
+    },
+    {
+      "case": "SM-019",
+      "supplied_note": "search-fields",
+      "response": "fields exclude \"*\"",
+      "literal_transfer": false,
+      "input_tokens": 198,
+      "output_tokens": 4,
+      "generation_ms": 2299
+    },
+    {
+      "case": "SM-020",
+      "supplied_note": "search-where",
+      "response": "После агрегации посчитан счётчик. Для отфильтровки групп используйте where.",
+      "literal_transfer": false,
+      "input_tokens": 188,
+      "output_tokens": 28,
+      "generation_ms": 3228
+    },
+    {
+      "case": "SM-021",
+      "supplied_note": "dashboard-panel",
+      "response": "Добавьте график в панель через кнопку «Добавить на дашборд».",
+      "literal_transfer": false,
+      "input_tokens": 198,
+      "output_tokens": 20,
+      "generation_ms": 3276
+    },
+    {
+      "case": "SM-022",
+      "supplied_note": "dashboard-period",
+      "response": "Используйте кнопку \"Смена временного интервала\" и выберите \"1 час\".",
+      "literal_transfer": false,
+      "input_tokens": 187,
+      "output_tokens": 26,
+      "generation_ms": 3089
+    },
+    {
+      "case": "SM-023",
+      "supplied_note": "dashboard-filter",
+      "response": "Подставляйте токен с системным именем фильтра в запрос визуализации.",
+      "literal_transfer": false,
+      "input_tokens": 195,
+      "output_tokens": 26,
+      "generation_ms": 3185
+    },
+    {
+      "case": "SM-024",
+      "supplied_note": "search-where",
+      "response": "Используйте команду where с условием счётчика >= 10.",
+      "literal_transfer": false,
+      "input_tokens": 193,
+      "output_tokens": 21,
+      "generation_ms": 2931
+    }
+  ]
+}

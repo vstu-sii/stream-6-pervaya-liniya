@@ -1,0 +1,12 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_LEFT_RIGHT()
+title Первая линия — контекст
+
+Person(operator, "Оператор первой линии", "Разбирает и подтверждает учебные заявки")
+System(first_line, "Первая линия", "Предлагает черновик или очередь и хранит подтверждённое решение")
+System_Ext(public_docs, "Публичная документация Smart Monitor 6.2", "Источник справочных фрагментов и ссылок")
+
+Rel(operator, first_line, "Разбирает заявку и подтверждает решение", "Браузер")
+Rel(operator, public_docs, "Проверяет статью по ссылке", "HTTPS")
+@enduml

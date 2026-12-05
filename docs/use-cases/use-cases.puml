@@ -1,0 +1,16 @@
+@startuml
+left to right direction
+actor "Оператор первой линии" as Operator
+rectangle "Первая линия" {
+    usecase "UC-01. Подготовить\nответ по статье" as Draft
+    usecase "UC-02. Передать заявку\nбез источника" as Escalate
+    usecase "UC-03. Продолжить вручную\nпри сбое модели" as Manual
+    usecase "Подтвердить и сохранить\nкарточку" as Save
+}
+Operator -- Draft
+Operator -- Escalate
+Operator -- Manual
+Draft ..> Save : <<include>>
+Escalate ..> Save : <<include>>
+Manual ..> Save : <<include>>
+@enduml

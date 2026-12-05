@@ -1,0 +1,40 @@
+@startuml
+hide circle
+skinparam linetype ortho
+title Первая линия — схема SQLite
+
+entity knowledge_sources {
+  * id : TEXT <<PK>>
+  --
+  * title : TEXT
+  * url : TEXT
+  * excerpt : TEXT
+}
+
+entity analyses {
+  * id : TEXT <<PK>>
+  --
+  * ticket_text : TEXT
+  * category : TEXT
+  * outcome : TEXT
+  * reason : TEXT
+  source_id : TEXT <<FK>>
+  draft : TEXT
+  * created_at : TEXT
+}
+
+entity decisions {
+  * analysis_id : TEXT <<PK, FK>>
+  --
+  * note : TEXT
+  * confirmed_at : TEXT
+}
+
+knowledge_sources |o--o{ analyses : подтверждает
+analyses ||--o| decisions : подтверждается
+note bottom of decisions
+  queue_entries — представление
+  подтверждённых решений.
+  Очередь выводится из outcome.
+end note
+@enduml
