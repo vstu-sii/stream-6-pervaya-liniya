@@ -1,0 +1,305 @@
+openapi: 3.0.3
+info:
+  title: Первая линия
+  version: 0.1.0
+  description: |
+    Контракт MVP для одного оператора учебного стенда. Клиент сначала
+    получает результат разбора и затем явно подтверждает итоговый текст.
+    Каркас лабораторной № 2 предоставляет только проверку состояния.
+servers:
+  - url: http://127.0.0.1:8000
+    description: Локальная среда MVP
+paths:
+  /api/v1/analyses:
+    post:
+      operationId: createAnalysis
+      summary: Разобрать заявку
+      description: Разбор сохраняется для подтверждения. Он ещё не появляется в учебной очереди.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [ticket_text]
+              properties:
+                ticket_text:
+                  $ref: '#/components/schemas/OperatorText'
+            example:
+              ticket_text: Открываю дашборд и вижу данные за сутки. Где поменять период для его панелей?
+      responses:
+        '201':
+          description: Создан разбор. Таймаут генератора даёт результат manual_review.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Analysis'
+              examples:
+                draftReply:
+                  value:
+                    id: 8f593b20-5ffc-4d05-b6e7-d5fed275c272
+                    category: dashboards
+                    outcome: draft_reply
+                    reason: Статья подтверждает, где расположен временной фильтр.
+                    source:
+                      id: KB-VIS-TIME
+                      title: Работа с дашбордами
+                      url: 'https://docs.smartmonitor.ru/docs/getting-started/visualizations/#%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%B0-%D1%81-%D0%B4%D0%B0%D1%88%D0%B1%D0%BE%D1%80%D0%B4%D0%B0%D0%BC%D0%B8'
+                    draft: Используйте временной фильтр в левом верхнем углу дашборда.
+                escalate:
+                  value:
+                    id: 49ef2ce3-330a-4309-b576-fe409654b652
+                    category: search
+                    outcome: escalate
+                    reason: Для диагностики нужны запрос, временной интервал и источник событий.
+                manualReview:
+                  value:
+                    id: 46c7714d-8fe0-43aa-9947-d3189c27ca90
+                    category: search
+                    outcome: manual_review
+                    reason: Генератор не ответил вовремя.
+                    source:
+                      id: KB-SEARCH-TIME
+                      title: Поиск
+                      url: https://docs.smartmonitor.ru/docs/getting-started/search/
+        '400':
+          $ref: '#/components/responses/InvalidInput'
+        '503':
+          $ref: '#/components/responses/StorageUnavailable'
+  /api/v1/analyses/{analysis_id}/decision:
+    parameters:
+      - name: analysis_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+    get:
+      operationId: getDecision
+      summary: Прочитать подтверждённое решение
+      responses:
+        '200':
+          $ref: '#/components/responses/Decision'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '503':
+          $ref: '#/components/responses/StorageUnavailable'
+    put:
+      operationId: confirmDecision
+      summary: Подтвердить решение оператора
+      description: |
+        Сервер определяет очередь, категорию и источник по сохранённому разбору.
+        Повтор запроса с тем же текстом после обрезки внешних пробелов
+        возвращает сохранённую карточку. Другой текст после подтверждения вызывает 409.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [note]
+              properties:
+                note:
+                  $ref: '#/components/schemas/OperatorText'
+            example:
+              note: Проверьте временной фильтр в верхнем левом углу дашборда.
+      responses:
+        '201':
+          description: Решение подтверждено и появилось в очереди.
+          headers:
+            Location:
+              description: Адрес подтверждённого решения.
+              schema:
+                type: string
+              example: /api/v1/analyses/8f593b20-5ffc-4d05-b6e7-d5fed275c272/decision
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Decision'
+              examples:
+                confirmed:
+                  $ref: '#/components/examples/ConfirmedDecision'
+        '200':
+          $ref: '#/components/responses/Decision'
+        '400':
+          $ref: '#/components/responses/InvalidInput'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          description: Разбор уже подтверждён с другим итоговым текстом.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                code: decision_conflict
+                message: Решение уже подтверждено.
+        '503':
+          $ref: '#/components/responses/StorageUnavailable'
+  /api/v1/decisions:
+    get:
+      operationId: listDecisions
+      summary: Получить последние подтверждённые решения
+      description: Карточки упорядочены от новых к старым, при равном времени — по убыванию идентификатора.
+      parameters:
+        - name: queue
+          in: query
+          schema:
+            $ref: '#/components/schemas/Queue'
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 50
+      responses:
+        '200':
+          description: Карточки выбранной очереди или всех очередей.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Decision'
+              example: []
+        '400':
+          $ref: '#/components/responses/InvalidInput'
+        '503':
+          $ref: '#/components/responses/StorageUnavailable'
+components:
+  schemas:
+    OperatorText:
+      type: string
+      minLength: 1
+      maxLength: 4000
+      pattern: '\S'
+    Queue:
+      type: string
+      enum: [first_line, specialist, manual_review]
+    Source:
+      type: object
+      required: [id, title, url]
+      properties:
+        id: { type: string, minLength: 1 }
+        title: { type: string, minLength: 1 }
+        url: { type: string, format: uri }
+    Analysis:
+      type: object
+      required: [id, category, outcome, reason]
+      properties:
+        id: { type: string, format: uuid }
+        category: { type: string, enum: [search, dashboards, out_of_scope] }
+        outcome: { type: string, enum: [draft_reply, escalate, manual_review] }
+        reason: { type: string, minLength: 1 }
+        source:
+          $ref: '#/components/schemas/Source'
+        draft: { type: string, minLength: 1 }
+      oneOf:
+        - required: [source, draft]
+          properties:
+            outcome: { enum: [draft_reply] }
+            category: { enum: [search, dashboards] }
+        - properties:
+            outcome: { enum: [escalate] }
+          not:
+            anyOf:
+              - required: [source]
+              - required: [draft]
+        - required: [source]
+          properties:
+            outcome: { enum: [manual_review] }
+            category: { enum: [search, dashboards] }
+          not:
+            required: [draft]
+    Decision:
+      type: object
+      required: [analysis_id, ticket_text, category, outcome, queue, note, confirmed_at]
+      properties:
+        analysis_id: { type: string, format: uuid }
+        ticket_text:
+          $ref: '#/components/schemas/OperatorText'
+        category: { type: string, enum: [search, dashboards, out_of_scope] }
+        outcome: { type: string, enum: [draft_reply, escalate, manual_review] }
+        queue:
+          $ref: '#/components/schemas/Queue'
+        note:
+          $ref: '#/components/schemas/OperatorText'
+        confirmed_at: { type: string, format: date-time }
+        source:
+          $ref: '#/components/schemas/Source'
+      oneOf:
+        - required: [source]
+          properties:
+            outcome: { enum: [draft_reply] }
+            queue: { enum: [first_line] }
+            category: { enum: [search, dashboards] }
+        - properties:
+            outcome: { enum: [escalate] }
+            queue: { enum: [specialist] }
+          not:
+            required: [source]
+        - required: [source]
+          properties:
+            outcome: { enum: [manual_review] }
+            queue: { enum: [manual_review] }
+            category: { enum: [search, dashboards] }
+    Error:
+      type: object
+      required: [code, message]
+      properties:
+        code: { type: string }
+        message: { type: string }
+  examples:
+    ConfirmedDecision:
+      value:
+        analysis_id: 8f593b20-5ffc-4d05-b6e7-d5fed275c272
+        ticket_text: Открываю дашборд и вижу данные за сутки. Где поменять период для его панелей?
+        category: dashboards
+        outcome: draft_reply
+        queue: first_line
+        note: Проверьте временной фильтр в верхнем левом углу дашборда.
+        confirmed_at: '2026-12-05T14:00:00Z'
+        source:
+          id: KB-VIS-TIME
+          title: Работа с дашбордами
+          url: 'https://docs.smartmonitor.ru/docs/getting-started/visualizations/#%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%B0-%D1%81-%D0%B4%D0%B0%D1%88%D0%B1%D0%BE%D1%80%D0%B4%D0%B0%D0%BC%D0%B8'
+  responses:
+    Decision:
+      description: Подтверждённое решение.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Decision'
+          examples:
+            confirmed:
+              $ref: '#/components/examples/ConfirmedDecision'
+    InvalidInput:
+      description: Неверный JSON или значение поля.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            code: invalid_input
+            message: Введите текст длиной от 1 до 4000 символов.
+    NotFound:
+      description: Запрошенный разбор или подтверждённое решение отсутствует.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            code: not_found
+            message: Запись не найдена.
+    StorageUnavailable:
+      description: Хранилище временно недоступно. Запись можно повторить после восстановления.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            code: storage_unavailable
+            message: Не удалось обратиться к учебному хранилищу.

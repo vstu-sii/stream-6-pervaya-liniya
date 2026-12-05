@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Первая линия — разбор заявки</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="prototype.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="page-width brand">
+      <span class="brand-mark" aria-hidden="true">ПЛ</span>
+      <span>Первая линия</span>
+    </div>
+  </header>
+  <main class="page-width">
+    <h1>Разбор заявки</h1>
+    <p class="intro">Выберите учебную заявку или вставьте её текст из сценария.</p>
+    <div class="workspace">
+      <section class="panel" aria-labelledby="input-heading">
+        <h2 id="input-heading">Заявка</h2>
+        <div class="samples" aria-label="Учебные заявки" role="group">
+          <button type="button" data-sample="SM-006" aria-pressed="false">Период дашборда</button>
+          <button type="button" data-sample="SM-008" aria-pressed="false">Пустая выдача</button>
+          <button type="button" data-sample="SM-001" aria-pressed="false">Период поиска</button>
+        </div>
+        <form id="request-form">
+          <label for="request">Текст заявки</label>
+          <textarea id="request" rows="5" required aria-describedby="request-message"></textarea>
+          <div class="actions">
+            <button type="submit" class="primary">Разобрать заявку</button>
+          </div>
+          <p id="request-message" class="message" role="status" hidden></p>
+        </form>
+      </section>
+      <section class="panel" aria-labelledby="result-heading">
+        <h2 id="result-heading" tabindex="-1">Решение</h2>
+        <p id="result-empty" class="muted">После разбора здесь появятся рекомендация и поле для правок.</p>
+        <form id="result-form" hidden>
+          <dl class="facts">
+            <div><dt>Категория</dt><dd id="category"></dd></div>
+            <div><dt>Действие</dt><dd id="action"></dd></div>
+          </dl>
+          <p id="reason" class="reason"></p>
+          <p id="source-row" hidden><a id="source" href="" target="_blank" rel="noopener noreferrer"></a> <span class="muted">(новая вкладка)</span></p>
+          <label id="note-label" for="note">Комментарий</label>
+          <textarea id="note" rows="4" required></textarea>
+          <div class="actions">
+            <button type="submit" class="primary">Подтвердить и сохранить</button>
+          </div>
+        </form>
+      </section>
+    </div>
+    <section class="panel queue" aria-labelledby="queue-heading">
+      <h2 id="queue-heading">Учебные очереди</h2>
+      <p id="queue-status" role="status" class="muted">Подтверждённых заявок пока нет.</p>
+      <ul id="queue-items" class="queue-items" hidden></ul>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,15 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_LEFT_RIGHT()
+title Первая линия — контейнеры MVP
+
+Person(operator, "Оператор первой линии", "Проверяет предложения и подтверждает решения")
+
+System_Boundary(first_line, "Первая линия") {
+  Container(app, "Веб-приложение", "Python, HTTP/JSON, HTML", "Форма, API, справочник, проверка источника и учебные очереди. Встроенная SQLite в томе app_data.")
+  Container(generator, "Генератор черновика", "Локальный HTTP-сервис", "Формулирует черновик по переданному фрагменту.")
+}
+
+Rel(operator, app, "Читает предложение и подтверждает решение", "HTTP/JSON")
+Rel(app, generator, "Передаёт заявку и подтверждённый фрагмент", "HTTP/JSON")
+@enduml
