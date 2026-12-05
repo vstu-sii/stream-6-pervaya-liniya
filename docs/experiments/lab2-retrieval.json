@@ -5,7 +5,7 @@
     {
       "model": "sentence-transformers/all-MiniLM-L6-v2",
       "revision": "fa97f6e7cb1a59073dff9e6b13e2715cf7475ac9",
-      "query_batch_ms": 877,
+      "query_batch_ms": 767,
       "strict_cutoff_fitted_on_dev": 0.802667,
       "metrics": {
         "dev": {
@@ -220,8 +220,8 @@
           "case": "SM-015",
           "split": "dev",
           "expected_note": null,
-          "top_note": "search-events",
-          "score": 0.652122,
+          "top_note": "dashboard-filter",
+          "score": 0.717578,
           "rule_candidates": [],
           "confirmed_note": null,
           "threshold_note": null
@@ -375,7 +375,7 @@
           "split": "test",
           "expected_note": null,
           "top_note": "search-events",
-          "score": 0.69936,
+          "score": 0.704437,
           "rule_candidates": [],
           "confirmed_note": null,
           "threshold_note": null
@@ -397,7 +397,7 @@
     {
       "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
       "revision": "8d6b950845285729817bf8e1af1861502c2fed0c",
-      "query_batch_ms": 443,
+      "query_batch_ms": 628,
       "strict_cutoff_fitted_on_dev": 0.667977,
       "metrics": {
         "dev": {
@@ -613,7 +613,7 @@
           "split": "dev",
           "expected_note": null,
           "top_note": "search-period",
-          "score": 0.614333,
+          "score": 0.561372,
           "rule_candidates": [],
           "confirmed_note": null,
           "threshold_note": null
@@ -767,7 +767,7 @@
           "split": "test",
           "expected_note": null,
           "top_note": "search-fields",
-          "score": 0.363843,
+          "score": 0.335873,
           "rule_candidates": [],
           "confirmed_note": null,
           "threshold_note": null
