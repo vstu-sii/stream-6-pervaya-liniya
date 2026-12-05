@@ -33,6 +33,8 @@
 
 ## Как повторить
 
+В исходных ответах для `SM-004` сохранена ссылка на дату прогона. В текущих данных она уточнена, текст заметки для модели прежний. [Уточнение источника](lab1.md)
+
 Использована [сборка llama.cpp b12847 для Windows x64](https://github.com/ggml-org/llama.cpp/releases/tag/b12847) и модель ревизии `91cad51170dc346986eccefdc2dd33a9da36ead9`. Нужен файл `qwen2.5-1.5b-instruct-q4_k_m.gguf` из [репозитория модели](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF). Поместите его рядом с `llama-server.exe` или укажите полный путь к весам.
 
 ```powershell
@@ -42,7 +44,7 @@
 Из корня проекта в другой консоли:
 
 ```powershell
-python -X utf8 scripts/evaluate_generation.py --server-url http://127.0.0.1:17843/v1/chat/completions --model-id qwen2.5-1.5b-q4-k-m --revision 91cad51170dc346986eccefdc2dd33a9da36ead9 --runtime "llama.cpp b12847 CPU, GGUF Q4_K_M" --output docs/experiments/lab1-generation-qwen15b.json
+python -X utf8 scripts/evaluate_generation.py --server-url http://127.0.0.1:17843/v1/chat/completions --model-id qwen2.5-1.5b-q4-k-m --revision 91cad51170dc346986eccefdc2dd33a9da36ead9 --runtime "llama.cpp b12847 CPU, GGUF Q4_K_M" --output "$env:TEMP/lab1-generation-qwen15b-recheck.json"
 ```
 
 [Сырые ответы второй модели](lab1-generation-qwen15b.json) · [Сырые ответы первой модели](lab1-generation.json)
