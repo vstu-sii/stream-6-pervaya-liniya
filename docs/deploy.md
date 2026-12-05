@@ -23,7 +23,7 @@ docker compose -f compose.dev.yml up --build --wait
 
 ## Публичная заглушка
 
-Заглушка развёрнута на Render из коммита `8d39a2c` ветки `lab1-solo-initiation`. В настройках сервиса выбраны источник Public Git Repository, среда Docker, корневой `Dockerfile` и тариф Free. Render направляет запросы на `PORT=8000` и проверяет состояние по `/health`. При изменении кода приложения нужно запустить новый деплой вручную. [Настройки веб-сервиса Render](https://render.com/docs/web-services) · [Первый деплой](https://dashboard.render.com/web/srv-dc9vg13rjlhs738b8tpg/deploys/dep-dc9vg1jrjlhs738b8uu0)
+Заглушка развёрнута на Render из коммита `8d39a2c` ветки `lab1-solo-initiation`. В настройках сервиса выбраны источник Public Git Repository, среда Docker, корневой `Dockerfile` и тариф Free. Render направляет запросы на `PORT=8000` и проверяет состояние по `/health`. При изменении кода приложения нужно запустить новый деплой вручную. [Настройки веб-сервиса Render](https://render.com/docs/web-services)
 
 5 декабря 2026 года оба адреса проверили внешними HTTPS-запросами без авторизации.
 

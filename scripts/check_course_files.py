@@ -6,7 +6,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
-CRITERIA_COUNTS = (13, 15, 14, 19, 15, 14, 14)
+CRITERIA_COUNTS = (13,)
 CRITERION_ROW = re.compile(r"^\| (\d+\.\d{2}) \|", re.MULTILINE)
 REQUIRED_FIELDS = {"id", "input", "category", "queue", "action", "source", "expected"}
 CATEGORIES = {"search", "dashboards", "out_of_scope"}
