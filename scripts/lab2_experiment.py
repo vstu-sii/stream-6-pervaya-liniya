@@ -34,7 +34,11 @@ INCIDENT = re.compile(
 
 
 def load_inputs():
-    cases = read_jsonl(DATASET)
+    rows = read_jsonl(DATASET)
+    cases = [row for row in rows if row["split"] != "workflow"]
+    workflows = [row for row in rows if row["split"] == "workflow"]
+    assert 30 <= len(rows) <= 50
+    assert len({row["id"] for row in rows}) == len(rows), "duplicate case id"
     notes = {note["id"]: note for note in read_jsonl(CORPUS)}
     by_action = {
         "draft_reply": ("UC-01", "first_line", True),
@@ -42,12 +46,12 @@ def load_inputs():
         "manual_review": ("UC-03", "manual_review", True),
         "invalid_input": ("UC-01", None, False),
     }
-    ids, queries = set(), set()
+    queries = set()
     for case in cases:
         case_id = case["id"]
         query = " ".join(case["input"].casefold().split())
         uc, queue, needs_source = by_action[case["action"]]
-        assert case_id not in ids and query not in queries, case_id
+        assert query not in queries, case_id
         assert case["uc"] == uc and case["queue"] == queue, case_id
         assert bool(query) == (case["action"] != "invalid_input"), case_id
         assert bool(case["source_note"]) == needs_source, case_id
@@ -56,10 +60,23 @@ def load_inputs():
         assert bool(case.get("fault")) == (uc == "UC-03"), case_id
         assert case["split"] in {"dev", "test", "holdout"} and case["expected"].strip(), case_id
         assert case["category"] in {"search", "dashboards", "out_of_scope", None}, case_id
-        ids.add(case_id)
         queries.add(query)
-    assert 30 <= len(cases) <= 50
-    return cases, notes
+    by_id = {case["id"]: case for case in cases}
+    for workflow in workflows:
+        case_id = workflow["id"]
+        assert workflow["uc"] in {"UC-01", "UC-02", "UC-03"}, case_id
+        assert workflow["edge_case"].strip() and workflow["expected"].strip() and workflow["steps"], case_id
+        for step in workflow["steps"]:
+            action = step["action"]
+            state = step["expected"]
+            assert action in {"analyze", "edit", "confirm", "discard"}, case_id
+            if action in {"analyze", "edit"}:
+                assert step["ticket"] in by_id, case_id
+            assert isinstance(state["result_visible"], bool) and isinstance(state["saved_cards"], list), case_id
+            for card in state["saved_cards"]:
+                queue = by_id[card["ticket"]]["queue"]
+                assert queue is not None and card["queue"] == queue, case_id
+    return cases, workflows, notes
 
 
 def supported_notes(question):
@@ -93,7 +110,7 @@ def retrieval(cases, notes):
     from compare_retrieval import MODELS, SentenceTransformer, snapshot_download
 
     torch.set_num_threads(4)
-    query_rows = [case for case in cases if case["split"] != "holdout" and case["action"] != "invalid_input"]
+    query_rows = [case for case in cases if case["split"] in {"dev", "test"} and case["action"] != "invalid_input"]
     runs = []
     for model_id, revision in MODELS:
         snapshot = snapshot_download(model_id, revision=revision, local_files_only=True)
@@ -184,9 +201,9 @@ def main():
     for name in ("model-id", "revision", "runtime"):
         generation_parser.add_argument(f"--{name}")
     args = parser.parse_args()
-    cases, notes = load_inputs()
+    cases, workflows, notes = load_inputs()
     if args.command == "validate":
-        print(f"{len(cases)} cases, {len(notes)} knowledge excerpts")
+        print(f"{len(cases)} model cases, {len(workflows)} workflow cases, {len(notes)} knowledge excerpts")
         return
     report = retrieval(cases, notes) if args.command == "retrieval" else generation(args, cases, notes)
     args.output.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
