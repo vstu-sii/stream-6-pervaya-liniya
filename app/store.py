@@ -9,6 +9,7 @@ from uuid import uuid4
 
 from app.triage import select_source
 from ml.models.baseline import GenerationError
+from ml.models.draft_details import draft_details
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -43,9 +44,10 @@ class Store:
             for line in knowledge_path.read_text(encoding="utf-8").splitlines()
             if line.strip()
         ]
+        self.reference_sources = {note["id"] for note in notes if note.get("response") == "reference"}
         self.path.parent.mkdir(parents=True, exist_ok=True)
         with closing(self.connect()) as db, db:
-            db.executescript((ROOT / "database/schema.sql").read_text(encoding="utf-8"))
+            self.initialize_schema(db)
             db.executemany(
                 """
                 INSERT INTO knowledge_sources (id, title, url, excerpt) VALUES (?, ?, ?, ?)
@@ -54,13 +56,39 @@ class Store:
                 [
                     (
                         note["id"],
-                        "Работа с дашбордами" if "/visualizations/" in note["source"] else "Поиск",
+                        note.get("title") or ("Работа с дашбордами" if "/visualizations/" in note["source"] else "Поиск"),
                         note["source"],
                         note["text"],
                     )
                     for note in notes
                 ],
             )
+
+    @staticmethod
+    def initialize_schema(db):
+        schema = (ROOT / "database/schema.sql").read_text(encoding="utf-8")
+        version = db.execute("PRAGMA user_version").fetchone()[0]
+        old_analyses = version == 0 and db.execute(
+            "SELECT 1 FROM sqlite_schema WHERE name = 'analyses' AND type = 'table'"
+        ).fetchone()
+        if old_analyses:
+            # Keep the table name referenced by decisions. Rebuild under one
+            # write lock, then check foreign keys before the caller commits.
+            db.execute("PRAGMA foreign_keys = OFF")
+            schema = """
+                CREATE TEMP TABLE previous_analyses AS SELECT * FROM analyses;
+                DROP VIEW IF EXISTS queue_entries;
+                DROP TABLE analyses;
+            """ + schema + """
+                INSERT INTO analyses (id, ticket_text, category, outcome, reason, source_id, draft, created_at)
+                SELECT id, ticket_text, category, outcome, reason, source_id, draft, created_at FROM previous_analyses;
+                DROP TABLE previous_analyses;
+            """
+        db.executescript("BEGIN IMMEDIATE;\n" + schema)
+        if old_analyses and db.execute("PRAGMA foreign_key_check").fetchone():
+            raise sqlite3.IntegrityError("Queue entries lost their analysis during schema upgrade")
+        if version == 0:
+            db.execute("PRAGMA user_version = 1")
 
     def add_analysis(self, ticket_text):
         analysis_id = str(uuid4())
@@ -73,6 +101,10 @@ class Store:
         if source is None:
             outcome = "escalate"
             reason = "Подходящий источник не подтверждён. Укажите, что нужно уточнить специалисту."
+        elif source["id"] in self.reference_sources:
+            draft = draft_details(ticket_text, source["id"], source["excerpt"]).excerpt
+            outcome = "draft_reply"
+            reason = "Сверьте инструкцию со статьёй. После подтверждения карточка появится в очереди «Первая линия»."
         else:
             try:
                 draft = self.generator.draft(analysis_id, ticket_text, source["id"], source["excerpt"])

@@ -1,69 +1,137 @@
-"""Match one supported help topic before allowing draft generation."""
+"""Rank documented support topics. Only a clear match permits generation."""
 
 import re
+from unicodedata import normalize
 
 
-UNCONFIRMED_CONTEXT = re.compile(
-    r"\b(?:почему|причин\w*|сбо(?:й|я|и|ев)\w*|ошибк\w*|отказ\w*|слом\w*|перестал\w*|"
-    r"неправильн\w*|договор\w*|лицензи\w*|счет(?:а|у|ом|е)?|подписк\w*|клиент\w*|"
-    r"учетн\w*|доступ\w*|права|403|кто)\b|"
-    r"\bне\s+(?:работа|открыва|показыва|отвеча|сохраня|обновля|срабатыва)\w*"
+INCIDENT = (
+    r"\b(?:почему|причин\w*|сбо(?:й|я|и|ев)\w*|ошибк\w*|отказ\w*|слом\w*|перестал\w*|пада\w*|"
+    r"неправильн\w*|403|401|access\s+denied|security_exception)\b|"
+    r"\b(?:не\s+(?:работа|открыва|показыва|отвеча|сохраня|обновля|срабатыва|добавля|вид[нн]|могу|уда[её]тся)\w*|"
+    r"ничего\s+(?:не\s+)?(?:показыва|наход)\w*|отсутствии\s+доступа|нет\s+доступа)"
 )
-HOW_TO = re.compile(r"\b(?:где|как|какой|какая|каким|каком|какую|чем|подскажите)\b")
-DASHBOARD = r"\bдашборд\w*"
-SEARCH_INTERFACE = r"\b(?:в\s+поиск\w*|страниц\w*\s+поиск\w*|результат\w*\s+поиск\w*|запуск\w*\s+запрос\w*)"
-SEARCH_CONTEXT = r"\b(?:поиск\w*|запрос\w*|выдач\w*|событи\w*|sml|fields|aggs)\b"
-TIME_RANGE = r"\b(?:период|интервал|диапазон|временн\w*\s+(?:фильтр|диапазон|интервал)|изменить\s+время)\w*"
-SET_TIME = r"\b(?:изменить|сменить|поменять|выбрать|задать|установить|найти|находится|настроить|сузить|расширить|сократить)\b"
+OUTSIDE_OR_PRIVATE = (
+    r"\b(?:договор\w*|лицензи\w*|счет(?:а|у|ом|е)?|подписк\w*|excel|powerpoint|kibana|"
+    r"закрыт\w*\s+источник\w*|без\s+выданн\w*\s+учетн\w*|кто(?:\s+из\s+сотрудник\w*)?\s+"
+    r"(?:поменял|изменил|создал|видит|имеет\s+доступ)\w*)\b"
+)
+PAST_ACTION = r"\b(?:был\w*\s+выбран\w*|вчера\s+поменял\w*|(?:оператор|коллега)\s+(?:добавил|поставил)\w*)\b"
+SECOND_QUESTION = r"\bи\s+(?:одновременно|заодно|еще|как|где|какие\s+права|убрать|скрыть)\b"
 
-SOURCE_RULES = {
-    "search-period": (TIME_RANGE, SET_TIME, SEARCH_INTERFACE),
+DASHBOARD = r"\b(?:дашборд\w*|dashboard\w*|информационн\w*\s+панел\w*)\b"
+SEARCH_INTERFACE = r"\b(?:в\s+поиск\w*|страниц\w*\s+поиск\w*|результат\w*\s+поиск\w*|запуск\w*\s+запрос\w*)"
+SEARCH = r"\b(?:поиск\w*|запрос\w*|выдач\w*|событи\w*|sml|fields|aggs)\b"
+TIME = r"\b(?:период\w*|интервал\w*|диапазон\w*|время|временн\w*\s+(?:фильтр|диапазон|интервал)\w*)\b"
+SET_TIME = r"\b(?:изменить|сменить|поменять|выбрать|задать|установить|найти|находится|настроить|сузить|расширить|сократить)\b"
+FIELD = r"\b(?:fields|пол[еяй]\w*|столб(?:ец|ц\w*)|колон\w*)\b"
+COLUMN = r"\b(?:fields|столб(?:ец|ц\w*)|колон\w*)\b"
+AGGREGATE = r"\b(?:aggs|агрег\w*|сгрупп\w*|группиров\w*|подсчет\w*|посчита\w*)\b"
+GROUP_RESULT = r"\b(?:групп\w*|счетчик\w*|вычисленн\w*|агрегат\w*)\b"
+FILTER = r"\b(?:фильтр\w*|отфильтр\w*|убрать|оставить|исключить|where)\b"
+ROLE = r"\b(?:рол(?:ь|и|ей|ями|ям|ях|ью)|rbac)\b"
+PERMISSION = r"\b(?:прав(?:а|о|ом|ами|ах)|разреш\w*|доступ\w*|привилег\w*|позвол\w*)\b"
+INDEX = r"\bиндекс\w*\b"
+INDEX_TEMPLATE = r"\b(?:шаблон\w*\s+индекс\w*|индексн\w*\s+шаблон\w*|index_template)\b"
+CREATE_INDEX = (
+    r"\b(?:созд\w*|завед\w*|завод\w*|завести)(?:\s+\w+){0,4}\s+индекс\w*\b|"
+    r"\bиндекс\w*(?:\s+\w+){0,3}\s+(?:созд\w*|завод\w*|завести)\b|\bcreate_index\b|\bindices:admin/create\b"
+)
+READ_INDEX = r"\b(?:чита\w*|чтен\w*|просмотр\w*|просматрива\w*|поиск\w*)\b"
+USER = r"\b(?:пользоват\w*|сотрудни\w*|учетн\w*|аккаунт\w*|backend[ -]рол\w*)\b"
+USER_ROLE = r"\b(?:назнач\w*|привяз\w*|сопостав\w*|выдат\w*|добав\w*|дать)\b"
+
+
+# Each topic requires evidence for the requested operation. Extra signals
+# distinguish related notes when a ticket mentions the same object twice.
+TOPICS = {
+    "search-period": ("search", (TIME, SET_TIME, SEARCH_INTERFACE), (r"\bзапрос\w*",)),
     "search-events": (
-        r"\b(?:событи|запис)\w*", r"\b(?:раскрыть|открыть|посмотреть|увидеть)\b",
-        r"\b(?:пол[еяй]\w*|подробност\w*|раскрыть|открыть\s+(?:отдельн\w+\s+)?(?:событи|запис)\w*)",
-        SEARCH_CONTEXT,
+        "search",
+        (r"\b(?:событи|запис)\w*", r"\b(?:раскрыть|развернуть|открыть|посмотреть|увидеть)\b",
+         r"\b(?:пол[еяй]\w*|подробност\w*|раскрыть|открыть\s+(?:отдельн\w+\s+)?(?:событи|запис)\w*)",
+         SEARCH),
+        (r"\b(?:конкретн\w*|отдельн\w*|одн\w*|раскрыть|развернуть)\b", r"\bзначени\w*\s+пол[еяй]"),
     ),
     "search-fields": (
-        r"\b(?:fields|пол[еяй]\w*|столбц\w*)", r"\b(?:оставить|скрыть|убрать|показыва\w*\s+только)\b",
-        SEARCH_CONTEXT,
+        "search",
+        (FIELD, r"\b(?:остав\w*|скры\w*|убра\w*|показ\w*|показыва\w*\s+только|вывести|отобраз\w*|выбрать|ограничить)\b",
+         SEARCH + r"|\b(?:столб(?:ец|ц\w*)|колон\w*|результат\w*)\b"),
+        (COLUMN, r"\b(?:только|остальны\w*|лишн\w*)\b"),
     ),
-    "search-where": (
-        r"\b(?:aggs|агрег\w*|сгрупп\w*|подсчет\w*|посчита\w*)\b",
-        r"\b(?:фильтровать|отфильтровать|убрать|оставить|исключить)\b", SEARCH_CONTEXT,
+    "search-where": ("search", (AGGREGATE, FILTER, SEARCH + "|" + GROUP_RESULT), (GROUP_RESULT, AGGREGATE)),
+    "search-sort": (
+        "search",
+        (r"\b(?:sort|сортир\w*|упорядоч\w*|возрастан\w*|убыван\w*|от\s+(?:нов\w*\s+к\s+стар\w*|стар\w*\s+к\s+нов\w*))\b", SEARCH),
+        (r"\bsort\b", FIELD),
+    ),
+    "search-limit": (
+        "search",
+        (r"\bhead\b|\b(?:первые|огранич\w*|лимит\w*)\b", r"\b(?:строк\w*|результат\w*|событи\w*|выдач\w*|head)\b", SEARCH),
+        (r"\bhead\b", r"\bпервые\b"),
+    ),
+    "search-history": (
+        "search",
+        (r"\b(?:истори\w*|ранее|предыдущ\w*|прошл\w*|повтор\w*)\b", r"\b(?:поиск\w*|запрос\w*)\b",
+         r"\b(?:истори\w*|запуст\w*|повтор\w*|выполненн\w*)\b"),
+        (r"\bистори\w*\b",),
     ),
     "dashboard-panel": (
-        DASHBOARD, r"\b(?:график|визуализац)\w*", r"\b(?:добавить|перенести|разместить|вывести|поместить)\b",
-        r"\b(?:поиск|результат|вкладк)\w*",
+        "dashboards",
+        (DASHBOARD, r"\b(?:график|визуализац)\w*", r"\b(?:добавить|перенести|разместить|вывести|поместить)\b",
+         r"\b(?:поиск|результат|вкладк)\w*"),
+        (r"\bвизуализац\w*",),
     ),
-    "dashboard-period": (DASHBOARD, TIME_RANGE, SET_TIME),
+    "dashboard-period": ("dashboards", (DASHBOARD, TIME, SET_TIME), (r"\bвременн\w*\s+фильтр",)),
     "dashboard-filter": (
-        DASHBOARD, r"\bфильтр\w*", r"\b(?:системн\w*\s+им\w*|токен\w*|подстав\w*|связ\w*)\b",
-        r"\b(?:связать|подставить|подключить|передать|настроить|как\s+сделать)\b",
+        "dashboards",
+        (DASHBOARD, r"\bфильтр\w*", r"\b(?:системн\w*\s+им\w*|токен\w*|подстав\w*|связ\w*|запрос\w*)\b",
+         r"\b(?:связать|подставить|подключить|передать|настроить|как\s+сделать)\b"),
+        (r"\b(?:токен\w*|системн\w*\s+им\w*)\b", r"\bзапрос\w*"),
     ),
-}
-COMPILED_RULES = {
-    source: tuple(re.compile(pattern) for pattern in patterns) for source, patterns in SOURCE_RULES.items()
+    "dashboard-access": (
+        "dashboards",
+        (DASHBOARD, PERMISSION,
+         r"\b(?:настро\w*|выда\w*|предостав\w*|разреш\w*|дать|откры\w*|чтени\w*|запис\w*|редактир\w*)\b"),
+        (ROLE, r"\b(?:чтен|запис|редактир|просмотр)\w*"),
+    ),
+    "role-index-create": ("access", (INDEX + r"|\bcreate_index\b", CREATE_INDEX, ROLE + "|" + PERMISSION), (ROLE, PERMISSION)),
+    "role-index-read": ("access", (INDEX, READ_INDEX, ROLE + "|" + PERMISSION), (ROLE, PERMISSION)),
+    "role-assign": ("access", (ROLE, USER, USER_ROLE), (r"\b(?:назнач|привяз|сопостав)\w*",)),
+    "role-create": ("access", (ROLE, r"\b(?:создать|создание|добавить|завести)\s+(?:нов\w+\s+)?рол\w*"), ()),
 }
 
 
 def select_source(ticket_text):
-    question = ticket_text.casefold().replace("ё", "е")
-    if "дашборд" in question:
+    question = normalize("NFKC", ticket_text).casefold().replace("ё", "е")
+    if re.search(DASHBOARD, question):
         category = "dashboards"
-    elif re.search(r"поиск|запрос|событи", question):
+    elif re.search(ROLE, question) or (re.search(PERMISSION, question) and re.search(INDEX, question)):
+        category = "access"
+    elif re.search(SEARCH, question):
         category = "search"
     else:
         category = "out_of_scope"
 
-    if UNCONFIRMED_CONTEXT.search(question) or not HOW_TO.search(question):
+    if any(re.search(pattern, question) for pattern in (INCIDENT, OUTSIDE_OR_PRIVATE, PAST_ACTION)):
         return category, None
 
     search_context = category != "dashboards" or re.search(SEARCH_INTERFACE, question)
-    candidates = [
-        source for source, patterns in COMPILED_RULES.items()
-        if (search_context or not source.startswith("search-")) and all(pattern.search(question) for pattern in patterns)
-    ]
-    if len(candidates) != 1:
+    candidates = []
+    for source, (topic_category, required, signals) in TOPICS.items():
+        if topic_category == "search" and not search_context:
+            continue
+        if source in {"role-index-create", "role-index-read"} and re.search(INDEX_TEMPLATE, question):
+            continue
+        if all(re.search(pattern, question) for pattern in required):
+            score = sum(bool(re.search(pattern, question)) for pattern in signals)
+            candidates.append((score, source, topic_category))
+
+    candidates.sort(reverse=True)
+    if not candidates:
         return category, None
-    source = candidates[0]
-    return ("search" if source.startswith("search-") else "dashboards"), source
+    score, source, topic_category = candidates[0]
+    if len(candidates) > 1 and (candidates[1][0] == score or re.search(SECOND_QUESTION, question)):
+        return category, None
+    if re.search(r"\bи\s+(?:как|где|какие\s+права)\b", question):
+        return category, None
+    return topic_category, source

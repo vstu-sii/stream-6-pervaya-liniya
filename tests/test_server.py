@@ -1,9 +1,10 @@
 import json
+import sqlite3
 import tempfile
 import threading
 import unittest
 from concurrent.futures import ThreadPoolExecutor
-from contextlib import contextmanager
+from contextlib import closing, contextmanager
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from time import sleep
@@ -185,6 +186,53 @@ class TriageApiTest(unittest.TestCase):
             self.assertEqual(analysis["source"]["id"], "search-period")
         self.assertIn("верхней части", self.model_calls[-1]["messages"][0]["content"])
         self.assertEqual(self.model_calls[-1]["messages"][-1], {"role": "user", "content": ticket})
+
+    def test_legacy_queue_survives_upgrade_and_accepts_role_ticket(self):
+        database = self.database.with_name("old-category.sqlite3")
+        schema_path = KNOWLEDGE_PATH.parents[2] / "database/schema.sql"
+        legacy_schema = schema_path.read_text(encoding="utf-8").replace("'dashboards', 'access',", "'dashboards',")
+        with closing(sqlite3.connect(database)) as db, db:
+            db.executescript(legacy_schema)
+            db.execute(
+                "INSERT INTO analyses (id, ticket_text, category, outcome, reason) VALUES (?, ?, ?, ?, ?)",
+                ("previous-id", "Что сломалось в поиске?", "search", "escalate", "Нужны подробности."),
+            )
+            db.execute("INSERT INTO decisions (analysis_id, note) VALUES (?, ?)", ("previous-id", "Уточнить время."))
+
+        with running_app(database, self.generator) as url:
+            status, before, _ = self.exchange(f"{ANALYSES}/previous-id/decision", base=url)
+            self.assertEqual((status, before["queue"], before["note"]), (200, "specialist", "Уточнить время."))
+            ticket = "Как для роли SM добавить разрешение на создание индексов?"
+            self.behavior = lambda _: (503, {"error": "loading"})
+            status, analysis, _ = self.exchange(ANALYSES, "POST", {"ticket_text": ticket}, base=url)
+            self.assertEqual((status, analysis["category"], analysis["outcome"]), (201, "access", "draft_reply"))
+            self.assertEqual(analysis["source"]["id"], "role-index-create")
+            draft = analysis["draft"]
+            self.assertIn("indices:admin/create", draft)
+            self.assertIn("маску нужных индексов", draft)
+            self.assertEqual(self.model_calls, [])
+            path = f"{ANALYSES}/{analysis['id']}/decision"
+            status, card, _ = self.exchange(path, "PUT", {"note": draft}, base=url)
+            self.assertEqual((status, card["queue"], card["category"]), (201, "first_line", "access"))
+
+        with running_app(database, self.generator) as url:
+            self.assertEqual(self.exchange(path, base=url)[:2], (200, card))
+            self.assertEqual(self.exchange(f"{ANALYSES}/previous-id/decision", base=url)[:2], (200, before))
+
+    def test_verified_notes_give_text_without_waiting_for_generation(self):
+        cases = (
+            ("Как ограничить выдачу поиска, оставить первые 20 строк запроса?", "search-limit", "20"),
+            ("Как дать роли право только на просмотр дашборда?", "dashboard-access", "Чтение"),
+            ("Где посмотреть историю поисковых запросов?", "search-history", "нижней части"),
+        )
+        for ticket, source, phrase in cases:
+            with self.subTest(source=source):
+                analysis, _ = self.analyze(ticket)
+                self.assertEqual(analysis["outcome"], "draft_reply")
+                self.assertEqual(analysis["source"]["id"], source)
+                self.assertIn(phrase, analysis["draft"])
+        self.assertEqual(self.model_calls, [])
+        self.assertEqual(self.trace_rows(), [])
 
     def test_explicit_hour_ranges_get_manual_relative_interval_instructions(self):
         cases = (

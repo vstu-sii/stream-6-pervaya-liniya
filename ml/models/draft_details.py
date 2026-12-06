@@ -32,6 +32,7 @@ THRESHOLD = re.compile(r"\b(?:не ниже|не меньше|не менее|м
 NAMED_FIELD = re.compile(rf"\bполе\s+(?:называется\s+)?`?({FIELD_NAME})\b", re.I)
 FILTER_NAME = re.compile(rf"\bсистемно[еи]\s+имя\s*(?::|—)?\s+`?({FIELD_NAME})\b", re.I)
 EXISTING_DASHBOARD = re.compile(r"\b(?:существующ\w*|уже\s+созданн\w*|готов\w*)\s+дашборд")
+ROW_LIMIT = re.compile(r"\b(?:первые|до|оставить)\s+(\d+)\s+(?:строк\w*|результат\w*|событи\w*)\b")
 
 
 @dataclass(frozen=True)
@@ -122,6 +123,12 @@ def draft_details(ticket, source_id, excerpt):
         )
     if source_id == "search-where":
         return where_details(normalized, ticket) or DraftDetails(excerpt)
+    if source_id == "search-limit" and (limit := ROW_LIMIT.search(normalized)):
+        count = limit[1]
+        return DraftDetails(
+            f"Используйте команду head и укажите {count} как количество первых строк результата.",
+            (r"\bhead\b", rf"\b{count}\b"),
+        )
     if source_id == "dashboard-panel" and EXISTING_DASHBOARD.search(normalized):
         return DraftDetails(
             "Во вкладке «Визуализация» нажмите «Добавить на дашборд». В диалоге выберите "

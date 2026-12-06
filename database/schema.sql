@@ -1,7 +1,3 @@
-PRAGMA foreign_keys = ON;
-
-BEGIN IMMEDIATE;
-
 CREATE TABLE IF NOT EXISTS knowledge_sources (
     id TEXT NOT NULL PRIMARY KEY CHECK (length(trim(id)) > 0),
     title TEXT NOT NULL CHECK (length(trim(title)) > 0),
@@ -12,7 +8,7 @@ CREATE TABLE IF NOT EXISTS knowledge_sources (
 CREATE TABLE IF NOT EXISTS analyses (
     id TEXT NOT NULL PRIMARY KEY CHECK (length(trim(id)) > 0),
     ticket_text TEXT NOT NULL CHECK (length(ticket_text) <= 4000 AND length(trim(ticket_text)) > 0),
-    category TEXT NOT NULL CHECK (category IN ('search', 'dashboards', 'out_of_scope')),
+    category TEXT NOT NULL CHECK (category IN ('search', 'dashboards', 'access', 'out_of_scope')),
     outcome TEXT NOT NULL CHECK (outcome IN ('draft_reply', 'escalate', 'manual_review')),
     reason TEXT NOT NULL CHECK (length(trim(reason)) > 0),
     source_id TEXT REFERENCES knowledge_sources (id),
@@ -55,5 +51,3 @@ SELECT
 FROM decisions
 JOIN analyses ON analyses.id = decisions.analysis_id
 LEFT JOIN knowledge_sources ON knowledge_sources.id = analyses.source_id;
-
-COMMIT;

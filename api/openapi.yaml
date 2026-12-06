@@ -5,7 +5,8 @@ info:
   description: |
     Контракт MVP для одного оператора учебного стенда. Клиент сначала
     получает результат разбора и затем явно подтверждает итоговый текст.
-    Черновик генерируется для справочного вопроса с подтверждённой заметкой.
+    Для справочного вопроса с подтверждённой заметкой возвращается черновик модели
+    или проверенная инструкция из справочника.
     Без подтверждённой заметки предлагается передача специалисту.
     При сбое генератора ссылка сохраняется, а разбор продолжается вручную.
 servers:
@@ -193,7 +194,7 @@ components:
       required: [id, category, outcome, reason]
       properties:
         id: { type: string, format: uuid }
-        category: { type: string, enum: [search, dashboards, out_of_scope] }
+        category: { type: string, enum: [search, dashboards, access, out_of_scope] }
         outcome: { type: string, enum: [draft_reply, escalate, manual_review] }
         reason: { type: string, minLength: 1 }
         source:
@@ -203,7 +204,7 @@ components:
         - required: [source, draft]
           properties:
             outcome: { enum: [draft_reply] }
-            category: { enum: [search, dashboards] }
+            category: { enum: [search, dashboards, access] }
         - properties:
             outcome: { enum: [escalate] }
           not:
@@ -213,7 +214,7 @@ components:
         - required: [source]
           properties:
             outcome: { enum: [manual_review] }
-            category: { enum: [search, dashboards] }
+            category: { enum: [search, dashboards, access] }
           not:
             required: [draft]
     Decision:
@@ -223,7 +224,7 @@ components:
         analysis_id: { type: string, format: uuid }
         ticket_text:
           $ref: '#/components/schemas/OperatorText'
-        category: { type: string, enum: [search, dashboards, out_of_scope] }
+        category: { type: string, enum: [search, dashboards, access, out_of_scope] }
         outcome: { type: string, enum: [draft_reply, escalate, manual_review] }
         queue:
           $ref: '#/components/schemas/Queue'
@@ -237,7 +238,7 @@ components:
           properties:
             outcome: { enum: [draft_reply] }
             queue: { enum: [first_line] }
-            category: { enum: [search, dashboards] }
+            category: { enum: [search, dashboards, access] }
         - properties:
             outcome: { enum: [escalate] }
             queue: { enum: [specialist] }
@@ -247,7 +248,7 @@ components:
           properties:
             outcome: { enum: [manual_review] }
             queue: { enum: [manual_review] }
-            category: { enum: [search, dashboards] }
+            category: { enum: [search, dashboards, access] }
     Error:
       type: object
       required: [code, message]

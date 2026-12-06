@@ -20,7 +20,7 @@ const filters = [...document.querySelectorAll("#queue-filters button")];
 const refreshButton = byId("refresh-queue");
 const savedPanel = byId("saved-panel");
 
-const categories = { search: "Поиск", dashboards: "Дашборды", out_of_scope: "Другая тема" };
+const categories = { search: "Поиск", dashboards: "Дашборды", access: "Роли и доступ", out_of_scope: "Другая тема" };
 const queueNames = { first_line: "Первая линия", specialist: "Специалист", manual_review: "Ручной разбор" };
 const outcomes = {
   draft_reply: {
