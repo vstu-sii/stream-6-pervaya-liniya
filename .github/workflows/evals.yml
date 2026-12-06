@@ -1,0 +1,29 @@
+name: Lab 3 evals
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  lab3-evals:
+    name: Golden dataset regression
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Run Lab 3 evals
+        run: python -X utf8 tests/evals/lab3_ci.py --dataset v3 --output "$RUNNER_TEMP/lab3-eval-report.json"
+      - name: Upload eval report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: lab3-eval-report
+          path: ${{ runner.temp }}/lab3-eval-report.json
+          if-no-files-found: error

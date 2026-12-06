@@ -18,7 +18,8 @@ jobs:
           python-version: '3.12'
       - run: python scripts/check_course_files.py
       - run: python -m unittest discover -s tests
-      - run: docker compose up --build --wait --wait-timeout 60
+      - name: Smoke-test the application image
+        run: docker compose up --build --no-deps --wait --wait-timeout 60 app
       - run: curl --fail --silent --show-error http://127.0.0.1:8000/health
       - if: always()
         run: docker compose down

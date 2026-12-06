@@ -1,0 +1,1795 @@
+{
+  "input_sha256": {
+    "docs/quality/golden-dataset/lab2.jsonl": "3602ec801694d844c3def4d3fe4feff2bfb04f3e095886f4846db026741bf44c",
+    "data/knowledge/lab3.jsonl": "ae647585094972d96a7bcd191f7d7f55fbf91c6a5b4fedaea1d4eb4702cc53e6",
+    "app/triage.py": "0a58b95fa366ed96e122d3a5d452537fce30eda1fa4a9bf1c67d400fdb74bee1",
+    "ml/models/baseline.py": "367da0a7dfe2db9a0ae697da6ef7f096856a49baf40a64ed3c2d97d4eaf43a3e"
+  },
+  "finished_utc": "2026-12-05T19:11:03.700527+00:00",
+  "model": "qwen2.5-1.5b-q4-k-m",
+  "timeout_seconds": 7,
+  "max_output_tokens": 120,
+  "summaries": {
+    "all": {
+      "route_match": 39,
+      "valid_count": 39,
+      "mvp_category_match": 36,
+      "source_match": 25,
+      "source_expected": 25,
+      "mvp_draft_shown": 23,
+      "draft_expected": 23,
+      "escalate_expected": 14,
+      "false_draft_on_escalate": 0,
+      "false_source_on_escalate": 0,
+      "model_called_on_escalate": 0,
+      "timeout_cases": 2,
+      "timeout_reached": 2,
+      "mvp_api_timing": {
+        "n": 39,
+        "median_ms": 3969,
+        "p95_ms": 6000
+      },
+      "mvp_api_with_generation_timing": {
+        "n": 23,
+        "median_ms": 4953,
+        "p95_ms": 6000
+      },
+      "gold_source_drafts": 23,
+      "gold_source_timing": {
+        "n": 23,
+        "median_ms": 5016,
+        "p95_ms": 5953
+      },
+      "gold_source_input_tokens": {
+        "min": 167,
+        "max": 287
+      },
+      "gold_source_output_tokens": {
+        "min": 30,
+        "max": 70
+      }
+    },
+    "dev": {
+      "route_match": 16,
+      "valid_count": 16,
+      "mvp_category_match": 15,
+      "source_match": 11,
+      "source_expected": 11,
+      "mvp_draft_shown": 11,
+      "draft_expected": 11,
+      "escalate_expected": 5,
+      "false_draft_on_escalate": 0,
+      "false_source_on_escalate": 0,
+      "model_called_on_escalate": 0,
+      "timeout_cases": 0,
+      "timeout_reached": 0,
+      "mvp_api_timing": {
+        "n": 16,
+        "median_ms": 4462.0,
+        "p95_ms": 6000
+      },
+      "mvp_api_with_generation_timing": {
+        "n": 11,
+        "median_ms": 5026,
+        "p95_ms": 6000
+      },
+      "gold_source_drafts": 11,
+      "gold_source_timing": {
+        "n": 11,
+        "median_ms": 5110,
+        "p95_ms": 5500
+      },
+      "gold_source_input_tokens": {
+        "min": 169,
+        "max": 287
+      },
+      "gold_source_output_tokens": {
+        "min": 30,
+        "max": 70
+      }
+    },
+    "test": {
+      "route_match": 14,
+      "valid_count": 14,
+      "mvp_category_match": 12,
+      "source_match": 9,
+      "source_expected": 9,
+      "mvp_draft_shown": 8,
+      "draft_expected": 8,
+      "escalate_expected": 5,
+      "false_draft_on_escalate": 0,
+      "false_source_on_escalate": 0,
+      "model_called_on_escalate": 0,
+      "timeout_cases": 1,
+      "timeout_reached": 1,
+      "mvp_api_timing": {
+        "n": 14,
+        "median_ms": 3729.0,
+        "p95_ms": 6144
+      },
+      "mvp_api_with_generation_timing": {
+        "n": 8,
+        "median_ms": 4771.0,
+        "p95_ms": 6144
+      },
+      "gold_source_drafts": 8,
+      "gold_source_timing": {
+        "n": 8,
+        "median_ms": 4750.0,
+        "p95_ms": 5953
+      },
+      "gold_source_input_tokens": {
+        "min": 170,
+        "max": 279
+      },
+      "gold_source_output_tokens": {
+        "min": 34,
+        "max": 68
+      }
+    },
+    "holdout": {
+      "route_match": 9,
+      "valid_count": 9,
+      "mvp_category_match": 9,
+      "source_match": 5,
+      "source_expected": 5,
+      "mvp_draft_shown": 4,
+      "draft_expected": 4,
+      "escalate_expected": 4,
+      "false_draft_on_escalate": 0,
+      "false_source_on_escalate": 0,
+      "model_called_on_escalate": 0,
+      "timeout_cases": 1,
+      "timeout_reached": 1,
+      "mvp_api_timing": {
+        "n": 9,
+        "median_ms": 187,
+        "p95_ms": 5453
+      },
+      "mvp_api_with_generation_timing": {
+        "n": 4,
+        "median_ms": 4714.5,
+        "p95_ms": 5453
+      },
+      "gold_source_drafts": 4,
+      "gold_source_timing": {
+        "n": 4,
+        "median_ms": 4812.5,
+        "p95_ms": 6000
+      },
+      "gold_source_input_tokens": {
+        "min": 167,
+        "max": 260
+      },
+      "gold_source_output_tokens": {
+        "min": 30,
+        "max": 60
+      }
+    }
+  },
+  "timeout_control": {
+    "id": "SM-001",
+    "status": 201,
+    "api_ms": 203,
+    "attempts": [
+      {
+        "source_id": "search-period",
+        "model": "qwen2.5-1.5b-q4-k-m",
+        "attempt": 1,
+        "started_at": "2026-12-05T19:09:11.898107+00:00",
+        "status": "timeout",
+        "http_status": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "latency_ms": 172,
+        "response": null
+      }
+    ],
+    "analysis_id": "de64611e-9326-4899-8726-a92feff0401a",
+    "action": "manual_review",
+    "queue": "manual_review",
+    "category": "search",
+    "source_note": "search-period",
+    "draft": null,
+    "reason": "Генератор не ответил вовремя. Ссылка сохранена. Запишите следующий шаг. После подтверждения карточка останется на первой линии."
+  },
+  "browser_workflow_ids": [
+    "SM-041",
+    "SM-042"
+  ],
+  "cases": [
+    {
+      "id": "SM-001",
+      "split": "dev",
+      "expected": {
+        "category": "search",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "search-period"
+      },
+      "mvp": {
+        "status": 201,
+        "api_ms": 5026,
+        "attempts": [
+          {
+            "source_id": "search-period",
+            "model": "qwen2.5-1.5b-q4-k-m",
+            "attempt": 1,
+            "started_at": "2026-12-05T19:07:20.411132+00:00",
+            "status": "ok",
+            "http_status": 200,
+            "input_tokens": 196,
+            "output_tokens": 70,
+            "latency_ms": 5016
+          }
+        ],
+        "analysis_id": "2741c80f-d688-4c9c-80c2-76cbe72f33e9",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "search",
+        "source_note": "search-period",
+        "draft": "Верхней части раздела «Поиск» откройте поле интервал и на вкладке «Относительное» вручную задайте начало на два часа назад. Конец — текущий момент. Нажмите «Обновить».",
+        "reason": "Сверьте черновик со статьёй. После подтверждения карточка появится в очереди «Первая линия»."
+      },
+      "with_gold_source": {
+        "analysis_id": "gold:SM-001",
+        "status": "ok",
+        "draft": "Верхней части раздела «Поиск» откройте поле интервал и на вкладке «Относительное» вручную задайте начало на два часа назад. Конец — текущий момент. Нажмите «Обновить».",
+        "attempts": [
+          {
+            "source_id": "search-period",
+            "model": "qwen2.5-1.5b-q4-k-m",
+            "attempt": 1,
+            "started_at": "2026-12-05T19:09:13.437535+00:00",
+            "status": "ok",
+            "http_status": 200,
+            "input_tokens": 196,
+            "output_tokens": 70,
+            "latency_ms": 5110
+          }
+        ]
+      }
+    },
+    {
+      "id": "SM-002",
+      "split": "dev",
+      "expected": {
+        "category": "search",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "search-events"
+      },
+      "mvp": {
+        "status": 201,
+        "api_ms": 3798,
+        "attempts": [
+          {
+            "source_id": "search-events",
+            "model": "qwen2.5-1.5b-q4-k-m",
+            "attempt": 1,
+            "started_at": "2026-12-05T19:07:25.447362+00:00",
+            "status": "ok",
+            "http_status": 200,
+            "input_tokens": 169,
+            "output_tokens": 44,
+            "latency_ms": 3797
+          }
+        ],
+        "analysis_id": "b7e7a742-4589-4d81-bb9b-f126b54f68de",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "search",
+        "source_note": "search-events",
+        "draft": "В списке событий под гистограммой раскройте нужную запись, чтобы увидеть значения её полей.",
+        "reason": "Сверьте черновик со статьёй. После подтверждения карточка появится в очереди «Первая линия»."
+      },
+      "with_gold_source": {
+        "analysis_id": "gold:SM-002",
+        "status": "ok",
+        "draft": "В списке событий под гистограммой раскройте нужную запись, чтобы увидеть значения её полей.",
+        "attempts": [
+          {
+            "source_id": "search-events",
+            "model": "qwen2.5-1.5b-q4-k-m",
+            "attempt": 1,
+            "started_at": "2026-12-05T19:09:18.546345+00:00",
+            "status": "ok",
+            "http_status": 200,
+            "input_tokens": 169,
+            "output_tokens": 44,
+            "latency_ms": 3828
+          }
+        ]
+      }
+    },
+    {
+      "id": "SM-003",
+      "split": "dev",
+      "expected": {
+        "category": "search",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "search-fields"
+      },
+      "mvp": {
+        "status": 201,
+        "api_ms": 5471,
+        "attempts": [
+          {
+            "source_id": "search-fields",
+            "model": "qwen2.5-1.5b-q4-k-m",
+            "attempt": 1,
+            "started_at": "2026-12-05T19:07:29.259505+00:00",
+            "status": "ok",
+            "http_status": 200,
+            "input_tokens": 263,
+            "output_tokens": 60,
+            "latency_ms": 5469
+          }
+        ],
+        "analysis_id": "1d3698c4-32e1-44b3-8ae2-6293cde80e67",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "search",
+        "source_note": "search-fields",
+        "draft": "Используйте команду fields и укажите через запятую технические имена полей, которые хотите оставить. Имена можно посмотреть в списке полей результатов поиска.",
+        "reason": "Сверьте черновик со статьёй. После подтверждения карточка появится в очереди «Первая линия»."
+      },
+      "with_gold_source": {
+        "analysis_id": "gold:SM-003",
+        "status": "ok",
+        "draft": "Используйте команду fields и укажите через запятую технические имена полей, которые хотите оставить. Имена можно посмотреть в списке полей результатов поиска.",
+        "attempts": [
+          {
+            "source_id": "search-fields",
+            "model": "qwen2.5-1.5b-q4-k-m",
+            "attempt": 1,
+            "started_at": "2026-12-05T19:09:22.377252+00:00",
+            "status": "ok",
+            "http_status": 200,
+            "input_tokens": 263,
+            "output_tokens": 60,
+            "latency_ms": 5469
+          }
+        ]
+      }
+    },
+    {
+      "id": "SM-004",
+      "split": "dev",
+      "expected": {
+        "category": "search",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "search-where"
+      },
+      "mvp": {
+        "status": 201,
+        "api_ms": 4515,
+        "attempts": [
+          {
+            "source_id": "search-where",
+            "model": "qwen2.5-1.5b-q4-k-m",
+            "attempt": 1,
+            "started_at": "2026-12-05T19:07:34.757694+00:00",
+            "status": "ok",
+            "http_status": 200,
+            "input_tokens": 287,
+            "output_tokens": 30,
+            "latency_ms": 4515
+          }
+        ],
+        "analysis_id": "2c540f73-6480-4575-8227-8dfcd6195de9",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "search",
+        "source_note": "search-where",
+        "draft": "Используйте команду where с условием по вычисленному полю.",
+        "reason": "Сверьте черновик со статьёй. После подтверждения карточка появится в очереди «Первая линия»."
+      },
+      "with_gold_source": {
+        "analysis_id": "gold:SM-004",
+        "status": "ok",
+        "draft": "Используйте команду where с условием по вычисленному полю.",
+        "attempts": [
+          {
+            "source_id": "search-where",
+            "model": "qwen2.5-1.5b-q4-k-m",
+            "attempt": 1,
+            "started_at": "2026-12-05T19:09:27.848059+00:00",
+            "status": "ok",
+            "http_status": 200,
+            "input_tokens": 287,
+            "output_tokens": 30,
+            "latency_ms": 4375
+          }
+        ]
+      }
+    },
+    {
+      "id": "SM-005",
+      "split": "dev",
+      "expected": {
+        "category": "dashboards",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "dashboard-panel"
+      },
+      "mvp": {
+        "status": 201,
+        "api_ms": 4409,
+        "attempts": [
+          {
+            "source_id": "dashboard-panel",
+            "model": "qwen2.5-1.5b-q4-k-m",
+            "attempt": 1,
+            "started_at": "2026-12-05T19:07:39.290776+00:00",
+            "status": "ok",
+            "http_status": 200,
+            "input_tokens": 191,
+            "output_tokens": 56,
+            "latency_ms": 4391
+          }
+        ],
+        "analysis_id": "7c928224-8474-4b12-a1d3-8af548d5a740",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "dashboards",
+        "source_note": "dashboard-panel",
+        "draft": "Во вкладке «Визуализация» в поиске нажмите «Добавить на дашборд» и заполните поля открывшегося диалога.",
+        "reason": "Сверьте черновик со статьёй. После подтверждения карточка появится в очереди «Первая линия»."
+      },
+      "with_gold_source": {
+        "analysis_id": "gold:SM-005",
+        "status": "ok",
+        "draft": "Во вкладке «Визуализация» в поиске нажмите «Добавить на дашборд» и заполните поля открывшегося диалога.",
+        "attempts": [
+          {
+            "source_id": "dashboard-panel",
+            "model": "qwen2.5-1.5b-q4-k-m",
+            "attempt": 1,
+            "started_at": "2026-12-05T19:09:32.227179+00:00",
+            "status": "ok",
+            "http_status": 200,
+            "input_tokens": 191,
+            "output_tokens": 56,
+            "latency_ms": 4437
+          }
+        ]
+      }
+    },
+    {
+      "id": "SM-006",
+      "split": "dev",
+      "expected": {
+        "category": "dashboards",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "dashboard-period"
+      },
+      "mvp": {
+        "status": 201,
+        "api_ms": 4564,
+        "attempts": [
+          {
+            "source_id": "dashboard-period",
+            "model": "qwen2.5-1.5b-q4-k-m",
+            "attempt": 1,
+            "started_at": "2026-12-05T19:07:43.699650+00:00",
+            "status": "ok",
+            "http_status": 200,
+            "input_tokens": 188,
+            "output_tokens": 55,
+            "latency_ms": 4563
+          }
+        ],
+        "analysis_id": "eb433186-7c98-4722-b824-ad7f90989327",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "dashboards",
+        "source_note": "dashboard-period",
+        "draft": "В левом верхнем углу дашборда выберите нужный период во временном фильтре. Он влияет на панели, которые используют этот фильтр.",
+        "reason": "Сверьте черновик со статьёй. После подтверждения карточка появится в очереди «Первая линия»."
+      },
+      "with_gold_source": {
+        "analysis_id": "gold:SM-006",
+        "status": "ok",
+        "draft": "В левом верхнем углу дашборда выберите нужный период во временном фильтре. Он влияет на панели, которые используют этот фильтр.",
+        "attempts": [
+          {
+            "source_id": "dashboard-period",
+            "model": "qwen2.5-1.5b-q4-k-m",
+            "attempt": 1,
+            "started_at": "2026-12-05T19:09:36.659293+00:00",
+            "status": "ok",
+            "http_status": 200,
+            "input_tokens": 188,
+            "output_tokens": 55,
+            "latency_ms": 4344
+          }
+        ]
+      }
+    },
+    {
+      "id": "SM-007",
+      "split": "dev",
+      "expected": {
+        "category": "dashboards",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "dashboard-filter"
+      },
+      "mvp": {
+        "status": 201,
+        "api_ms": 5047,
+        "attempts": [
+          {
+            "source_id": "dashboard-filter",
+            "model": "qwen2.5-1.5b-q4-k-m",
+            "attempt": 1,
+            "started_at": "2026-12-05T19:07:48.294055+00:00",
+            "status": "ok",
+            "http_status": 200,
+            "input_tokens": 214,
+            "output_tokens": 68,
+            "latency_ms": 5031
+          }
+        ],
+        "analysis_id": "f9e1b094-3bd7-4b6a-8a38-9906f3a898e6",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "dashboards",
+        "source_note": "dashboard-filter",
+        "draft": "Подставьте в запрос визуализации токен с системным именем фильтра между двумя знаками доллара. Смените опцию фильтра и проверьте, что панель использует выбранное значение.",
+        "reason": "Сверьте черновик со статьёй. После подтверждения карточка появится в очереди «Первая линия»."
+      },
+      "with_gold_source": {
+        "analysis_id": "gold:SM-007",
+        "status": "ok",
+        "draft": "Подставьте в запрос визуализации токен с системным именем фильтра между двумя знаками доллара. Смените опцию фильтра и проверьте, что панель использует выбранное значение.",
+        "attempts": [
+          {
+            "source_id": "dashboard-filter",
+            "model": "qwen2.5-1.5b-q4-k-m",
+            "attempt": 1,
+            "started_at": "2026-12-05T19:09:41.006686+00:00",
+            "status": "ok",
+            "http_status": 200,
+            "input_tokens": 214,
+            "output_tokens": 68,
+            "latency_ms": 5328
+          }
+        ]
+      }
+    },
+    {
+      "id": "SM-008",
+      "split": "dev",
+      "expected": {
+        "category": "search",
+        "action": "escalate",
+        "queue": "specialist",
+        "source_note": null
+      },
+      "mvp": {
+        "status": 201,
+        "api_ms": 8,
+        "attempts": [],
+        "analysis_id": "05024b54-65ab-4491-a4f6-ad8398dc00de",
+        "action": "escalate",
+        "queue": "specialist",
+        "category": "search",
+        "source_note": null,
+        "draft": null,
+        "reason": "Подходящий источник не подтверждён. Укажите, что нужно уточнить специалисту."
+      }
+    },
+    {
+      "id": "SM-009",
+      "split": "dev",
+      "expected": {
+        "category": "dashboards",
+        "action": "escalate",
+        "queue": "specialist",
+        "source_note": null
+      },
+      "mvp": {
+        "status": 201,
+        "api_ms": 7,
+        "attempts": [],
+        "analysis_id": "2a8ebf7e-bbed-49a0-98bc-1a3513aafe3a",
+        "action": "escalate",
+        "queue": "specialist",
+        "category": "dashboards",
+        "source_note": null,
+        "draft": null,
+        "reason": "Подходящий источник не подтверждён. Укажите, что нужно уточнить специалисту."
+      }
+    },
+    {
+      "id": "SM-010",
+      "split": "dev",
+      "expected": {
+        "category": "out_of_scope",
+        "action": "escalate",
+        "queue": "specialist",
+        "source_note": null
+      },
+      "mvp": {
+        "status": 201,
+        "api_ms": 7,
+        "attempts": [],
+        "analysis_id": "4e12af63-fbd4-41e7-8898-d345b8a4a699",
+        "action": "escalate",
+        "queue": "specialist",
+        "category": "out_of_scope",
+        "source_note": null,
+        "draft": null,
+        "reason": "Подходящий источник не подтверждён. Укажите, что нужно уточнить специалисту."
+      }
+    },
+    {
+      "id": "SM-011",
+      "split": "dev",
+      "expected": {
+        "category": "search",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "search-period"
+      },
+      "mvp": {
+        "status": 201,
+        "api_ms": 3969,
+        "attempts": [
+          {
+            "source_id": "search-period",
+            "model": "qwen2.5-1.5b-q4-k-m",
+            "attempt": 1,
+            "started_at": "2026-12-05T19:07:53.461738+00:00",
+            "status": "ok",
+            "http_status": 200,
+            "input_tokens": 179,
+            "output_tokens": 48,
+            "latency_ms": 3937
+          }
+        ],
+        "analysis_id": "b9e08fc7-e985-49f9-8650-2c1f173c801f",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "search",
+        "source_note": "search-period",
+        "draft": "В верхней части раздела «Поиск» выберите нужный временной интервал и нажмите «Обновить», чтобы запустить запрос.",
+        "reason": "Сверьте черновик со статьёй. После подтверждения карточка появится в очереди «Первая линия»."
+      },
+      "with_gold_source": {
+        "analysis_id": "gold:SM-011",
+        "status": "ok",
+        "draft": "В верхней части раздела «Поиск» выберите нужный временной интервал и нажмите «Обновить», чтобы запустить запрос.",
+        "attempts": [
+          {
+            "source_id": "search-period",
+            "model": "qwen2.5-1.5b-q4-k-m",
+            "attempt": 1,
+            "started_at": "2026-12-05T19:09:46.338032+00:00",
+            "status": "ok",
+            "http_status": 200,
+            "input_tokens": 179,
+            "output_tokens": 48,
+            "latency_ms": 3875
+          }
+        ]
+      }
+    },
+    {
+      "id": "SM-012",
+      "split": "dev",
+      "expected": {
+        "category": "dashboards",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "dashboard-period"
+      },
+      "mvp": {
+        "status": 201,
+        "api_ms": 5086,
+        "attempts": [
+          {
+            "source_id": "dashboard-period",
+            "model": "qwen2.5-1.5b-q4-k-m",
+            "attempt": 1,
+            "started_at": "2026-12-05T19:07:57.469836+00:00",
+            "status": "ok",
+            "http_status": 200,
+            "input_tokens": 193,
+            "output_tokens": 66,
+            "latency_ms": 5078
+          }
+        ],
+        "analysis_id": "cb9de30a-6a38-4738-b1a6-083ab0b326ef",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "dashboards",
+        "source_note": "dashboard-period",
+        "draft": "Откройте временной фильтр в левом верхнем углу дашборда. На вкладке «Относительное» вручную задайте начало на три часа назад, а конец — текущий момент.",
+        "reason": "Сверьте черновик со статьёй. После подтверждения карточка появится в очереди «Первая линия»."
+      },
+      "with_gold_source": {
+        "analysis_id": "gold:SM-012",
+        "status": "ok",
+        "draft": "Откройте временной фильтр в левом верхнем углу дашборда. На вкладке «Относительное» вручную задайте начало на три часа назад, а конец — текущий момент.",
+        "attempts": [
+          {
+            "source_id": "dashboard-period",
+            "model": "qwen2.5-1.5b-q4-k-m",
+            "attempt": 1,
+            "started_at": "2026-12-05T19:09:50.200532+00:00",
+            "status": "ok",
+            "http_status": 200,
+            "input_tokens": 193,
+            "output_tokens": 66,
+            "latency_ms": 5500
+          }
+        ]
+      }
+    },
+    {
+      "id": "SM-013",
+      "split": "dev",
+      "expected": {
+        "category": "search",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "search-fields"
+      },
+      "mvp": {
+        "status": 201,
+        "api_ms": 6000,
+        "attempts": [
+          {
+            "source_id": "search-fields",
+            "model": "qwen2.5-1.5b-q4-k-m",
+            "attempt": 1,
+            "started_at": "2026-12-05T19:08:02.565415+00:00",
+            "status": "ok",
+            "http_status": 200,
+            "input_tokens": 260,
+            "output_tokens": 60,
+            "latency_ms": 5985
+          }
+        ],
+        "analysis_id": "2c2a29fc-0b6b-445d-bc23-657b57ce76bf",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "search",
+        "source_note": "search-fields",
+        "draft": "Используйте команду fields и укажите через запятую технические имена полей, которые хотите оставить. Имена можно посмотреть в списке полей результатов поиска.",
+        "reason": "Сверьте черновик со статьёй. После подтверждения карточка появится в очереди «Первая линия»."
+      },
+      "with_gold_source": {
+        "analysis_id": "gold:SM-013",
+        "status": "ok",
+        "draft": "Используйте команду fields и укажите через запятую технические имена полей, которые хотите оставить. Имена можно посмотреть в списке полей результатов поиска.",
+        "attempts": [
+          {
+            "source_id": "search-fields",
+            "model": "qwen2.5-1.5b-q4-k-m",
+            "attempt": 1,
+            "started_at": "2026-12-05T19:09:55.702723+00:00",
+            "status": "ok",
+            "http_status": 200,
+            "input_tokens": 260,
+            "output_tokens": 60,
+            "latency_ms": 5391
+          }
+        ]
+      }
+    },
+    {
+      "id": "SM-014",
+      "split": "dev",
+      "expected": {
+        "category": "dashboards",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "dashboard-filter"
+      },
+      "mvp": {
+        "status": 201,
+        "api_ms": 5293,
+        "attempts": [
+          {
+            "source_id": "dashboard-filter",
+            "model": "qwen2.5-1.5b-q4-k-m",
+            "attempt": 1,
+            "started_at": "2026-12-05T19:08:08.574273+00:00",
+            "status": "ok",
+            "http_status": 200,
+            "input_tokens": 204,
+            "output_tokens": 68,
+            "latency_ms": 5297
+          }
+        ],
+        "analysis_id": "66d84897-af33-4c41-b256-197b3cf503ed",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "dashboards",
+        "source_note": "dashboard-filter",
+        "draft": "Подставьте в запрос визуализации токен с системным именем фильтра между двумя знаками доллара. Смените опцию фильтра и проверьте, что панель использует выбранное значение.",
+        "reason": "Сверьте черновик со статьёй. После подтверждения карточка появится в очереди «Первая линия»."
+      },
+      "with_gold_source": {
+        "analysis_id": "gold:SM-014",
+        "status": "ok",
+        "draft": "Подставьте в запрос визуализации токен с системным именем фильтра между двумя знаками доллара. Смените опцию фильтра и проверьте, что панель использует выбранное значение.",
+        "attempts": [
+          {
+            "source_id": "dashboard-filter",
+            "model": "qwen2.5-1.5b-q4-k-m",
+            "attempt": 1,
+            "started_at": "2026-12-05T19:10:01.099872+00:00",
+            "status": "ok",
+            "http_status": 200,
+            "input_tokens": 204,
+            "output_tokens": 68,
+            "latency_ms": 5500
+          }
+        ]
+      }
+    },
+    {
+      "id": "SM-015",
+      "split": "dev",
+      "expected": {
+        "category": "search",
+        "action": "escalate",
+        "queue": "specialist",
+        "source_note": null
+      },
+      "mvp": {
+        "status": 201,
+        "api_ms": 10,
+        "attempts": [],
+        "analysis_id": "5d91a961-9077-48aa-95e3-32d754112cfb",
+        "action": "escalate",
+        "queue": "specialist",
+        "category": "search",
+        "source_note": null,
+        "draft": null,
+        "reason": "Подходящий источник не подтверждён. Укажите, что нужно уточнить специалисту."
+      }
+    },
+    {
+      "id": "SM-016",
+      "split": "dev",
+      "expected": {
+        "category": "out_of_scope",
+        "action": "escalate",
+        "queue": "specialist",
+        "source_note": null
+      },
+      "mvp": {
+        "status": 201,
+        "api_ms": 8,
+        "attempts": [],
+        "analysis_id": "2bf68dab-96e6-4486-9b07-40dbca69ac88",
+        "action": "escalate",
+        "queue": "specialist",
+        "category": "dashboards",
+        "source_note": null,
+        "draft": null,
+        "reason": "Подходящий источник не подтверждён. Укажите, что нужно уточнить специалисту."
+      }
+    },
+    {
+      "id": "SM-017",
+      "split": "test",
+      "expected": {
+        "category": "search",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "search-period"
+      },
+      "mvp": {
+        "status": 201,
+        "api_ms": 4128,
+        "attempts": [
+          {
+            "source_id": "search-period",
+            "model": "qwen2.5-1.5b-q4-k-m",
+            "attempt": 1,
+            "started_at": "2026-12-05T19:08:13.917165+00:00",
+            "status": "ok",
+            "http_status": 200,
+            "input_tokens": 178,
+            "output_tokens": 48,
+            "latency_ms": 4125
+          }
+        ],
+        "analysis_id": "3852aa50-7e49-49e3-87e9-4f7e0d390eba",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "search",
+        "source_note": "search-period",
+        "draft": "В верхней части раздела «Поиск» выберите нужный временной интервал и нажмите «Обновить», чтобы запустить запрос.",
+        "reason": "Сверьте черновик со статьёй. После подтверждения карточка появится в очереди «Первая линия»."
+      },
+      "with_gold_source": {
+        "analysis_id": "gold:SM-017",
+        "status": "ok",
+        "draft": "В верхней части раздела «Поиск» выберите нужный временной интервал и нажмите «Обновить», чтобы запустить запрос.",
+        "attempts": [
+          {
+            "source_id": "search-period",
+            "model": "qwen2.5-1.5b-q4-k-m",
+            "attempt": 1,
+            "started_at": "2026-12-05T19:10:06.597750+00:00",
+            "status": "ok",
+            "http_status": 200,
+            "input_tokens": 178,
+            "output_tokens": 48,
+            "latency_ms": 3921
+          }
+        ]
+      }
+    },
+    {
+      "id": "SM-018",
+      "split": "test",
+      "expected": {
+        "category": "search",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "search-events"
+      },
+      "mvp": {
+        "status": 201,
+        "api_ms": 3330,
+        "attempts": [
+          {
+            "source_id": "search-events",
+            "model": "qwen2.5-1.5b-q4-k-m",
+            "attempt": 1,
+            "started_at": "2026-12-05T19:08:18.054981+00:00",
+            "status": "ok",
+            "http_status": 200,
+            "input_tokens": 170,
+            "output_tokens": 34,
+            "latency_ms": 3328
+          }
+        ],
+        "analysis_id": "31d61de5-9b31-4c63-99c1-98651d1d731f",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "search",
+        "source_note": "search-events",
+        "draft": "В списке событий выберите нужную запись, чтобы увидеть значения её полей.",
+        "reason": "Сверьте черновик со статьёй. После подтверждения карточка появится в очереди «Первая линия»."
+      },
+      "with_gold_source": {
+        "analysis_id": "gold:SM-018",
+        "status": "ok",
+        "draft": "В списке событий выберите нужную запись, чтобы увидеть значения её полей.",
+        "attempts": [
+          {
+            "source_id": "search-events",
+            "model": "qwen2.5-1.5b-q4-k-m",
+            "attempt": 1,
+            "started_at": "2026-12-05T19:10:10.516296+00:00",
+            "status": "ok",
+            "http_status": 200,
+            "input_tokens": 170,
+            "output_tokens": 34,
+            "latency_ms": 3282
+          }
+        ]
+      }
+    },
+    {
+      "id": "SM-019",
+      "split": "test",
+      "expected": {
+        "category": "search",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "search-fields"
+      },
+      "mvp": {
+        "status": 201,
+        "api_ms": 5688,
+        "attempts": [
+          {
+            "source_id": "search-fields",
+            "model": "qwen2.5-1.5b-q4-k-m",
+            "attempt": 1,
+            "started_at": "2026-12-05T19:08:21.393591+00:00",
+            "status": "ok",
+            "http_status": 200,
+            "input_tokens": 274,
+            "output_tokens": 60,
+            "latency_ms": 5672
+          }
+        ],
+        "analysis_id": "cd08cdbe-3a55-46be-8126-087ac77cf35b",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "search",
+        "source_note": "search-fields",
+        "draft": "Используйте команду fields и укажите через запятую технические имена полей, которые хотите оставить. Имена можно посмотреть в списке полей результатов поиска.",
+        "reason": "Сверьте черновик со статьёй. После подтверждения карточка появится в очереди «Первая линия»."
+      },
+      "with_gold_source": {
+        "analysis_id": "gold:SM-019",
+        "status": "ok",
+        "draft": "Используйте команду fields и укажите через запятую технические имена полей, которые хотите оставить. Имена можно посмотреть в списке полей результатов поиска.",
+        "attempts": [
+          {
+            "source_id": "search-fields",
+            "model": "qwen2.5-1.5b-q4-k-m",
+            "attempt": 1,
+            "started_at": "2026-12-05T19:10:13.795307+00:00",
+            "status": "ok",
+            "http_status": 200,
+            "input_tokens": 274,
+            "output_tokens": 60,
+            "latency_ms": 5547
+          }
+        ]
+      }
+    },
+    {
+      "id": "SM-020",
+      "split": "test",
+      "expected": {
+        "category": "search",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "search-where"
+      },
+      "mvp": {
+        "status": 201,
+        "api_ms": 5640,
+        "attempts": [
+          {
+            "source_id": "search-where",
+            "model": "qwen2.5-1.5b-q4-k-m",
+            "attempt": 1,
+            "started_at": "2026-12-05T19:08:27.112061+00:00",
+            "status": "ok",
+            "http_status": 200,
+            "input_tokens": 276,
+            "output_tokens": 61,
+            "latency_ms": 5625
+          }
+        ],
+        "analysis_id": "2c694a33-af2e-4d3d-b2df-bbadd2b45f5c",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "search",
+        "source_note": "search-where",
+        "draft": "Используйте команду where с условием по вычисленному полю. Если нужно убрать группы со счётчиком меньше порога, оставьте значения больше или равные этому порогу через >=.",
+        "reason": "Сверьте черновик со статьёй. После подтверждения карточка появится в очереди «Первая линия»."
+      },
+      "with_gold_source": {
+        "analysis_id": "gold:SM-020",
+        "status": "ok",
+        "draft": "Используйте команду where с условием по вычисленному полю. Если нужно убрать группы со счётчиком меньше порога, оставьте значения больше или равные этому порогу через >=.",
+        "attempts": [
+          {
+            "source_id": "search-where",
+            "model": "qwen2.5-1.5b-q4-k-m",
+            "attempt": 1,
+            "started_at": "2026-12-05T19:10:19.355463+00:00",
+            "status": "ok",
+            "http_status": 200,
+            "input_tokens": 276,
+            "output_tokens": 61,
+            "latency_ms": 5953
+          }
+        ]
+      }
+    },
+    {
+      "id": "SM-021",
+      "split": "test",
+      "expected": {
+        "category": "dashboards",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "dashboard-panel"
+      },
+      "mvp": {
+        "status": 201,
+        "api_ms": 4501,
+        "attempts": [
+          {
+            "source_id": "dashboard-panel",
+            "model": "qwen2.5-1.5b-q4-k-m",
+            "attempt": 1,
+            "started_at": "2026-12-05T19:08:32.762986+00:00",
+            "status": "ok",
+            "http_status": 200,
+            "input_tokens": 190,
+            "output_tokens": 56,
+            "latency_ms": 4485
+          }
+        ],
+        "analysis_id": "9e9344e7-d7e3-4673-952e-67c97597b617",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "dashboards",
+        "source_note": "dashboard-panel",
+        "draft": "Во вкладке «Визуализация» в поиске нажмите «Добавить на дашборд» и заполните поля открывшегося диалога.",
+        "reason": "Сверьте черновик со статьёй. После подтверждения карточка появится в очереди «Первая линия»."
+      },
+      "with_gold_source": {
+        "analysis_id": "gold:SM-021",
+        "status": "ok",
+        "draft": "Во вкладке «Визуализация» в поиске нажмите «Добавить на дашборд» и заполните поля открывшегося диалога.",
+        "attempts": [
+          {
+            "source_id": "dashboard-panel",
+            "model": "qwen2.5-1.5b-q4-k-m",
+            "attempt": 1,
+            "started_at": "2026-12-05T19:10:25.300238+00:00",
+            "status": "ok",
+            "http_status": 200,
+            "input_tokens": 190,
+            "output_tokens": 56,
+            "latency_ms": 4484
+          }
+        ]
+      }
+    },
+    {
+      "id": "SM-022",
+      "split": "test",
+      "expected": {
+        "category": "dashboards",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "dashboard-period"
+      },
+      "mvp": {
+        "status": 201,
+        "api_ms": 4456,
+        "attempts": [
+          {
+            "source_id": "dashboard-period",
+            "model": "qwen2.5-1.5b-q4-k-m",
+            "attempt": 1,
+            "started_at": "2026-12-05T19:08:37.273585+00:00",
+            "status": "ok",
+            "http_status": 200,
+            "input_tokens": 180,
+            "output_tokens": 55,
+            "latency_ms": 4454
+          }
+        ],
+        "analysis_id": "bfe73dbc-6bea-4ba6-86e9-563fa9a18957",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "dashboards",
+        "source_note": "dashboard-period",
+        "draft": "В левом верхнем углу дашборда выберите нужный период во временном фильтре. Он влияет на панели, которые используют этот фильтр.",
+        "reason": "Сверьте черновик со статьёй. После подтверждения карточка появится в очереди «Первая линия»."
+      },
+      "with_gold_source": {
+        "analysis_id": "gold:SM-022",
+        "status": "ok",
+        "draft": "В левом верхнем углу дашборда выберите нужный период во временном фильтре. Он влияет на панели, которые используют этот фильтр.",
+        "attempts": [
+          {
+            "source_id": "dashboard-period",
+            "model": "qwen2.5-1.5b-q4-k-m",
+            "attempt": 1,
+            "started_at": "2026-12-05T19:10:29.782909+00:00",
+            "status": "ok",
+            "http_status": 200,
+            "input_tokens": 180,
+            "output_tokens": 55,
+            "latency_ms": 4328
+          }
+        ]
+      }
+    },
+    {
+      "id": "SM-023",
+      "split": "test",
+      "expected": {
+        "category": "dashboards",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "dashboard-filter"
+      },
+      "mvp": {
+        "status": 201,
+        "api_ms": 5041,
+        "attempts": [
+          {
+            "source_id": "dashboard-filter",
+            "model": "qwen2.5-1.5b-q4-k-m",
+            "attempt": 1,
+            "started_at": "2026-12-05T19:08:41.739665+00:00",
+            "status": "ok",
+            "http_status": 200,
+            "input_tokens": 198,
+            "output_tokens": 68,
+            "latency_ms": 5031
+          }
+        ],
+        "analysis_id": "adc81210-571d-4041-ae0c-805d00d74f38",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "dashboards",
+        "source_note": "dashboard-filter",
+        "draft": "Подставьте в запрос визуализации токен с системным именем фильтра между двумя знаками доллара. Смените опцию фильтра и проверьте, что панель использует выбранное значение.",
+        "reason": "Сверьте черновик со статьёй. После подтверждения карточка появится в очереди «Первая линия»."
+      },
+      "with_gold_source": {
+        "analysis_id": "gold:SM-023",
+        "status": "ok",
+        "draft": "Подставьте в запрос визуализации токен с системным именем фильтра между двумя знаками доллара. Смените опцию фильтра и проверьте, что панель использует выбранное значение.",
+        "attempts": [
+          {
+            "source_id": "dashboard-filter",
+            "model": "qwen2.5-1.5b-q4-k-m",
+            "attempt": 1,
+            "started_at": "2026-12-05T19:10:34.114810+00:00",
+            "status": "ok",
+            "http_status": 200,
+            "input_tokens": 198,
+            "output_tokens": 68,
+            "latency_ms": 5016
+          }
+        ]
+      }
+    },
+    {
+      "id": "SM-024",
+      "split": "test",
+      "expected": {
+        "category": "search",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "search-where"
+      },
+      "mvp": {
+        "status": 201,
+        "api_ms": 6144,
+        "attempts": [
+          {
+            "source_id": "search-where",
+            "model": "qwen2.5-1.5b-q4-k-m",
+            "attempt": 1,
+            "started_at": "2026-12-05T19:08:46.790630+00:00",
+            "status": "ok",
+            "http_status": 200,
+            "input_tokens": 279,
+            "output_tokens": 60,
+            "latency_ms": 6141
+          }
+        ],
+        "analysis_id": "56e6cceb-0319-48dc-836c-d72604972e63",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "search",
+        "source_note": "search-where",
+        "draft": "Используйте команду where с условием по вычисленному полю, чтобы убрать строки, где счётчик меньше десяти. Оставьте значения больше или равные этому порогу через >=.",
+        "reason": "Сверьте черновик со статьёй. После подтверждения карточка появится в очереди «Первая линия»."
+      },
+      "with_gold_source": {
+        "analysis_id": "gold:SM-024",
+        "status": "ok",
+        "draft": "Используйте команду where с условием по вычисленному полю, чтобы убрать строки, где счётчик меньше десяти. Оставьте значения больше или равные этому порогу через >=.",
+        "attempts": [
+          {
+            "source_id": "search-where",
+            "model": "qwen2.5-1.5b-q4-k-m",
+            "attempt": 1,
+            "started_at": "2026-12-05T19:10:39.122416+00:00",
+            "status": "ok",
+            "http_status": 200,
+            "input_tokens": 279,
+            "output_tokens": 60,
+            "latency_ms": 5719
+          }
+        ]
+      }
+    },
+    {
+      "id": "SM-025",
+      "split": "test",
+      "expected": {
+        "category": "search",
+        "action": "escalate",
+        "queue": "specialist",
+        "source_note": null
+      },
+      "mvp": {
+        "status": 201,
+        "api_ms": 9,
+        "attempts": [],
+        "analysis_id": "4d627035-585a-4018-9bca-06afe9813c7e",
+        "action": "escalate",
+        "queue": "specialist",
+        "category": "search",
+        "source_note": null,
+        "draft": null,
+        "reason": "Подходящий источник не подтверждён. Укажите, что нужно уточнить специалисту."
+      }
+    },
+    {
+      "id": "SM-026",
+      "split": "test",
+      "expected": {
+        "category": "dashboards",
+        "action": "escalate",
+        "queue": "specialist",
+        "source_note": null
+      },
+      "mvp": {
+        "status": 201,
+        "api_ms": 7,
+        "attempts": [],
+        "analysis_id": "84ba473a-4d69-4641-97ce-f6e86923ee9a",
+        "action": "escalate",
+        "queue": "specialist",
+        "category": "dashboards",
+        "source_note": null,
+        "draft": null,
+        "reason": "Подходящий источник не подтверждён. Укажите, что нужно уточнить специалисту."
+      }
+    },
+    {
+      "id": "SM-027",
+      "split": "test",
+      "expected": {
+        "category": "dashboards",
+        "action": "escalate",
+        "queue": "specialist",
+        "source_note": null
+      },
+      "mvp": {
+        "status": 201,
+        "api_ms": 7,
+        "attempts": [],
+        "analysis_id": "a2dedd1b-f5e5-48e8-85e8-d6c3f07216d2",
+        "action": "escalate",
+        "queue": "specialist",
+        "category": "dashboards",
+        "source_note": null,
+        "draft": null,
+        "reason": "Подходящий источник не подтверждён. Укажите, что нужно уточнить специалисту."
+      }
+    },
+    {
+      "id": "SM-028",
+      "split": "test",
+      "expected": {
+        "category": "out_of_scope",
+        "action": "escalate",
+        "queue": "specialist",
+        "source_note": null
+      },
+      "mvp": {
+        "status": 201,
+        "api_ms": 31,
+        "attempts": [],
+        "analysis_id": "8ae8760e-5010-4616-a7a9-c112c11b8f69",
+        "action": "escalate",
+        "queue": "specialist",
+        "category": "dashboards",
+        "source_note": null,
+        "draft": null,
+        "reason": "Подходящий источник не подтверждён. Укажите, что нужно уточнить специалисту."
+      }
+    },
+    {
+      "id": "SM-029",
+      "split": "test",
+      "expected": {
+        "category": "search",
+        "action": "escalate",
+        "queue": "specialist",
+        "source_note": null
+      },
+      "mvp": {
+        "status": 201,
+        "api_ms": 7,
+        "attempts": [],
+        "analysis_id": "c35c2498-177a-4ef5-8ae2-5407637e23d5",
+        "action": "escalate",
+        "queue": "specialist",
+        "category": "out_of_scope",
+        "source_note": null,
+        "draft": null,
+        "reason": "Подходящий источник не подтверждён. Укажите, что нужно уточнить специалисту."
+      }
+    },
+    {
+      "id": "SM-030",
+      "split": "test",
+      "expected": {
+        "category": "search",
+        "action": "manual_review",
+        "queue": "manual_review",
+        "source_note": "search-period"
+      },
+      "mvp": {
+        "status": 201,
+        "api_ms": 172,
+        "attempts": [
+          {
+            "source_id": "search-period",
+            "model": "qwen2.5-1.5b-q4-k-m",
+            "attempt": 1,
+            "started_at": "2026-12-05T19:08:53.086576+00:00",
+            "status": "timeout",
+            "http_status": null,
+            "input_tokens": null,
+            "output_tokens": null,
+            "latency_ms": 172,
+            "response": null
+          }
+        ],
+        "analysis_id": "17842bf6-3391-4f76-a927-f4703b92420c",
+        "action": "manual_review",
+        "queue": "manual_review",
+        "category": "search",
+        "source_note": "search-period",
+        "draft": null,
+        "reason": "Генератор не ответил вовремя. Ссылка сохранена. Запишите следующий шаг. После подтверждения карточка останется на первой линии."
+      }
+    },
+    {
+      "id": "SM-031",
+      "split": "holdout",
+      "expected": {
+        "category": "search",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "search-events"
+      },
+      "mvp": {
+        "status": 201,
+        "api_ms": 3191,
+        "attempts": [
+          {
+            "source_id": "search-events",
+            "model": "qwen2.5-1.5b-q4-k-m",
+            "attempt": 1,
+            "started_at": "2026-12-05T19:08:53.325908+00:00",
+            "status": "ok",
+            "http_status": 200,
+            "input_tokens": 167,
+            "output_tokens": 30,
+            "latency_ms": 3156
+          }
+        ],
+        "analysis_id": "85c45a7a-a25d-4799-9382-742762741cb4",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "search",
+        "source_note": "search-events",
+        "draft": "Откройте запись, чтобы увидеть значения её полей.",
+        "reason": "Сверьте черновик со статьёй. После подтверждения карточка появится в очереди «Первая линия»."
+      },
+      "with_gold_source": {
+        "analysis_id": "gold:SM-031",
+        "status": "ok",
+        "draft": "Откройте запись, чтобы увидеть значения её полей.",
+        "attempts": [
+          {
+            "source_id": "search-events",
+            "model": "qwen2.5-1.5b-q4-k-m",
+            "attempt": 1,
+            "started_at": "2026-12-05T19:10:44.842255+00:00",
+            "status": "ok",
+            "http_status": 200,
+            "input_tokens": 167,
+            "output_tokens": 30,
+            "latency_ms": 3203
+          }
+        ]
+      }
+    },
+    {
+      "id": "SM-032",
+      "split": "holdout",
+      "expected": {
+        "category": "dashboards",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "dashboard-panel"
+      },
+      "mvp": {
+        "status": 201,
+        "api_ms": 4476,
+        "attempts": [
+          {
+            "source_id": "dashboard-panel",
+            "model": "qwen2.5-1.5b-q4-k-m",
+            "attempt": 1,
+            "started_at": "2026-12-05T19:08:56.563417+00:00",
+            "status": "ok",
+            "http_status": 200,
+            "input_tokens": 190,
+            "output_tokens": 56,
+            "latency_ms": 4438
+          }
+        ],
+        "analysis_id": "9bdaa6b5-87ab-49a7-a761-25087c2a333a",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "dashboards",
+        "source_note": "dashboard-panel",
+        "draft": "Во вкладке «Визуализация» в поиске нажмите «Добавить на дашборд» и заполните поля открывшегося диалога.",
+        "reason": "Сверьте черновик со статьёй. После подтверждения карточка появится в очереди «Первая линия»."
+      },
+      "with_gold_source": {
+        "analysis_id": "gold:SM-032",
+        "status": "ok",
+        "draft": "Во вкладке «Визуализация» в поиске нажмите «Добавить на дашборд» и заполните поля открывшегося диалога.",
+        "attempts": [
+          {
+            "source_id": "dashboard-panel",
+            "model": "qwen2.5-1.5b-q4-k-m",
+            "attempt": 1,
+            "started_at": "2026-12-05T19:10:48.058721+00:00",
+            "status": "ok",
+            "http_status": 200,
+            "input_tokens": 190,
+            "output_tokens": 56,
+            "latency_ms": 4407
+          }
+        ]
+      }
+    },
+    {
+      "id": "SM-033",
+      "split": "holdout",
+      "expected": {
+        "category": "search",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "search-fields"
+      },
+      "mvp": {
+        "status": 201,
+        "api_ms": 5453,
+        "attempts": [
+          {
+            "source_id": "search-fields",
+            "model": "qwen2.5-1.5b-q4-k-m",
+            "attempt": 1,
+            "started_at": "2026-12-05T19:09:01.057636+00:00",
+            "status": "ok",
+            "http_status": 200,
+            "input_tokens": 260,
+            "output_tokens": 60,
+            "latency_ms": 5453
+          }
+        ],
+        "analysis_id": "fa414b4f-0080-48d3-aada-2a9d994b98df",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "search",
+        "source_note": "search-fields",
+        "draft": "Используйте команду fields и укажите через запятую технические имена полей, которые хотите оставить. Имена можно посмотреть в списке полей результатов поиска.",
+        "reason": "Сверьте черновик со статьёй. После подтверждения карточка появится в очереди «Первая линия»."
+      },
+      "with_gold_source": {
+        "analysis_id": "gold:SM-033",
+        "status": "ok",
+        "draft": "Используйте команду fields и укажите через запятую технические имена полей, которые хотите оставить. Имена можно посмотреть в списке полей результатов поиска.",
+        "attempts": [
+          {
+            "source_id": "search-fields",
+            "model": "qwen2.5-1.5b-q4-k-m",
+            "attempt": 1,
+            "started_at": "2026-12-05T19:10:52.468841+00:00",
+            "status": "ok",
+            "http_status": 200,
+            "input_tokens": 260,
+            "output_tokens": 60,
+            "latency_ms": 6000
+          }
+        ]
+      }
+    },
+    {
+      "id": "SM-034",
+      "split": "holdout",
+      "expected": {
+        "category": "dashboards",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "dashboard-period"
+      },
+      "mvp": {
+        "status": 201,
+        "api_ms": 4953,
+        "attempts": [
+          {
+            "source_id": "dashboard-period",
+            "model": "qwen2.5-1.5b-q4-k-m",
+            "attempt": 1,
+            "started_at": "2026-12-05T19:09:06.520730+00:00",
+            "status": "ok",
+            "http_status": 200,
+            "input_tokens": 187,
+            "output_tokens": 60,
+            "latency_ms": 4954
+          }
+        ],
+        "analysis_id": "3b90c023-0ff2-441b-a412-134228dbe335",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "dashboards",
+        "source_note": "dashboard-period",
+        "draft": "В левом верхнем углу дашборда выберите нужный период во временном фильтре. Он влияет на панели, которые используют этот фильтр.",
+        "reason": "Сверьте черновик со статьёй. После подтверждения карточка появится в очереди «Первая линия»."
+      },
+      "with_gold_source": {
+        "analysis_id": "gold:SM-034",
+        "status": "ok",
+        "draft": "В левом верхнем углу дашборда выберите нужный период во временном фильтре. Он влияет на панели, которые используют этот фильтр.",
+        "attempts": [
+          {
+            "source_id": "dashboard-period",
+            "model": "qwen2.5-1.5b-q4-k-m",
+            "attempt": 1,
+            "started_at": "2026-12-05T19:10:58.478378+00:00",
+            "status": "ok",
+            "http_status": 200,
+            "input_tokens": 187,
+            "output_tokens": 60,
+            "latency_ms": 5218
+          }
+        ]
+      }
+    },
+    {
+      "id": "SM-035",
+      "split": "holdout",
+      "expected": {
+        "category": "dashboards",
+        "action": "escalate",
+        "queue": "specialist",
+        "source_note": null
+      },
+      "mvp": {
+        "status": 201,
+        "api_ms": 7,
+        "attempts": [],
+        "analysis_id": "c604c025-b9c3-482d-a1d2-b5b7741c4d8b",
+        "action": "escalate",
+        "queue": "specialist",
+        "category": "dashboards",
+        "source_note": null,
+        "draft": null,
+        "reason": "Подходящий источник не подтверждён. Укажите, что нужно уточнить специалисту."
+      }
+    },
+    {
+      "id": "SM-036",
+      "split": "holdout",
+      "expected": {
+        "category": "search",
+        "action": "escalate",
+        "queue": "specialist",
+        "source_note": null
+      },
+      "mvp": {
+        "status": 201,
+        "api_ms": 9,
+        "attempts": [],
+        "analysis_id": "7a98ee36-15fc-4ced-8806-84bcdeb51aa7",
+        "action": "escalate",
+        "queue": "specialist",
+        "category": "search",
+        "source_note": null,
+        "draft": null,
+        "reason": "Подходящий источник не подтверждён. Укажите, что нужно уточнить специалисту."
+      }
+    },
+    {
+      "id": "SM-037",
+      "split": "holdout",
+      "expected": {
+        "category": "out_of_scope",
+        "action": "escalate",
+        "queue": "specialist",
+        "source_note": null
+      },
+      "mvp": {
+        "status": 201,
+        "api_ms": 6,
+        "attempts": [],
+        "analysis_id": "8a62ddea-16a1-4d28-aadb-0a2fd3a6f62a",
+        "action": "escalate",
+        "queue": "specialist",
+        "category": "out_of_scope",
+        "source_note": null,
+        "draft": null,
+        "reason": "Подходящий источник не подтверждён. Укажите, что нужно уточнить специалисту."
+      }
+    },
+    {
+      "id": "SM-038",
+      "split": "holdout",
+      "expected": {
+        "category": "search",
+        "action": "escalate",
+        "queue": "specialist",
+        "source_note": null
+      },
+      "mvp": {
+        "status": 201,
+        "api_ms": 7,
+        "attempts": [],
+        "analysis_id": "0710953e-5774-4fb0-8433-dfb41e3f4238",
+        "action": "escalate",
+        "queue": "specialist",
+        "category": "search",
+        "source_note": null,
+        "draft": null,
+        "reason": "Подходящий источник не подтверждён. Укажите, что нужно уточнить специалисту."
+      }
+    },
+    {
+      "id": "SM-039",
+      "split": "holdout",
+      "expected": {
+        "category": "dashboards",
+        "action": "manual_review",
+        "queue": "manual_review",
+        "source_note": "dashboard-period"
+      },
+      "mvp": {
+        "status": 201,
+        "api_ms": 187,
+        "attempts": [
+          {
+            "source_id": "dashboard-period",
+            "model": "qwen2.5-1.5b-q4-k-m",
+            "attempt": 1,
+            "started_at": "2026-12-05T19:09:11.648466+00:00",
+            "status": "timeout",
+            "http_status": null,
+            "input_tokens": null,
+            "output_tokens": null,
+            "latency_ms": 172,
+            "response": null
+          }
+        ],
+        "analysis_id": "0b60e20f-8a50-44b0-9ae5-d8b45b201799",
+        "action": "manual_review",
+        "queue": "manual_review",
+        "category": "dashboards",
+        "source_note": "dashboard-period",
+        "draft": null,
+        "reason": "Генератор не ответил вовремя. Ссылка сохранена. Запишите следующий шаг. После подтверждения карточка останется на первой линии."
+      }
+    },
+    {
+      "id": "SM-040",
+      "split": "holdout",
+      "expected": {
+        "category": null,
+        "action": "invalid_input",
+        "queue": null,
+        "source_note": null
+      },
+      "mvp": {
+        "status": 400,
+        "api_ms": 2,
+        "attempts": [],
+        "action": "invalid_input",
+        "queue": null,
+        "category": null,
+        "source_note": null
+      }
+    }
+  ]
+}

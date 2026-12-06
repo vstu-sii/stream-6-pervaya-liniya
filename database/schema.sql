@@ -1,15 +1,15 @@
 PRAGMA foreign_keys = ON;
 
-BEGIN;
+BEGIN IMMEDIATE;
 
-CREATE TABLE knowledge_sources (
+CREATE TABLE IF NOT EXISTS knowledge_sources (
     id TEXT NOT NULL PRIMARY KEY CHECK (length(trim(id)) > 0),
     title TEXT NOT NULL CHECK (length(trim(title)) > 0),
     url TEXT NOT NULL CHECK (url LIKE 'https://docs.smartmonitor.ru/docs/%'),
     excerpt TEXT NOT NULL CHECK (length(trim(excerpt)) > 0)
 ) STRICT;
 
-CREATE TABLE analyses (
+CREATE TABLE IF NOT EXISTS analyses (
     id TEXT NOT NULL PRIMARY KEY CHECK (length(trim(id)) > 0),
     ticket_text TEXT NOT NULL CHECK (length(ticket_text) <= 4000 AND length(trim(ticket_text)) > 0),
     category TEXT NOT NULL CHECK (category IN ('search', 'dashboards', 'out_of_scope')),
@@ -26,17 +26,17 @@ CREATE TABLE analyses (
     )
 ) STRICT;
 
-CREATE INDEX analyses_source_idx ON analyses (source_id);
+CREATE INDEX IF NOT EXISTS analyses_source_idx ON analyses (source_id);
 
-CREATE TABLE decisions (
+CREATE TABLE IF NOT EXISTS decisions (
     analysis_id TEXT NOT NULL PRIMARY KEY REFERENCES analyses (id),
     note TEXT NOT NULL CHECK (length(note) <= 4000 AND length(trim(note)) > 0),
     confirmed_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
 ) STRICT;
 
-CREATE INDEX decisions_confirmed_at_idx ON decisions (confirmed_at DESC, analysis_id DESC);
+CREATE INDEX IF NOT EXISTS decisions_confirmed_at_idx ON decisions (confirmed_at DESC, analysis_id DESC);
 
-CREATE VIEW queue_entries AS
+CREATE VIEW IF NOT EXISTS queue_entries AS
 SELECT
     decisions.analysis_id,
     analyses.ticket_text,
