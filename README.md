@@ -38,11 +38,11 @@
 
 Для проверки подбора по ролям вставьте «Как для роли SM добавить разрешение на создание индексов?». Приложение покажет инструкцию с `indices:admin/create` и ссылкой на статью о разрешениях индексов. [Как подбирается статья](docs/experiments/lab3.md#подбор-статьи)
 
-[Оценка и разбор ошибок](docs/quality/eval-report-1.md) · [Эталонный набор v3](docs/quality/golden-dataset/README.md#эталонный-набор-v3) · [Регрессионная проверка в CI](.github/workflows/evals.yml)
+[Оценка и разбор ошибок](docs/quality/eval-report-1.md) · [Ноутбук эксперимента](docs/experiments/lab3.ipynb) · [Эталонный набор v3](docs/quality/golden-dataset/README.md#эталонный-набор-v3) · [Регрессионная проверка в CI](.github/workflows/evals.yml)
 
 [Требования v2](docs/prd.md#требования-к-mvp) · [Итоги прогона и план спринта 4](docs/iteration-notes.md)
 
-[Проверка публичного стенда и конфигурация HTTPS для отдельного сервера](docs/deploy-lab3.md)
+[Проверка публичного стенда и конфигурация HTTPS для отдельного сервера](docs/deploy-lab3.md) · [Отчёт об агентной разработке](docs/agent-workflow.md)
 
 ## Локальный запуск
 
