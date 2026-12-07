@@ -1,26 +1,42 @@
-x-stub: &stub
-  build: .
-  networks: [backend]
-  healthcheck:
-    test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/health', timeout=2).close()"]
-    interval: 5s
-    timeout: 3s
-    retries: 5
-
 services:
   app:
-    <<: *stub
+    build: .
+    networks: [backend]
+    depends_on:
+      generator:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/health', timeout=2).close()"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+    environment:
+      APP_GENERATOR_URL: ${APP_GENERATOR_URL:-http://generator:8000/v1/chat/completions}
+      APP_GENERATOR_MODEL: ${APP_GENERATOR_MODEL:-qwen2.5-1.5b-q4-k-m}
+      APP_GENERATOR_TIMEOUT: ${APP_GENERATOR_TIMEOUT:-7}
+      APP_TRACE_PAYLOADS: ${APP_TRACE_PAYLOADS:-0}
     ports:
       - "127.0.0.1:${APP_PORT:-8000}:8000"
     volumes:
       - app_data:/srv/data
 
   generator:
-    <<: *stub
-    command: ["python", "-m", "app.model_stub"]
+    build:
+      context: .
+      dockerfile: Dockerfile.qwen
+    networks: [backend]
+    volumes:
+      - qwen_models:/models
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "--silent", "--max-time", "2", "http://127.0.0.1:8000/health"]
+      start_period: 6m
+      interval: 5s
+      timeout: 3s
+      retries: 6
 
 networks:
   backend:
 
 volumes:
   app_data:
+  qwen_models:

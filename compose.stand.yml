@@ -1,0 +1,35 @@
+name: pervaya-liniya-stand
+
+services:
+  app:
+    restart: unless-stopped
+    environment:
+      APP_GENERATOR_URL: http://generator:8000/v1/chat/completions
+      APP_GENERATOR_MODEL: qwen2.5-1.5b-q4-k-m
+      APP_GENERATOR_TIMEOUT: "15"
+      APP_TRACE_PAYLOADS: "0"
+    ports: !reset []
+
+  generator:
+    restart: unless-stopped
+
+  caddy:
+    image: caddy:2.11.9-alpine
+    restart: unless-stopped
+    networks: [backend]
+    depends_on:
+      app:
+        condition: service_healthy
+    environment:
+      STAND_DOMAIN: ${STAND_DOMAIN:?Set STAND_DOMAIN in .env.stand}
+    ports:
+      - "${STAND_BIND_IP:-0.0.0.0}:${STAND_HTTP_PORT:-80}:80"
+      - "${STAND_BIND_IP:-0.0.0.0}:${STAND_HTTPS_PORT:-443}:443"
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  caddy_data:
+  caddy_config:

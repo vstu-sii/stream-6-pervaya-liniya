@@ -33,13 +33,14 @@ INCIDENT = re.compile(
 )
 
 
-def load_inputs():
-    rows = read_jsonl(DATASET)
+def load_inputs(corpus=CORPUS, dataset=DATASET):
+    rows = read_jsonl(dataset)
     cases = [row for row in rows if row["split"] != "workflow"]
     workflows = [row for row in rows if row["split"] == "workflow"]
-    assert 30 <= len(rows) <= 50
+    if dataset == DATASET:
+        assert 30 <= len(rows) <= 50
     assert len({row["id"] for row in rows}) == len(rows), "duplicate case id"
-    notes = {note["id"]: note for note in read_jsonl(CORPUS)}
+    notes = {note["id"]: note for note in read_jsonl(corpus)}
     by_action = {
         "draft_reply": ("UC-01", "first_line", True),
         "escalate": ("UC-02", "specialist", False),
@@ -57,7 +58,7 @@ def load_inputs():
         assert bool(case["source_note"]) == needs_source, case_id
         note = notes[case["source_note"]] if needs_source else None
         assert case["source"] == (note["source"] if note else None), case_id
-        assert bool(case.get("fault")) == (uc == "UC-03"), case_id
+        assert case.get("fault") == ("generator_timeout" if uc == "UC-03" else None), case_id
         assert case["split"] in {"dev", "test", "holdout"} and case["expected"].strip(), case_id
         assert case["category"] in {"search", "dashboards", "out_of_scope", None}, case_id
         queries.add(query)

@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Первая линия — заявки поддержки</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <div class="brand"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>Первая линия</div>
+      <span class="environment">Учебная среда</span>
+    </div>
+  </header>
+
+  <main class="shell">
+    <div class="page-heading">
+      <h1>Заявки поддержки</h1>
+      <button id="new-ticket" class="button primary" type="button"><span class="plus" aria-hidden="true">+</span> Новая заявка</button>
+    </div>
+    <p id="announcement" class="sr-only" role="status"></p>
+
+    <div class="workspace" id="workspace" data-view="queue">
+      <section class="panel queue-panel" aria-labelledby="queue-heading">
+        <div class="queue-tools">
+          <div class="queue-heading">
+            <h2 id="queue-heading" tabindex="-1">Очередь</h2>
+            <button type="button" class="icon-button" id="refresh-queue" aria-label="Обновить очередь" title="Обновить очередь"><span aria-hidden="true">↻</span></button>
+          </div>
+          <div class="search-field">
+            <span class="search-icon" aria-hidden="true"></span>
+            <label class="sr-only" for="queue-search">Поиск по очереди</label>
+            <input id="queue-search" type="search" placeholder="Поиск по номеру или тексту" autocomplete="off">
+          </div>
+          <div class="filters" id="queue-filters" role="group" aria-label="Очередь назначения">
+            <button type="button" data-queue="all" aria-pressed="true">Все <span aria-hidden="true"></span></button>
+            <button type="button" data-queue="first_line" aria-pressed="false">Первая линия <span aria-hidden="true"></span></button>
+            <button type="button" data-queue="specialist" aria-pressed="false">Специалист <span aria-hidden="true"></span></button>
+            <button type="button" data-queue="manual_review" aria-pressed="false">Ручной разбор <span aria-hidden="true"></span></button>
+          </div>
+        </div>
+        <div class="queue-list">
+          <p id="queue-count" class="queue-count" role="status" hidden></p>
+          <p id="queue-status" class="queue-status" role="status">Загружаем очередь…</p>
+          <ul id="queue-items" class="queue-items" aria-label="Сохранённые заявки" hidden></ul>
+        </div>
+      </section>
+
+      <section id="composer" class="panel ticket-panel" aria-labelledby="composer-heading">
+        <div class="panel-heading">
+          <div>
+            <button type="button" class="back-link"><span aria-hidden="true">←</span> К очереди</button>
+            <h2 id="composer-heading" tabindex="-1">Новая заявка</h2>
+          </div>
+          <span class="pill">Не сохранена</span>
+        </div>
+        <form id="request-form" class="ticket-section">
+          <label for="request">Текст заявки</label>
+          <textarea id="request" rows="5" maxlength="4000" required placeholder="Вставьте текст обращения" aria-describedby="request-message"></textarea>
+          <div class="input-footer">
+            <details class="examples">
+              <summary>Учебные примеры</summary>
+              <div id="examples" class="example-list">
+                <button type="button" class="button secondary" data-example="dashboard">Период дашборда</button>
+                <button type="button" class="button secondary" data-example="incident">Пустая выдача</button>
+                <button type="button" class="button secondary" data-example="search">Период поиска</button>
+              </div>
+            </details>
+            <span id="request-length" class="char-count" aria-hidden="true">0 / 4 000</span>
+          </div>
+          <div class="actions" id="analyze-actions">
+            <button type="submit" class="button primary" id="analyze">Разобрать заявку <span aria-hidden="true">→</span></button>
+          </div>
+          <p id="request-message" class="message" role="status"></p>
+        </form>
+        <section id="result" class="ticket-section result" aria-labelledby="result-heading" hidden>
+          <div class="section-heading">
+            <h3 id="result-heading" tabindex="-1"></h3>
+            <div class="result-facts"><span id="result-category" class="category"></span><span id="destination" class="pill"></span></div>
+          </div>
+          <p id="reason" class="reason"></p>
+          <form id="result-form">
+            <div class="source" id="source-row" hidden>
+              <span class="fact-label">Статья в базе знаний</span>
+              <div id="result-source"></div>
+            </div>
+            <label id="note-label" for="note">Комментарий</label>
+            <textarea id="note" rows="4" maxlength="4000" required aria-describedby="result-message"></textarea>
+            <div class="actions result-actions">
+              <button type="submit" class="button primary" id="confirm"></button>
+              <button id="discard" type="button" class="button secondary">Не сохранять</button>
+            </div>
+            <p id="result-message" class="message" role="status"></p>
+          </form>
+        </section>
+      </section>
+
+      <article id="saved-panel" class="panel ticket-panel" aria-labelledby="saved-heading" hidden>
+        <div class="panel-heading">
+          <div>
+            <button type="button" class="back-link"><span aria-hidden="true">←</span> К очереди</button>
+            <h2 id="saved-heading" tabindex="-1"></h2>
+          </div>
+          <span id="saved-queue" class="pill"></span>
+        </div>
+        <div class="ticket-section">
+          <dl class="ticket-facts">
+            <div><dt>Категория</dt><dd id="saved-category"></dd></div>
+            <div><dt>Подтверждена</dt><dd><time id="saved-time"></time></dd></div>
+          </dl>
+          <div class="ticket-body">
+            <h3>Текст заявки</h3>
+            <p id="saved-ticket" class="verbatim"></p>
+          </div>
+        </div>
+        <section class="ticket-section saved-decision" aria-labelledby="saved-note-heading">
+          <h3 id="saved-note-heading"></h3>
+          <p id="saved-note" class="verbatim"></p>
+          <div id="saved-source-row" class="source" hidden>
+            <span class="fact-label">Статья в базе знаний</span>
+            <div id="saved-source"></div>
+          </div>
+        </section>
+      </article>
+    </div>
+  </main>
+</body>
+</html>
