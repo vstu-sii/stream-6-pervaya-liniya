@@ -10,6 +10,7 @@ from uuid import uuid4
 from app.triage import select_source
 from ml.models.baseline import GenerationError
 from ml.models.draft_details import draft_details
+from ml.tools.approved_knowledge import ApprovedKnowledge
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -28,9 +29,11 @@ def source_for_api(source_id, title, url):
 
 
 class Store:
-    def __init__(self, path, generator):
+    def __init__(self, path, generator, *, knowledge_timeout_ms=250, observe_knowledge=None):
         self.path = Path(path)
         self.generator = generator
+        self.knowledge_timeout_ms = knowledge_timeout_ms
+        self.observe_knowledge = observe_knowledge
 
     def connect(self):
         connection = sqlite3.connect(self.path)
@@ -45,23 +48,25 @@ class Store:
             if line.strip()
         ]
         self.reference_sources = {note["id"] for note in notes if note.get("response") == "reference"}
+        approved = {
+            note["id"]: {
+                "id": note["id"],
+                "title": note.get("title") or ("Работа с дашбордами" if "/visualizations/" in note["source"] else "Поиск"),
+                "url": note["source"],
+                "excerpt": note["text"],
+            }
+            for note in notes
+        }
+        self.knowledge = ApprovedKnowledge(self.path, approved, self.knowledge_timeout_ms, self.observe_knowledge)
         self.path.parent.mkdir(parents=True, exist_ok=True)
         with closing(self.connect()) as db, db:
             self.initialize_schema(db)
             db.executemany(
                 """
-                INSERT INTO knowledge_sources (id, title, url, excerpt) VALUES (?, ?, ?, ?)
+                INSERT INTO knowledge_sources (id, title, url, excerpt) VALUES (:id, :title, :url, :excerpt)
                 ON CONFLICT(id) DO UPDATE SET title = excluded.title, url = excluded.url, excerpt = excluded.excerpt
                 """,
-                [
-                    (
-                        note["id"],
-                        note.get("title") or ("Работа с дашбордами" if "/visualizations/" in note["source"] else "Поиск"),
-                        note["source"],
-                        note["text"],
-                    )
-                    for note in notes
-                ],
+                approved.values(),
             )
 
     @staticmethod
@@ -93,12 +98,12 @@ class Store:
     def add_analysis(self, ticket_text):
         analysis_id = str(uuid4())
         category, source_id = select_source(ticket_text)
-        with closing(self.connect()) as db:
-            source = db.execute(
-                "SELECT id, title, url, excerpt FROM knowledge_sources WHERE id = ?", (source_id,)
-            ).fetchone()
+        lookup_status, source = self.knowledge.lookup(source_id) if source_id else ("not_found", None)
         draft = None
-        if source is None:
+        if lookup_status == "timeout":
+            outcome = "manual_review"
+            reason = "База знаний не ответила вовремя. Проверьте статью вручную и запишите следующий шаг."
+        elif source is None:
             outcome = "escalate"
             reason = "Подходящий источник не подтверждён. Укажите, что нужно уточнить специалисту."
         elif source["id"] in self.reference_sources:

@@ -4,12 +4,14 @@ import json
 import math
 import re
 from datetime import datetime, timezone
+from hashlib import sha256
 from http.client import HTTPException
 from time import monotonic
 from urllib.error import HTTPError
 from urllib.parse import urlsplit
 from urllib.request import ProxyHandler, Request, build_opener
 
+from ml.models.draft_cache import ApprovedDraftCache
 from ml.models.draft_details import draft_details
 
 
@@ -40,21 +42,28 @@ class GenerationError(Exception):
 
 
 class BaselineGenerator:
-    def __init__(self, url, model, timeout, traces):
+    def __init__(self, url, model, timeout, traces, *, token_budget=None, system_prompt=SYSTEM_PROMPT,
+                 approved_text_only=False, cache_approved_drafts=False):
         endpoint = urlsplit(url)
         if endpoint.scheme not in {"http", "https"} or not endpoint.hostname:
             raise ValueError("APP_GENERATOR_URL must be an HTTP endpoint")
         if not math.isfinite(timeout) or timeout <= 0:
             raise ValueError("APP_GENERATOR_TIMEOUT must be a positive number of seconds")
+        if cache_approved_drafts and not approved_text_only:
+            raise ValueError("The draft cache requires approved-text-only mode")
         self.url = url
         self.model = model
         self.timeout = timeout
         self.traces = traces
+        self.token_budget = token_budget
+        self.system_prompt = system_prompt
+        self.approved_text_only = approved_text_only
+        self.approved_cache = ApprovedDraftCache() if cache_approved_drafts else None
         self.opener = build_opener(ProxyHandler({}))
 
     def draft(self, analysis_id, ticket_text, source_id, excerpt):
         details = draft_details(ticket_text, source_id, excerpt)
-        instructions = SYSTEM_PROMPT
+        instructions = self.system_prompt
         if source_id in SML_SOURCES:
             instructions = f"{instructions}\n{SML_DRAFT_PROMPT}"
         if details.required:
@@ -71,17 +80,28 @@ class BaselineGenerator:
             "cache_prompt": False,
             "response_format": RESPONSE_FORMAT,
         }
-        request = Request(self.url, data=json.dumps(body).encode("utf-8"), headers={"Content-Type": "application/json"})
+        data = json.dumps(body).encode("utf-8")
+        cache = self.approved_cache
+        if cache is not None:
+            key = sha256(source_id.encode("utf-8") + b"\x00" + data).digest()
+            if cache.contains(key):
+                return details.excerpt.strip()
+
+        request = Request(self.url, data=data, headers={"Content-Type": "application/json"})
         started = monotonic()
         try:
-            return self._attempt(request, messages, analysis_id, source_id, details, attempt=1, timeout=self.timeout)
+            draft = self._attempt(request, messages, analysis_id, source_id, details, attempt=1, timeout=self.timeout)
         except GenerationError as error:
             remaining = self.timeout - (monotonic() - started)
             if not error.retryable or remaining <= 0:
                 raise
-        return self._attempt(request, messages, analysis_id, source_id, details, attempt=2, timeout=remaining)
+            draft = self._attempt(request, messages, analysis_id, source_id, details, attempt=2, timeout=remaining)
+        if cache is not None:
+            cache.remember(key)
+        return draft
 
     def _attempt(self, request, messages, analysis_id, source_id, details, *, attempt, timeout):
+        reserved_until = self.token_budget.reserve() if self.token_budget else None
         started = monotonic()
         reply = None
         event = {
@@ -120,7 +140,7 @@ class BaselineGenerator:
                 event["status"] = "draft_mismatch"
                 raise GenerationError(event["status"])
             event["status"] = "ok"
-            return draft.strip()
+            return (details.excerpt if self.approved_text_only else draft).strip()
         except HTTPError as error:
             event["http_status"] = error.code
             event["status"] = "unavailable"
@@ -135,5 +155,7 @@ class BaselineGenerator:
         except (AttributeError, IndexError, KeyError, TypeError, ValueError) as error:
             raise GenerationError(event["status"]) from error
         finally:
+            if reserved_until is not None:
+                self.token_budget.account(reserved_until, event["input_tokens"], event["output_tokens"])
             event["latency_ms"] = round((monotonic() - started) * 1000)
             self.traces.record(event, messages, reply)

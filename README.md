@@ -40,9 +40,21 @@
 
 [Оценка и разбор ошибок](docs/quality/eval-report-1.md) · [Ноутбук эксперимента](docs/experiments/lab3.ipynb) · [Эталонный набор v3](docs/quality/golden-dataset/README.md#эталонный-набор-v3) · [Регрессионная проверка в CI](.github/workflows/evals.yml)
 
-[Требования v2](docs/prd.md#требования-к-mvp) · [Итоги прогона и план спринта 4](docs/iteration-notes.md)
+[Что показал прототип](docs/prd.md#что-показал-прототип) · [Итоги прогона и план спринта 4](docs/iteration-notes.md)
 
 [Проверка публичного стенда и конфигурация HTTPS для отдельного сервера](docs/deploy-lab3.md) · [Отчёт об агентной разработке](docs/agent-workflow.md)
+
+## Лабораторная № 4
+
+[Границы MVP к Demo Day](docs/mvp-scope.md) · [Burndown спринта](docs/burndown.md) · [Исходный замер подбора статей](docs/experiments/lab4.md) · [Запуск staging, выкатка и откат](docs/environments.md) · [Контракт поиска утверждённого фрагмента](ml/tools/README.md)
+
+[Требования v3](docs/prd.md) · [Приёмка инкрементов и сверка критериев](docs/acceptance.md)
+
+[Автовыкладка из main и локальная репетиция](docs/deploy-lab4.md)
+
+[Полная регрессия и пороги CI](docs/quality/test-plan.md#пороги-лабы--4) · [Сравнение промптов A и B](docs/experiments/lab4.md#сравнение-промптов-a-и-b) · [Проверка защиты staging](docs/quality/security-report-1.md) · [Проверка доработок](docs/quality/security-report-2.md)
+
+[Отчёт по стоимости](docs/ml-cost.md) · [Изменения AI-части](docs/ml-changes.md)
 
 ## Локальный запуск
 

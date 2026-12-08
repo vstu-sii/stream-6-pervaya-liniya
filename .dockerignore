@@ -5,6 +5,11 @@
 !ml/models/
 !ml/models/baseline.py
 !ml/models/draft_details.py
+!ml/models/draft_cache.py
+!ml/prompts_v2/
+!ml/prompts_v2/variants.py
+!ml/tools/
+!ml/tools/approved_knowledge.py
 !ml/tracing/
 !ml/tracing/jsonl.py
 !scripts/
@@ -18,3 +23,5 @@
 !frontend/index.html
 !frontend/app.js
 !frontend/style.css
+!monitoring/
+!monitoring/requirements.txt

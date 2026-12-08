@@ -1,0 +1,47 @@
+name: Deploy main
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-main
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    uses: ./.github/workflows/ci.yml
+  quality:
+    uses: ./.github/workflows/quality-gates.yml
+  publish:
+    name: Publish the checked application image
+    needs: [tests, quality]
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Build, check and package the application image
+        run: |
+          set -euo pipefail
+          image="pervaya-liniya-release:$GITHUB_SHA"
+          docker build --label "org.opencontainers.image.revision=$GITHUB_SHA" --tag "$image" .
+          container=$(docker run --detach --rm --publish 127.0.0.1:18083:8000 "$image")
+          trap 'docker stop "$container" >/dev/null 2>&1 || true' EXIT
+          if ! curl --fail --silent --show-error --retry 12 --retry-all-errors --retry-delay 1 \
+            --max-time 3 http://127.0.0.1:18083/health; then
+            docker logs "$container"
+            exit 1
+          fi
+          docker image save "$image" | gzip -1 > "$RUNNER_TEMP/image.tar.gz"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: pervaya-liniya-${{ github.sha }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/image.tar.gz
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 30

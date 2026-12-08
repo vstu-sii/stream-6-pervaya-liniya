@@ -1,0 +1,2048 @@
+{
+  "dataset": "docs/quality/golden-dataset/lab3-v3.jsonl",
+  "split": "holdout",
+  "modeled_tariff_usd_per_million": {
+    "input": "0.40",
+    "output": "1.60"
+  },
+  "prompt_shortening": {
+    "finished_utc": "2026-12-08T08:14:05.259526+00:00",
+    "model": "qwen2.5-1.5b-q4-k-m",
+    "runtime": "staging CPU, llama.cpp b12847, 4 threads, ctx 1536",
+    "settings": {
+      "temperature": 0,
+      "max_output_tokens": 120,
+      "timeout_seconds": 15.0,
+      "cache_prompt": false,
+      "approved_text_only": true
+    },
+    "variants": {
+      "B": "В поле draft напиши ответ клиенту по-русски по справочной инструкции. Сохрани место действия и шаги, включая проверку результата. Имена полей, числа, интервалы и токены вида $имя$ перепиши точно. Описывай команды словами. Не добавляй действий вне инструкции, ссылок или примеров запросов. Если инструкция не отвечает на вопрос, верни null.",
+      "B-compact": "В draft — ответ по справке на русском: место, шаги и проверка. Поля, числа, интервалы и $токены$ перенеси точно. Команды опиши словами. Без лишних действий, ссылок и примеров запросов. Нет ответа в справке — null."
+    },
+    "input_sha256": {
+      "docs/quality/golden-dataset/lab3-v3.jsonl": "de919992d3236a064c6db0b222f9553dac263532ac5cec6bdfec0748cb6c9461",
+      "data/knowledge/lab3.jsonl": "9c188b7ffadcf0eab6cd26974e33c4c2bdc4cf5c464e2a2e92feb38e01395804",
+      "app/triage.py": "a32be0e4fa153791ffb92fa0e218ed4993bab1d090ef16ec0dd372c524bab2f8",
+      "app/store.py": "551f8ed0a23c27525db753a2aebc72ddabe5cde5ebe90e4af296412d7d3e8b11",
+      "ml/tools/approved_knowledge.py": "4a706eebf109fbc2b56fc781972645eba121fc1f9b8e684c1eb24107d022fdc9",
+      "ml/models/draft_details.py": "2992a1114cc45d8e81ab9423eb077834dd315819b9072af2c5935308f05a5403",
+      "ml/models/baseline.py": "03fda5e16f6d54c9de2b8edea430beff4362626c38dffd00c08335c85a7810c7",
+      "ml/prompts_v2/variants.py": "6fba83f85790bdf06de72345ca523999421bdc9b40953261c3caa3a75895ba59",
+      "scripts/lab4_prompt_ab.py": "91c2e837765bf2804b6a276a1efffa86801d06a15120c9cc754b2ec643d64f96"
+    },
+    "summary": {
+      "B": {
+        "cases": 16,
+        "answerable": 11,
+        "route_match": 16,
+        "drafts_shown": 11,
+        "live_attempts": 11,
+        "cache_hits": 0,
+        "input_tokens": 2761,
+        "output_tokens": 603,
+        "total_tokens": 3364,
+        "input_max": 308,
+        "output_max": 76,
+        "actual_api_usd": "0",
+        "modeled_api_usd": "0.0020692",
+        "median_ms": 7118,
+        "p95_ms": 8784
+      },
+      "B-compact": {
+        "cases": 16,
+        "answerable": 11,
+        "route_match": 13,
+        "drafts_shown": 8,
+        "live_attempts": 11,
+        "cache_hits": 0,
+        "input_tokens": 2332,
+        "output_tokens": 582,
+        "total_tokens": 2914,
+        "input_max": 269,
+        "output_max": 88,
+        "actual_api_usd": "0",
+        "modeled_api_usd": "0.001864",
+        "median_ms": 6723,
+        "p95_ms": 8300
+      }
+    },
+    "cases": [
+      {
+        "id": "SM-063",
+        "pass": 1,
+        "expected": "draft_reply",
+        "results": {
+          "B": {
+            "api_ms": 7671,
+            "action": "draft_reply",
+            "queue": "first_line",
+            "source_note": "search-period",
+            "draft": "В верхней части раздела «Поиск» откройте поле интервала. Выберите абсолютный интервал за нужную дату (пятницу) с 14:05 до 14:35. Нажмите «Обновить».",
+            "tokens": {
+              "input_tokens": 263,
+              "output_tokens": 76
+            },
+            "attempts": [
+              {
+                "status": "ok",
+                "input_tokens": 263,
+                "output_tokens": 76,
+                "latency_ms": 7562
+              }
+            ]
+          },
+          "B-compact": {
+            "api_ms": 5129,
+            "action": "manual_review",
+            "queue": "manual_review",
+            "source_note": "search-period",
+            "draft": null,
+            "tokens": {
+              "input_tokens": 224,
+              "output_tokens": 37
+            },
+            "attempts": [
+              {
+                "status": "draft_mismatch",
+                "input_tokens": 224,
+                "output_tokens": 37,
+                "latency_ms": 5120
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "SM-064",
+        "pass": 1,
+        "expected": "draft_reply",
+        "results": {
+          "B-compact": {
+            "api_ms": 4206,
+            "action": "manual_review",
+            "queue": "manual_review",
+            "source_note": "search-period",
+            "draft": null,
+            "tokens": {
+              "input_tokens": 207,
+              "output_tokens": 22
+            },
+            "attempts": [
+              {
+                "status": "draft_mismatch",
+                "input_tokens": 207,
+                "output_tokens": 22,
+                "latency_ms": 4198
+              }
+            ]
+          },
+          "B": {
+            "api_ms": 8784,
+            "action": "draft_reply",
+            "queue": "first_line",
+            "source_note": "search-period",
+            "draft": "В верхней части раздела «Поиск» откройте поле интервала. На вкладке «Относительное» вручную задайте начало на шесть часов назад. Конец — текущий момент. Нажмите «Обновить».",
+            "tokens": {
+              "input_tokens": 246,
+              "output_tokens": 72
+            },
+            "attempts": [
+              {
+                "status": "ok",
+                "input_tokens": 246,
+                "output_tokens": 72,
+                "latency_ms": 8776
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "SM-065",
+        "pass": 1,
+        "expected": "draft_reply",
+        "results": {
+          "B": {
+            "api_ms": 8040,
+            "action": "draft_reply",
+            "queue": "first_line",
+            "source_note": "dashboard-period",
+            "draft": "Откройте временной фильтр в левом верхнем углу дашборда. На вкладке «Относительное» вручную задайте начало на восемь часов назад. Конец — текущий момент.",
+            "tokens": {
+              "input_tokens": 243,
+              "output_tokens": 67
+            },
+            "attempts": [
+              {
+                "status": "ok",
+                "input_tokens": 243,
+                "output_tokens": 67,
+                "latency_ms": 8032
+              }
+            ]
+          },
+          "B-compact": {
+            "api_ms": 6965,
+            "action": "draft_reply",
+            "queue": "first_line",
+            "source_note": "dashboard-period",
+            "draft": "Откройте временной фильтр в левом верхнем углу дашборда. На вкладке «Относительное» вручную задайте начало на восемь часов назад. Конец — текущий момент.",
+            "tokens": {
+              "input_tokens": 204,
+              "output_tokens": 67
+            },
+            "attempts": [
+              {
+                "status": "ok",
+                "input_tokens": 204,
+                "output_tokens": 67,
+                "latency_ms": 6952
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "SM-066",
+        "pass": 1,
+        "expected": "draft_reply",
+        "results": {
+          "B-compact": {
+            "api_ms": 5353,
+            "action": "draft_reply",
+            "queue": "first_line",
+            "source_note": "search-events",
+            "draft": "В списке событий под гистограммой раскройте нужную запись, чтобы увидеть значения её полей.",
+            "tokens": {
+              "input_tokens": 182,
+              "output_tokens": 46
+            },
+            "attempts": [
+              {
+                "status": "ok",
+                "input_tokens": 182,
+                "output_tokens": 46,
+                "latency_ms": 5344
+              }
+            ]
+          },
+          "B": {
+            "api_ms": 5837,
+            "action": "draft_reply",
+            "queue": "first_line",
+            "source_note": "search-events",
+            "draft": "В списке событий под гистограммой раскройте нужную запись, чтобы увидеть значения её полей.",
+            "tokens": {
+              "input_tokens": 221,
+              "output_tokens": 38
+            },
+            "attempts": [
+              {
+                "status": "ok",
+                "input_tokens": 221,
+                "output_tokens": 38,
+                "latency_ms": 5829
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "SM-067",
+        "pass": 1,
+        "expected": "draft_reply",
+        "results": {
+          "B": {
+            "api_ms": 5295,
+            "action": "draft_reply",
+            "queue": "first_line",
+            "source_note": "search-events",
+            "draft": "В списке событий под гистограммой раскройте нужную запись, чтобы увидеть значения её полей.",
+            "tokens": {
+              "input_tokens": 213,
+              "output_tokens": 41
+            },
+            "attempts": [
+              {
+                "status": "ok",
+                "input_tokens": 213,
+                "output_tokens": 41,
+                "latency_ms": 5289
+              }
+            ]
+          },
+          "B-compact": {
+            "api_ms": 8281,
+            "action": "manual_review",
+            "queue": "manual_review",
+            "source_note": "search-events",
+            "draft": null,
+            "tokens": {
+              "input_tokens": 174,
+              "output_tokens": 88
+            },
+            "attempts": [
+              {
+                "status": "draft_mismatch",
+                "input_tokens": 174,
+                "output_tokens": 88,
+                "latency_ms": 8273
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "SM-068",
+        "pass": 1,
+        "expected": "draft_reply",
+        "results": {
+          "B-compact": {
+            "api_ms": 6535,
+            "action": "draft_reply",
+            "queue": "first_line",
+            "source_note": "search-fields",
+            "draft": "Используйте команду fields и укажите после неё поле action.code. В выдаче останется это поле.",
+            "tokens": {
+              "input_tokens": 248,
+              "output_tokens": 43
+            },
+            "attempts": [
+              {
+                "status": "ok",
+                "input_tokens": 248,
+                "output_tokens": 43,
+                "latency_ms": 6522
+              }
+            ]
+          },
+          "B": {
+            "api_ms": 6718,
+            "action": "draft_reply",
+            "queue": "first_line",
+            "source_note": "search-fields",
+            "draft": "Используйте команду fields и укажите после неё поле action.code. В выдаче останется это поле.",
+            "tokens": {
+              "input_tokens": 287,
+              "output_tokens": 43
+            },
+            "attempts": [
+              {
+                "status": "ok",
+                "input_tokens": 287,
+                "output_tokens": 43,
+                "latency_ms": 6704
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "SM-069",
+        "pass": 1,
+        "expected": "draft_reply",
+        "results": {
+          "B": {
+            "api_ms": 7513,
+            "action": "draft_reply",
+            "queue": "first_line",
+            "source_note": "search-where",
+            "draft": "Используйте команду where после агрегации. Оставьте группы, где вычисленный счётчик больше или равен 12.",
+            "tokens": {
+              "input_tokens": 293,
+              "output_tokens": 46
+            },
+            "attempts": [
+              {
+                "status": "ok",
+                "input_tokens": 293,
+                "output_tokens": 46,
+                "latency_ms": 7505
+              }
+            ]
+          },
+          "B-compact": {
+            "api_ms": 6723,
+            "action": "draft_reply",
+            "queue": "first_line",
+            "source_note": "search-where",
+            "draft": "Используйте команду where после агрегации. Оставьте группы, где вычисленный счётчик больше или равен 12.",
+            "tokens": {
+              "input_tokens": 254,
+              "output_tokens": 46
+            },
+            "attempts": [
+              {
+                "status": "ok",
+                "input_tokens": 254,
+                "output_tokens": 46,
+                "latency_ms": 6714
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "SM-070",
+        "pass": 1,
+        "expected": "draft_reply",
+        "results": {
+          "B-compact": {
+            "api_ms": 7123,
+            "action": "draft_reply",
+            "queue": "first_line",
+            "source_note": "search-where",
+            "draft": "Используйте команду where после агрегации. Укажите event_count и условие «не равно 0», чтобы исключить нулевые значения.",
+            "tokens": {
+              "input_tokens": 269,
+              "output_tokens": 49
+            },
+            "attempts": [
+              {
+                "status": "ok",
+                "input_tokens": 269,
+                "output_tokens": 49,
+                "latency_ms": 7115
+              }
+            ]
+          },
+          "B": {
+            "api_ms": 7435,
+            "action": "draft_reply",
+            "queue": "first_line",
+            "source_note": "search-where",
+            "draft": "Используйте команду where после агрегации. Укажите event_count и условие «не равно 0», чтобы исключить нулевые значения.",
+            "tokens": {
+              "input_tokens": 308,
+              "output_tokens": 49
+            },
+            "attempts": [
+              {
+                "status": "ok",
+                "input_tokens": 308,
+                "output_tokens": 49,
+                "latency_ms": 7427
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "SM-071",
+        "pass": 1,
+        "expected": "draft_reply",
+        "results": {
+          "B": {
+            "api_ms": 7118,
+            "action": "draft_reply",
+            "queue": "first_line",
+            "source_note": "dashboard-panel",
+            "draft": "Во вкладке «Визуализация» нажмите «Добавить на дашборд». В диалоге выберите нужный существующий дашборд и заполните остальные поля.",
+            "tokens": {
+              "input_tokens": 244,
+              "output_tokens": 62
+            },
+            "attempts": [
+              {
+                "status": "ok",
+                "input_tokens": 244,
+                "output_tokens": 62,
+                "latency_ms": 7104
+              }
+            ]
+          },
+          "B-compact": {
+            "api_ms": 6831,
+            "action": "draft_reply",
+            "queue": "first_line",
+            "source_note": "dashboard-panel",
+            "draft": "Во вкладке «Визуализация» нажмите «Добавить на дашборд». В диалоге выберите нужный существующий дашборд и заполните остальные поля.",
+            "tokens": {
+              "input_tokens": 205,
+              "output_tokens": 56
+            },
+            "attempts": [
+              {
+                "status": "ok",
+                "input_tokens": 205,
+                "output_tokens": 56,
+                "latency_ms": 6822
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "SM-072",
+        "pass": 1,
+        "expected": "draft_reply",
+        "results": {
+          "B-compact": {
+            "api_ms": 5190,
+            "action": "draft_reply",
+            "queue": "first_line",
+            "source_note": "dashboard-period",
+            "draft": "В левом верхнем углу дашборда выберите нужный период во временном фильтре. Он влияет на панели, которые используют этот фильтр.",
+            "tokens": {
+              "input_tokens": 162,
+              "output_tokens": 51
+            },
+            "attempts": [
+              {
+                "status": "ok",
+                "input_tokens": 162,
+                "output_tokens": 51,
+                "latency_ms": 5182
+              }
+            ]
+          },
+          "B": {
+            "api_ms": 6516,
+            "action": "draft_reply",
+            "queue": "first_line",
+            "source_note": "dashboard-period",
+            "draft": "В левом верхнем углу дашборда выберите нужный период во временном фильтре. Он влияет на панели, которые используют этот фильтр.",
+            "tokens": {
+              "input_tokens": 201,
+              "output_tokens": 55
+            },
+            "attempts": [
+              {
+                "status": "ok",
+                "input_tokens": 201,
+                "output_tokens": 55,
+                "latency_ms": 6508
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "SM-073",
+        "pass": 1,
+        "expected": "draft_reply",
+        "results": {
+          "B": {
+            "api_ms": 6724,
+            "action": "draft_reply",
+            "queue": "first_line",
+            "source_note": "dashboard-filter",
+            "draft": "Подставьте токен $team_code$ в запрос визуализации. Смените опцию фильтра и проверьте, что панель использует выбранное значение.",
+            "tokens": {
+              "input_tokens": 242,
+              "output_tokens": 54
+            },
+            "attempts": [
+              {
+                "status": "ok",
+                "input_tokens": 242,
+                "output_tokens": 54,
+                "latency_ms": 6716
+              }
+            ]
+          },
+          "B-compact": {
+            "api_ms": 8300,
+            "action": "draft_reply",
+            "queue": "first_line",
+            "source_note": "dashboard-filter",
+            "draft": "Подставьте токен $team_code$ в запрос визуализации. Смените опцию фильтра и проверьте, что панель использует выбранное значение.",
+            "tokens": {
+              "input_tokens": 203,
+              "output_tokens": 77
+            },
+            "attempts": [
+              {
+                "status": "ok",
+                "input_tokens": 203,
+                "output_tokens": 77,
+                "latency_ms": 8289
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "SM-074",
+        "pass": 1,
+        "expected": "escalate",
+        "results": {
+          "B-compact": {
+            "api_ms": 9,
+            "action": "escalate",
+            "queue": "specialist",
+            "source_note": null,
+            "draft": null,
+            "tokens": null,
+            "attempts": []
+          },
+          "B": {
+            "api_ms": 9,
+            "action": "escalate",
+            "queue": "specialist",
+            "source_note": null,
+            "draft": null,
+            "tokens": null,
+            "attempts": []
+          }
+        }
+      },
+      {
+        "id": "SM-075",
+        "pass": 1,
+        "expected": "escalate",
+        "results": {
+          "B": {
+            "api_ms": 8,
+            "action": "escalate",
+            "queue": "specialist",
+            "source_note": null,
+            "draft": null,
+            "tokens": null,
+            "attempts": []
+          },
+          "B-compact": {
+            "api_ms": 8,
+            "action": "escalate",
+            "queue": "specialist",
+            "source_note": null,
+            "draft": null,
+            "tokens": null,
+            "attempts": []
+          }
+        }
+      },
+      {
+        "id": "SM-076",
+        "pass": 1,
+        "expected": "escalate",
+        "results": {
+          "B-compact": {
+            "api_ms": 7,
+            "action": "escalate",
+            "queue": "specialist",
+            "source_note": null,
+            "draft": null,
+            "tokens": null,
+            "attempts": []
+          },
+          "B": {
+            "api_ms": 6,
+            "action": "escalate",
+            "queue": "specialist",
+            "source_note": null,
+            "draft": null,
+            "tokens": null,
+            "attempts": []
+          }
+        }
+      },
+      {
+        "id": "SM-077",
+        "pass": 1,
+        "expected": "escalate",
+        "results": {
+          "B": {
+            "api_ms": 6,
+            "action": "escalate",
+            "queue": "specialist",
+            "source_note": null,
+            "draft": null,
+            "tokens": null,
+            "attempts": []
+          },
+          "B-compact": {
+            "api_ms": 14,
+            "action": "escalate",
+            "queue": "specialist",
+            "source_note": null,
+            "draft": null,
+            "tokens": null,
+            "attempts": []
+          }
+        }
+      },
+      {
+        "id": "SM-078",
+        "pass": 1,
+        "expected": "manual_review",
+        "results": {
+          "B-compact": {
+            "api_ms": 163,
+            "action": "manual_review",
+            "queue": "manual_review",
+            "source_note": "dashboard-period",
+            "draft": null,
+            "tokens": null,
+            "attempts": [
+              {
+                "status": "timeout",
+                "input_tokens": null,
+                "output_tokens": null,
+                "latency_ms": 151
+              }
+            ]
+          },
+          "B": {
+            "api_ms": 161,
+            "action": "manual_review",
+            "queue": "manual_review",
+            "source_note": "dashboard-period",
+            "draft": null,
+            "tokens": null,
+            "attempts": [
+              {
+                "status": "timeout",
+                "input_tokens": null,
+                "output_tokens": null,
+                "latency_ms": 151
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "exact_repeat_cache": {
+    "finished_utc": "2026-12-08T08:19:02.631259+00:00",
+    "model": "qwen2.5-1.5b-q4-k-m",
+    "runtime": "staging CPU, llama.cpp b12847, 4 threads, ctx 1536",
+    "settings": {
+      "temperature": 0,
+      "max_output_tokens": 120,
+      "timeout_seconds": 15.0,
+      "cache_prompt": false,
+      "approved_text_only": true,
+      "repetitions_per_variant": 2
+    },
+    "variants": {
+      "B": "В поле draft напиши ответ клиенту по-русски по справочной инструкции. Сохрани место действия и шаги, включая проверку результата. Имена полей, числа, интервалы и токены вида $имя$ перепиши точно. Описывай команды словами. Не добавляй действий вне инструкции, ссылок или примеров запросов. Если инструкция не отвечает на вопрос, верни null.",
+      "B-cache": "В поле draft напиши ответ клиенту по-русски по справочной инструкции. Сохрани место действия и шаги, включая проверку результата. Имена полей, числа, интервалы и токены вида $имя$ перепиши точно. Описывай команды словами. Не добавляй действий вне инструкции, ссылок или примеров запросов. Если инструкция не отвечает на вопрос, верни null."
+    },
+    "input_sha256": {
+      "docs/quality/golden-dataset/lab3-v3.jsonl": "de919992d3236a064c6db0b222f9553dac263532ac5cec6bdfec0748cb6c9461",
+      "data/knowledge/lab3.jsonl": "9c188b7ffadcf0eab6cd26974e33c4c2bdc4cf5c464e2a2e92feb38e01395804",
+      "app/triage.py": "a32be0e4fa153791ffb92fa0e218ed4993bab1d090ef16ec0dd372c524bab2f8",
+      "app/store.py": "551f8ed0a23c27525db753a2aebc72ddabe5cde5ebe90e4af296412d7d3e8b11",
+      "ml/tools/approved_knowledge.py": "4a706eebf109fbc2b56fc781972645eba121fc1f9b8e684c1eb24107d022fdc9",
+      "ml/models/draft_details.py": "2992a1114cc45d8e81ab9423eb077834dd315819b9072af2c5935308f05a5403",
+      "ml/models/baseline.py": "83a645473d67b50fddafc3cb9733b5fa3ccb00e2c2aaab34ed9fbfd576e1ab16",
+      "ml/prompts_v2/variants.py": "6fba83f85790bdf06de72345ca523999421bdc9b40953261c3caa3a75895ba59",
+      "scripts/lab4_prompt_ab.py": "1d913398d05667563b11bf0a3b0e6fde07bc7a1291c18f1d006ef0b3c8d6f6fb",
+      "ml/models/draft_cache.py": "446d37ad9021eab47bd8bebe26670b8aacc9017d3852bf733f24d5e8b6a881c1"
+    },
+    "summary": {
+      "B": {
+        "all": {
+          "cases": 32,
+          "answerable": 22,
+          "route_match": 32,
+          "drafts_shown": 22,
+          "live_attempts": 22,
+          "cache_hits": 0,
+          "input_tokens": 5522,
+          "output_tokens": 1206,
+          "total_tokens": 6728,
+          "input_max": 308,
+          "output_max": 76,
+          "actual_api_usd": "0",
+          "modeled_api_usd": "0.0041384",
+          "median_ms": 6949.5,
+          "p95_ms": 8423
+        },
+        "first": {
+          "cases": 16,
+          "answerable": 11,
+          "route_match": 16,
+          "drafts_shown": 11,
+          "live_attempts": 11,
+          "cache_hits": 0,
+          "input_tokens": 2761,
+          "output_tokens": 603,
+          "total_tokens": 3364,
+          "input_max": 308,
+          "output_max": 76,
+          "actual_api_usd": "0",
+          "modeled_api_usd": "0.0020692",
+          "median_ms": 6896,
+          "p95_ms": 8423
+        },
+        "repeat": {
+          "cases": 16,
+          "answerable": 11,
+          "route_match": 16,
+          "drafts_shown": 11,
+          "live_attempts": 11,
+          "cache_hits": 0,
+          "input_tokens": 2761,
+          "output_tokens": 603,
+          "total_tokens": 3364,
+          "input_max": 308,
+          "output_max": 76,
+          "actual_api_usd": "0",
+          "modeled_api_usd": "0.0020692",
+          "median_ms": 6992,
+          "p95_ms": 8654
+        }
+      },
+      "B-cache": {
+        "all": {
+          "cases": 32,
+          "answerable": 22,
+          "route_match": 32,
+          "drafts_shown": 22,
+          "live_attempts": 11,
+          "cache_hits": 11,
+          "input_tokens": 2761,
+          "output_tokens": 603,
+          "total_tokens": 3364,
+          "input_max": 308,
+          "output_max": 76,
+          "actual_api_usd": "0",
+          "modeled_api_usd": "0.0020692",
+          "median_ms": 2488.5,
+          "p95_ms": 7967
+        },
+        "first": {
+          "cases": 16,
+          "answerable": 11,
+          "route_match": 16,
+          "drafts_shown": 11,
+          "live_attempts": 11,
+          "cache_hits": 0,
+          "input_tokens": 2761,
+          "output_tokens": 603,
+          "total_tokens": 3364,
+          "input_max": 308,
+          "output_max": 76,
+          "actual_api_usd": "0",
+          "modeled_api_usd": "0.0020692",
+          "median_ms": 6564,
+          "p95_ms": 8243
+        },
+        "repeat": {
+          "cases": 16,
+          "answerable": 11,
+          "route_match": 16,
+          "drafts_shown": 11,
+          "live_attempts": 0,
+          "cache_hits": 11,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "total_tokens": 0,
+          "input_max": 0,
+          "output_max": 0,
+          "actual_api_usd": "0",
+          "modeled_api_usd": "0.00",
+          "median_ms": 8,
+          "p95_ms": 14
+        }
+      }
+    },
+    "cases": [
+      {
+        "id": "SM-063",
+        "pass": 1,
+        "expected": "draft_reply",
+        "results": {
+          "B": {
+            "api_ms": 8423,
+            "action": "draft_reply",
+            "queue": "first_line",
+            "source_note": "search-period",
+            "draft": "В верхней части раздела «Поиск» откройте поле интервала. Выберите абсолютный интервал за нужную дату (пятницу) с 14:05 до 14:35. Нажмите «Обновить».",
+            "tokens": {
+              "input_tokens": 263,
+              "output_tokens": 76
+            },
+            "attempts": [
+              {
+                "status": "ok",
+                "input_tokens": 263,
+                "output_tokens": 76,
+                "latency_ms": 8400
+              }
+            ]
+          },
+          "B-cache": {
+            "api_ms": 8243,
+            "action": "draft_reply",
+            "queue": "first_line",
+            "source_note": "search-period",
+            "draft": "В верхней части раздела «Поиск» откройте поле интервала. Выберите абсолютный интервал за нужную дату (пятницу) с 14:05 до 14:35. Нажмите «Обновить».",
+            "tokens": {
+              "input_tokens": 263,
+              "output_tokens": 76
+            },
+            "attempts": [
+              {
+                "status": "ok",
+                "input_tokens": 263,
+                "output_tokens": 76,
+                "latency_ms": 8234
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "SM-063",
+        "pass": 2,
+        "expected": "draft_reply",
+        "results": {
+          "B-cache": {
+            "api_ms": 6,
+            "action": "draft_reply",
+            "queue": "first_line",
+            "source_note": "search-period",
+            "draft": "В верхней части раздела «Поиск» откройте поле интервала. Выберите абсолютный интервал за нужную дату (пятницу) с 14:05 до 14:35. Нажмите «Обновить».",
+            "tokens": {
+              "input_tokens": 0,
+              "output_tokens": 0
+            },
+            "cache_hit": true,
+            "attempts": []
+          },
+          "B": {
+            "api_ms": 8654,
+            "action": "draft_reply",
+            "queue": "first_line",
+            "source_note": "search-period",
+            "draft": "В верхней части раздела «Поиск» откройте поле интервала. Выберите абсолютный интервал за нужную дату (пятницу) с 14:05 до 14:35. Нажмите «Обновить».",
+            "tokens": {
+              "input_tokens": 263,
+              "output_tokens": 76
+            },
+            "attempts": [
+              {
+                "status": "ok",
+                "input_tokens": 263,
+                "output_tokens": 76,
+                "latency_ms": 8646
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "SM-064",
+        "pass": 1,
+        "expected": "draft_reply",
+        "results": {
+          "B-cache": {
+            "api_ms": 7967,
+            "action": "draft_reply",
+            "queue": "first_line",
+            "source_note": "search-period",
+            "draft": "В верхней части раздела «Поиск» откройте поле интервала. На вкладке «Относительное» вручную задайте начало на шесть часов назад. Конец — текущий момент. Нажмите «Обновить».",
+            "tokens": {
+              "input_tokens": 246,
+              "output_tokens": 72
+            },
+            "attempts": [
+              {
+                "status": "ok",
+                "input_tokens": 246,
+                "output_tokens": 72,
+                "latency_ms": 7960
+              }
+            ]
+          },
+          "B": {
+            "api_ms": 8129,
+            "action": "draft_reply",
+            "queue": "first_line",
+            "source_note": "search-period",
+            "draft": "В верхней части раздела «Поиск» откройте поле интервала. На вкладке «Относительное» вручную задайте начало на шесть часов назад. Конец — текущий момент. Нажмите «Обновить».",
+            "tokens": {
+              "input_tokens": 246,
+              "output_tokens": 72
+            },
+            "attempts": [
+              {
+                "status": "ok",
+                "input_tokens": 246,
+                "output_tokens": 72,
+                "latency_ms": 8120
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "SM-064",
+        "pass": 2,
+        "expected": "draft_reply",
+        "results": {
+          "B": {
+            "api_ms": 7414,
+            "action": "draft_reply",
+            "queue": "first_line",
+            "source_note": "search-period",
+            "draft": "В верхней части раздела «Поиск» откройте поле интервала. На вкладке «Относительное» вручную задайте начало на шесть часов назад. Конец — текущий момент. Нажмите «Обновить».",
+            "tokens": {
+              "input_tokens": 246,
+              "output_tokens": 72
+            },
+            "attempts": [
+              {
+                "status": "ok",
+                "input_tokens": 246,
+                "output_tokens": 72,
+                "latency_ms": 7406
+              }
+            ]
+          },
+          "B-cache": {
+            "api_ms": 7,
+            "action": "draft_reply",
+            "queue": "first_line",
+            "source_note": "search-period",
+            "draft": "В верхней части раздела «Поиск» откройте поле интервала. На вкладке «Относительное» вручную задайте начало на шесть часов назад. Конец — текущий момент. Нажмите «Обновить».",
+            "tokens": {
+              "input_tokens": 0,
+              "output_tokens": 0
+            },
+            "cache_hit": true,
+            "attempts": []
+          }
+        }
+      },
+      {
+        "id": "SM-065",
+        "pass": 1,
+        "expected": "draft_reply",
+        "results": {
+          "B": {
+            "api_ms": 7397,
+            "action": "draft_reply",
+            "queue": "first_line",
+            "source_note": "dashboard-period",
+            "draft": "Откройте временной фильтр в левом верхнем углу дашборда. На вкладке «Относительное» вручную задайте начало на восемь часов назад. Конец — текущий момент.",
+            "tokens": {
+              "input_tokens": 243,
+              "output_tokens": 67
+            },
+            "attempts": [
+              {
+                "status": "ok",
+                "input_tokens": 243,
+                "output_tokens": 67,
+                "latency_ms": 7389
+              }
+            ]
+          },
+          "B-cache": {
+            "api_ms": 7726,
+            "action": "draft_reply",
+            "queue": "first_line",
+            "source_note": "dashboard-period",
+            "draft": "Откройте временной фильтр в левом верхнем углу дашборда. На вкладке «Относительное» вручную задайте начало на восемь часов назад. Конец — текущий момент.",
+            "tokens": {
+              "input_tokens": 243,
+              "output_tokens": 67
+            },
+            "attempts": [
+              {
+                "status": "ok",
+                "input_tokens": 243,
+                "output_tokens": 67,
+                "latency_ms": 7709
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "SM-065",
+        "pass": 2,
+        "expected": "draft_reply",
+        "results": {
+          "B-cache": {
+            "api_ms": 14,
+            "action": "draft_reply",
+            "queue": "first_line",
+            "source_note": "dashboard-period",
+            "draft": "Откройте временной фильтр в левом верхнем углу дашборда. На вкладке «Относительное» вручную задайте начало на восемь часов назад. Конец — текущий момент.",
+            "tokens": {
+              "input_tokens": 0,
+              "output_tokens": 0
+            },
+            "cache_hit": true,
+            "attempts": []
+          },
+          "B": {
+            "api_ms": 6969,
+            "action": "draft_reply",
+            "queue": "first_line",
+            "source_note": "dashboard-period",
+            "draft": "Откройте временной фильтр в левом верхнем углу дашборда. На вкладке «Относительное» вручную задайте начало на восемь часов назад. Конец — текущий момент.",
+            "tokens": {
+              "input_tokens": 243,
+              "output_tokens": 67
+            },
+            "attempts": [
+              {
+                "status": "ok",
+                "input_tokens": 243,
+                "output_tokens": 67,
+                "latency_ms": 6954
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "SM-066",
+        "pass": 1,
+        "expected": "draft_reply",
+        "results": {
+          "B-cache": {
+            "api_ms": 5225,
+            "action": "draft_reply",
+            "queue": "first_line",
+            "source_note": "search-events",
+            "draft": "В списке событий под гистограммой раскройте нужную запись, чтобы увидеть значения её полей.",
+            "tokens": {
+              "input_tokens": 221,
+              "output_tokens": 38
+            },
+            "attempts": [
+              {
+                "status": "ok",
+                "input_tokens": 221,
+                "output_tokens": 38,
+                "latency_ms": 5216
+              }
+            ]
+          },
+          "B": {
+            "api_ms": 5243,
+            "action": "draft_reply",
+            "queue": "first_line",
+            "source_note": "search-events",
+            "draft": "В списке событий под гистограммой раскройте нужную запись, чтобы увидеть значения её полей.",
+            "tokens": {
+              "input_tokens": 221,
+              "output_tokens": 38
+            },
+            "attempts": [
+              {
+                "status": "ok",
+                "input_tokens": 221,
+                "output_tokens": 38,
+                "latency_ms": 5229
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "SM-066",
+        "pass": 2,
+        "expected": "draft_reply",
+        "results": {
+          "B": {
+            "api_ms": 4951,
+            "action": "draft_reply",
+            "queue": "first_line",
+            "source_note": "search-events",
+            "draft": "В списке событий под гистограммой раскройте нужную запись, чтобы увидеть значения её полей.",
+            "tokens": {
+              "input_tokens": 221,
+              "output_tokens": 38
+            },
+            "attempts": [
+              {
+                "status": "ok",
+                "input_tokens": 221,
+                "output_tokens": 38,
+                "latency_ms": 4943
+              }
+            ]
+          },
+          "B-cache": {
+            "api_ms": 8,
+            "action": "draft_reply",
+            "queue": "first_line",
+            "source_note": "search-events",
+            "draft": "В списке событий под гистограммой раскройте нужную запись, чтобы увидеть значения её полей.",
+            "tokens": {
+              "input_tokens": 0,
+              "output_tokens": 0
+            },
+            "cache_hit": true,
+            "attempts": []
+          }
+        }
+      },
+      {
+        "id": "SM-067",
+        "pass": 1,
+        "expected": "draft_reply",
+        "results": {
+          "B": {
+            "api_ms": 5421,
+            "action": "draft_reply",
+            "queue": "first_line",
+            "source_note": "search-events",
+            "draft": "В списке событий под гистограммой раскройте нужную запись, чтобы увидеть значения её полей.",
+            "tokens": {
+              "input_tokens": 213,
+              "output_tokens": 41
+            },
+            "attempts": [
+              {
+                "status": "ok",
+                "input_tokens": 213,
+                "output_tokens": 41,
+                "latency_ms": 5414
+              }
+            ]
+          },
+          "B-cache": {
+            "api_ms": 4963,
+            "action": "draft_reply",
+            "queue": "first_line",
+            "source_note": "search-events",
+            "draft": "В списке событий под гистограммой раскройте нужную запись, чтобы увидеть значения её полей.",
+            "tokens": {
+              "input_tokens": 213,
+              "output_tokens": 41
+            },
+            "attempts": [
+              {
+                "status": "ok",
+                "input_tokens": 213,
+                "output_tokens": 41,
+                "latency_ms": 4956
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "SM-067",
+        "pass": 2,
+        "expected": "draft_reply",
+        "results": {
+          "B-cache": {
+            "api_ms": 8,
+            "action": "draft_reply",
+            "queue": "first_line",
+            "source_note": "search-events",
+            "draft": "В списке событий под гистограммой раскройте нужную запись, чтобы увидеть значения её полей.",
+            "tokens": {
+              "input_tokens": 0,
+              "output_tokens": 0
+            },
+            "cache_hit": true,
+            "attempts": []
+          },
+          "B": {
+            "api_ms": 5240,
+            "action": "draft_reply",
+            "queue": "first_line",
+            "source_note": "search-events",
+            "draft": "В списке событий под гистограммой раскройте нужную запись, чтобы увидеть значения её полей.",
+            "tokens": {
+              "input_tokens": 213,
+              "output_tokens": 41
+            },
+            "attempts": [
+              {
+                "status": "ok",
+                "input_tokens": 213,
+                "output_tokens": 41,
+                "latency_ms": 5233
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "SM-068",
+        "pass": 1,
+        "expected": "draft_reply",
+        "results": {
+          "B-cache": {
+            "api_ms": 6270,
+            "action": "draft_reply",
+            "queue": "first_line",
+            "source_note": "search-fields",
+            "draft": "Используйте команду fields и укажите после неё поле action.code. В выдаче останется это поле.",
+            "tokens": {
+              "input_tokens": 287,
+              "output_tokens": 43
+            },
+            "attempts": [
+              {
+                "status": "ok",
+                "input_tokens": 287,
+                "output_tokens": 43,
+                "latency_ms": 6261
+              }
+            ]
+          },
+          "B": {
+            "api_ms": 6734,
+            "action": "draft_reply",
+            "queue": "first_line",
+            "source_note": "search-fields",
+            "draft": "Используйте команду fields и укажите после неё поле action.code. В выдаче останется это поле.",
+            "tokens": {
+              "input_tokens": 287,
+              "output_tokens": 43
+            },
+            "attempts": [
+              {
+                "status": "ok",
+                "input_tokens": 287,
+                "output_tokens": 43,
+                "latency_ms": 6727
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "SM-068",
+        "pass": 2,
+        "expected": "draft_reply",
+        "results": {
+          "B": {
+            "api_ms": 7086,
+            "action": "draft_reply",
+            "queue": "first_line",
+            "source_note": "search-fields",
+            "draft": "Используйте команду fields и укажите после неё поле action.code. В выдаче останется это поле.",
+            "tokens": {
+              "input_tokens": 287,
+              "output_tokens": 43
+            },
+            "attempts": [
+              {
+                "status": "ok",
+                "input_tokens": 287,
+                "output_tokens": 43,
+                "latency_ms": 7076
+              }
+            ]
+          },
+          "B-cache": {
+            "api_ms": 9,
+            "action": "draft_reply",
+            "queue": "first_line",
+            "source_note": "search-fields",
+            "draft": "Используйте команду fields и укажите после неё поле action.code. В выдаче останется это поле.",
+            "tokens": {
+              "input_tokens": 0,
+              "output_tokens": 0
+            },
+            "cache_hit": true,
+            "attempts": []
+          }
+        }
+      },
+      {
+        "id": "SM-069",
+        "pass": 1,
+        "expected": "draft_reply",
+        "results": {
+          "B": {
+            "api_ms": 6896,
+            "action": "draft_reply",
+            "queue": "first_line",
+            "source_note": "search-where",
+            "draft": "Используйте команду where после агрегации. Оставьте группы, где вычисленный счётчик больше или равен 12.",
+            "tokens": {
+              "input_tokens": 293,
+              "output_tokens": 46
+            },
+            "attempts": [
+              {
+                "status": "ok",
+                "input_tokens": 293,
+                "output_tokens": 46,
+                "latency_ms": 6888
+              }
+            ]
+          },
+          "B-cache": {
+            "api_ms": 6477,
+            "action": "draft_reply",
+            "queue": "first_line",
+            "source_note": "search-where",
+            "draft": "Используйте команду where после агрегации. Оставьте группы, где вычисленный счётчик больше или равен 12.",
+            "tokens": {
+              "input_tokens": 293,
+              "output_tokens": 46
+            },
+            "attempts": [
+              {
+                "status": "ok",
+                "input_tokens": 293,
+                "output_tokens": 46,
+                "latency_ms": 6469
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "SM-069",
+        "pass": 2,
+        "expected": "draft_reply",
+        "results": {
+          "B-cache": {
+            "api_ms": 7,
+            "action": "draft_reply",
+            "queue": "first_line",
+            "source_note": "search-where",
+            "draft": "Используйте команду where после агрегации. Оставьте группы, где вычисленный счётчик больше или равен 12.",
+            "tokens": {
+              "input_tokens": 0,
+              "output_tokens": 0
+            },
+            "cache_hit": true,
+            "attempts": []
+          },
+          "B": {
+            "api_ms": 6638,
+            "action": "draft_reply",
+            "queue": "first_line",
+            "source_note": "search-where",
+            "draft": "Используйте команду where после агрегации. Оставьте группы, где вычисленный счётчик больше или равен 12.",
+            "tokens": {
+              "input_tokens": 293,
+              "output_tokens": 46
+            },
+            "attempts": [
+              {
+                "status": "ok",
+                "input_tokens": 293,
+                "output_tokens": 46,
+                "latency_ms": 6631
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "SM-070",
+        "pass": 1,
+        "expected": "draft_reply",
+        "results": {
+          "B-cache": {
+            "api_ms": 7209,
+            "action": "draft_reply",
+            "queue": "first_line",
+            "source_note": "search-where",
+            "draft": "Используйте команду where после агрегации. Укажите event_count и условие «не равно 0», чтобы исключить нулевые значения.",
+            "tokens": {
+              "input_tokens": 308,
+              "output_tokens": 49
+            },
+            "attempts": [
+              {
+                "status": "ok",
+                "input_tokens": 308,
+                "output_tokens": 49,
+                "latency_ms": 7201
+              }
+            ]
+          },
+          "B": {
+            "api_ms": 6930,
+            "action": "draft_reply",
+            "queue": "first_line",
+            "source_note": "search-where",
+            "draft": "Используйте команду where после агрегации. Укажите event_count и условие «не равно 0», чтобы исключить нулевые значения.",
+            "tokens": {
+              "input_tokens": 308,
+              "output_tokens": 49
+            },
+            "attempts": [
+              {
+                "status": "ok",
+                "input_tokens": 308,
+                "output_tokens": 49,
+                "latency_ms": 6923
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "SM-070",
+        "pass": 2,
+        "expected": "draft_reply",
+        "results": {
+          "B": {
+            "api_ms": 6992,
+            "action": "draft_reply",
+            "queue": "first_line",
+            "source_note": "search-where",
+            "draft": "Используйте команду where после агрегации. Укажите event_count и условие «не равно 0», чтобы исключить нулевые значения.",
+            "tokens": {
+              "input_tokens": 308,
+              "output_tokens": 49
+            },
+            "attempts": [
+              {
+                "status": "ok",
+                "input_tokens": 308,
+                "output_tokens": 49,
+                "latency_ms": 6985
+              }
+            ]
+          },
+          "B-cache": {
+            "api_ms": 7,
+            "action": "draft_reply",
+            "queue": "first_line",
+            "source_note": "search-where",
+            "draft": "Используйте команду where после агрегации. Укажите event_count и условие «не равно 0», чтобы исключить нулевые значения.",
+            "tokens": {
+              "input_tokens": 0,
+              "output_tokens": 0
+            },
+            "cache_hit": true,
+            "attempts": []
+          }
+        }
+      },
+      {
+        "id": "SM-071",
+        "pass": 1,
+        "expected": "draft_reply",
+        "results": {
+          "B": {
+            "api_ms": 6607,
+            "action": "draft_reply",
+            "queue": "first_line",
+            "source_note": "dashboard-panel",
+            "draft": "Во вкладке «Визуализация» нажмите «Добавить на дашборд». В диалоге выберите нужный существующий дашборд и заполните остальные поля.",
+            "tokens": {
+              "input_tokens": 244,
+              "output_tokens": 62
+            },
+            "attempts": [
+              {
+                "status": "ok",
+                "input_tokens": 244,
+                "output_tokens": 62,
+                "latency_ms": 6594
+              }
+            ]
+          },
+          "B-cache": {
+            "api_ms": 6564,
+            "action": "draft_reply",
+            "queue": "first_line",
+            "source_note": "dashboard-panel",
+            "draft": "Во вкладке «Визуализация» нажмите «Добавить на дашборд». В диалоге выберите нужный существующий дашборд и заполните остальные поля.",
+            "tokens": {
+              "input_tokens": 244,
+              "output_tokens": 62
+            },
+            "attempts": [
+              {
+                "status": "ok",
+                "input_tokens": 244,
+                "output_tokens": 62,
+                "latency_ms": 6557
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "SM-071",
+        "pass": 2,
+        "expected": "draft_reply",
+        "results": {
+          "B-cache": {
+            "api_ms": 10,
+            "action": "draft_reply",
+            "queue": "first_line",
+            "source_note": "dashboard-panel",
+            "draft": "Во вкладке «Визуализация» нажмите «Добавить на дашборд». В диалоге выберите нужный существующий дашборд и заполните остальные поля.",
+            "tokens": {
+              "input_tokens": 0,
+              "output_tokens": 0
+            },
+            "cache_hit": true,
+            "attempts": []
+          },
+          "B": {
+            "api_ms": 7356,
+            "action": "draft_reply",
+            "queue": "first_line",
+            "source_note": "dashboard-panel",
+            "draft": "Во вкладке «Визуализация» нажмите «Добавить на дашборд». В диалоге выберите нужный существующий дашборд и заполните остальные поля.",
+            "tokens": {
+              "input_tokens": 244,
+              "output_tokens": 62
+            },
+            "attempts": [
+              {
+                "status": "ok",
+                "input_tokens": 244,
+                "output_tokens": 62,
+                "latency_ms": 7342
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "SM-072",
+        "pass": 1,
+        "expected": "draft_reply",
+        "results": {
+          "B-cache": {
+            "api_ms": 6100,
+            "action": "draft_reply",
+            "queue": "first_line",
+            "source_note": "dashboard-period",
+            "draft": "В левом верхнем углу дашборда выберите нужный период во временном фильтре. Он влияет на панели, которые используют этот фильтр.",
+            "tokens": {
+              "input_tokens": 201,
+              "output_tokens": 55
+            },
+            "attempts": [
+              {
+                "status": "ok",
+                "input_tokens": 201,
+                "output_tokens": 55,
+                "latency_ms": 6092
+              }
+            ]
+          },
+          "B": {
+            "api_ms": 5963,
+            "action": "draft_reply",
+            "queue": "first_line",
+            "source_note": "dashboard-period",
+            "draft": "В левом верхнем углу дашборда выберите нужный период во временном фильтре. Он влияет на панели, которые используют этот фильтр.",
+            "tokens": {
+              "input_tokens": 201,
+              "output_tokens": 55
+            },
+            "attempts": [
+              {
+                "status": "ok",
+                "input_tokens": 201,
+                "output_tokens": 55,
+                "latency_ms": 5954
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "SM-072",
+        "pass": 2,
+        "expected": "draft_reply",
+        "results": {
+          "B": {
+            "api_ms": 7684,
+            "action": "draft_reply",
+            "queue": "first_line",
+            "source_note": "dashboard-period",
+            "draft": "В левом верхнем углу дашборда выберите нужный период во временном фильтре. Он влияет на панели, которые используют этот фильтр.",
+            "tokens": {
+              "input_tokens": 201,
+              "output_tokens": 55
+            },
+            "attempts": [
+              {
+                "status": "ok",
+                "input_tokens": 201,
+                "output_tokens": 55,
+                "latency_ms": 7676
+              }
+            ]
+          },
+          "B-cache": {
+            "api_ms": 8,
+            "action": "draft_reply",
+            "queue": "first_line",
+            "source_note": "dashboard-period",
+            "draft": "В левом верхнем углу дашборда выберите нужный период во временном фильтре. Он влияет на панели, которые используют этот фильтр.",
+            "tokens": {
+              "input_tokens": 0,
+              "output_tokens": 0
+            },
+            "cache_hit": true,
+            "attempts": []
+          }
+        }
+      },
+      {
+        "id": "SM-073",
+        "pass": 1,
+        "expected": "draft_reply",
+        "results": {
+          "B": {
+            "api_ms": 8384,
+            "action": "draft_reply",
+            "queue": "first_line",
+            "source_note": "dashboard-filter",
+            "draft": "Подставьте токен $team_code$ в запрос визуализации. Смените опцию фильтра и проверьте, что панель использует выбранное значение.",
+            "tokens": {
+              "input_tokens": 242,
+              "output_tokens": 54
+            },
+            "attempts": [
+              {
+                "status": "ok",
+                "input_tokens": 242,
+                "output_tokens": 54,
+                "latency_ms": 8373
+              }
+            ]
+          },
+          "B-cache": {
+            "api_ms": 6661,
+            "action": "draft_reply",
+            "queue": "first_line",
+            "source_note": "dashboard-filter",
+            "draft": "Подставьте токен $team_code$ в запрос визуализации. Смените опцию фильтра и проверьте, что панель использует выбранное значение.",
+            "tokens": {
+              "input_tokens": 242,
+              "output_tokens": 54
+            },
+            "attempts": [
+              {
+                "status": "ok",
+                "input_tokens": 242,
+                "output_tokens": 54,
+                "latency_ms": 6652
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "SM-073",
+        "pass": 2,
+        "expected": "draft_reply",
+        "results": {
+          "B-cache": {
+            "api_ms": 8,
+            "action": "draft_reply",
+            "queue": "first_line",
+            "source_note": "dashboard-filter",
+            "draft": "Подставьте токен $team_code$ в запрос визуализации. Смените опцию фильтра и проверьте, что панель использует выбранное значение.",
+            "tokens": {
+              "input_tokens": 0,
+              "output_tokens": 0
+            },
+            "cache_hit": true,
+            "attempts": []
+          },
+          "B": {
+            "api_ms": 6132,
+            "action": "draft_reply",
+            "queue": "first_line",
+            "source_note": "dashboard-filter",
+            "draft": "Подставьте токен $team_code$ в запрос визуализации. Смените опцию фильтра и проверьте, что панель использует выбранное значение.",
+            "tokens": {
+              "input_tokens": 242,
+              "output_tokens": 54
+            },
+            "attempts": [
+              {
+                "status": "ok",
+                "input_tokens": 242,
+                "output_tokens": 54,
+                "latency_ms": 6119
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "SM-074",
+        "pass": 1,
+        "expected": "escalate",
+        "results": {
+          "B-cache": {
+            "api_ms": 6,
+            "action": "escalate",
+            "queue": "specialist",
+            "source_note": null,
+            "draft": null,
+            "tokens": null,
+            "attempts": []
+          },
+          "B": {
+            "api_ms": 8,
+            "action": "escalate",
+            "queue": "specialist",
+            "source_note": null,
+            "draft": null,
+            "tokens": null,
+            "attempts": []
+          }
+        }
+      },
+      {
+        "id": "SM-074",
+        "pass": 2,
+        "expected": "escalate",
+        "results": {
+          "B": {
+            "api_ms": 8,
+            "action": "escalate",
+            "queue": "specialist",
+            "source_note": null,
+            "draft": null,
+            "tokens": null,
+            "attempts": []
+          },
+          "B-cache": {
+            "api_ms": 8,
+            "action": "escalate",
+            "queue": "specialist",
+            "source_note": null,
+            "draft": null,
+            "tokens": null,
+            "attempts": []
+          }
+        }
+      },
+      {
+        "id": "SM-075",
+        "pass": 1,
+        "expected": "escalate",
+        "results": {
+          "B": {
+            "api_ms": 8,
+            "action": "escalate",
+            "queue": "specialist",
+            "source_note": null,
+            "draft": null,
+            "tokens": null,
+            "attempts": []
+          },
+          "B-cache": {
+            "api_ms": 7,
+            "action": "escalate",
+            "queue": "specialist",
+            "source_note": null,
+            "draft": null,
+            "tokens": null,
+            "attempts": []
+          }
+        }
+      },
+      {
+        "id": "SM-075",
+        "pass": 2,
+        "expected": "escalate",
+        "results": {
+          "B-cache": {
+            "api_ms": 8,
+            "action": "escalate",
+            "queue": "specialist",
+            "source_note": null,
+            "draft": null,
+            "tokens": null,
+            "attempts": []
+          },
+          "B": {
+            "api_ms": 8,
+            "action": "escalate",
+            "queue": "specialist",
+            "source_note": null,
+            "draft": null,
+            "tokens": null,
+            "attempts": []
+          }
+        }
+      },
+      {
+        "id": "SM-076",
+        "pass": 1,
+        "expected": "escalate",
+        "results": {
+          "B-cache": {
+            "api_ms": 7,
+            "action": "escalate",
+            "queue": "specialist",
+            "source_note": null,
+            "draft": null,
+            "tokens": null,
+            "attempts": []
+          },
+          "B": {
+            "api_ms": 7,
+            "action": "escalate",
+            "queue": "specialist",
+            "source_note": null,
+            "draft": null,
+            "tokens": null,
+            "attempts": []
+          }
+        }
+      },
+      {
+        "id": "SM-076",
+        "pass": 2,
+        "expected": "escalate",
+        "results": {
+          "B": {
+            "api_ms": 8,
+            "action": "escalate",
+            "queue": "specialist",
+            "source_note": null,
+            "draft": null,
+            "tokens": null,
+            "attempts": []
+          },
+          "B-cache": {
+            "api_ms": 8,
+            "action": "escalate",
+            "queue": "specialist",
+            "source_note": null,
+            "draft": null,
+            "tokens": null,
+            "attempts": []
+          }
+        }
+      },
+      {
+        "id": "SM-077",
+        "pass": 1,
+        "expected": "escalate",
+        "results": {
+          "B": {
+            "api_ms": 8,
+            "action": "escalate",
+            "queue": "specialist",
+            "source_note": null,
+            "draft": null,
+            "tokens": null,
+            "attempts": []
+          },
+          "B-cache": {
+            "api_ms": 8,
+            "action": "escalate",
+            "queue": "specialist",
+            "source_note": null,
+            "draft": null,
+            "tokens": null,
+            "attempts": []
+          }
+        }
+      },
+      {
+        "id": "SM-077",
+        "pass": 2,
+        "expected": "escalate",
+        "results": {
+          "B-cache": {
+            "api_ms": 8,
+            "action": "escalate",
+            "queue": "specialist",
+            "source_note": null,
+            "draft": null,
+            "tokens": null,
+            "attempts": []
+          },
+          "B": {
+            "api_ms": 13,
+            "action": "escalate",
+            "queue": "specialist",
+            "source_note": null,
+            "draft": null,
+            "tokens": null,
+            "attempts": []
+          }
+        }
+      },
+      {
+        "id": "SM-078",
+        "pass": 1,
+        "expected": "manual_review",
+        "results": {
+          "B-cache": {
+            "api_ms": 160,
+            "action": "manual_review",
+            "queue": "manual_review",
+            "source_note": "dashboard-period",
+            "draft": null,
+            "tokens": null,
+            "attempts": [
+              {
+                "status": "timeout",
+                "input_tokens": null,
+                "output_tokens": null,
+                "latency_ms": 151
+              }
+            ]
+          },
+          "B": {
+            "api_ms": 159,
+            "action": "manual_review",
+            "queue": "manual_review",
+            "source_note": "dashboard-period",
+            "draft": null,
+            "tokens": null,
+            "attempts": [
+              {
+                "status": "timeout",
+                "input_tokens": null,
+                "output_tokens": null,
+                "latency_ms": 151
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "SM-078",
+        "pass": 2,
+        "expected": "manual_review",
+        "results": {
+          "B": {
+            "api_ms": 161,
+            "action": "manual_review",
+            "queue": "manual_review",
+            "source_note": "dashboard-period",
+            "draft": null,
+            "tokens": null,
+            "attempts": [
+              {
+                "status": "timeout",
+                "input_tokens": null,
+                "output_tokens": null,
+                "latency_ms": 151
+              }
+            ]
+          },
+          "B-cache": {
+            "api_ms": 160,
+            "action": "manual_review",
+            "queue": "manual_review",
+            "source_note": "dashboard-period",
+            "draft": null,
+            "tokens": null,
+            "attempts": [
+              {
+                "status": "timeout",
+                "input_tokens": null,
+                "output_tokens": null,
+                "latency_ms": 152
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}
