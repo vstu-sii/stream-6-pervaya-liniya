@@ -1,0 +1,1389 @@
+{
+  "dataset": "v3",
+  "split": "holdout",
+  "mode": "paired_live_qwen",
+  "model": "qwen2.5-1.5b-q4-k-m",
+  "runtime": "staging CPU, llama.cpp b12847, 4 threads, ctx 1536",
+  "settings": {
+    "temperature": 0,
+    "max_output_tokens": 120,
+    "timeout_seconds": 15.0,
+    "cache_prompt": false,
+    "approved_text_only": false,
+    "repetitions_per_variant": 1
+  },
+  "warmup": {
+    "id": "SM-006",
+    "status": "ok"
+  },
+  "variants": {
+    "A": "В поле draft верни готовый ответ клиенту на русском. Возьми ответ из справочной инструкции ниже, сохрани её формулировки, место и все шаги.\nМожешь уточнить явно указанный в вопросе период, порог или техническое имя поля. Описывай команды словами, без строки запроса. Без ссылки и повторения вопроса.",
+    "B": "В поле draft напиши ответ клиенту по-русски по справочной инструкции. Сохрани место действия и шаги, включая проверку результата. Имена полей, числа, интервалы и токены вида $имя$ перепиши точно. Описывай команды словами. Не добавляй действий вне инструкции, ссылок или примеров запросов. Если инструкция не отвечает на вопрос, верни null."
+  },
+  "prompt_versions": {
+    "system": {
+      "A": {
+        "version": "system-a-v1",
+        "file": "ml/prompts_v2/system-a-v1.txt",
+        "text_sha256": "01a53d26146023d557f917e89d85fa00f17631a7ec316fc631714b1dc1f4d92e"
+      },
+      "B": {
+        "version": "system-b-v1",
+        "file": "ml/prompts_v2/system-b-v1.txt",
+        "text_sha256": "e424be8b70821c14b018cb74ebe301c3812a6d4e7eec564ee9eb57a5a065a0c5"
+      }
+    },
+    "supplements": {
+      "sml": {
+        "version": "sml-v1",
+        "file": "ml/prompts_v2/sml-v1.txt",
+        "text_sha256": "4f5d9eb1279e74b61d7037ebda2a7fa910ad8499caa2bf3839191f9c837482f1"
+      },
+      "required_details": {
+        "version": "required-details-v1",
+        "file": "ml/prompts_v2/required-details-v1.txt",
+        "text_sha256": "c521c926c4e7b109636e5d0e2c748dfbfd5cffe432f65493e469d650e1173ff7"
+      }
+    }
+  },
+  "finished_utc": "2026-12-08T12:07:14.942980+00:00",
+  "input_sha256": {
+    "docs/quality/golden-dataset/lab3-v3.jsonl": "de919992d3236a064c6db0b222f9553dac263532ac5cec6bdfec0748cb6c9461",
+    "data/knowledge/lab3.jsonl": "9c188b7ffadcf0eab6cd26974e33c4c2bdc4cf5c464e2a2e92feb38e01395804",
+    "app/triage.py": "17cdad161125a4df76adcaec08783d8f70c14a7ac91fa90aebbb004276ff9359",
+    "app/store.py": "551f8ed0a23c27525db753a2aebc72ddabe5cde5ebe90e4af296412d7d3e8b11",
+    "ml/tools/approved_knowledge.py": "4a706eebf109fbc2b56fc781972645eba121fc1f9b8e684c1eb24107d022fdc9",
+    "ml/models/draft_details.py": "8381025d491923a7143e30b662aa6149891316d89abd6c9e8049b12ec171c51d",
+    "ml/models/baseline.py": "c2fd2ac6f028674af51a97a567e55c2a502be2359fb40ecee1fcf75d00a6852d",
+    "ml/prompts_v2/variants.py": "a167c1f4ee879325514f1663512b2d4f1628e91c95e1ab0dc65e8df5d517e4c9",
+    "scripts/lab4_prompt_ab.py": "9080a4347b8d494d998104b181ee54e8207ccea1c45d0696f197c7643095eafe"
+  },
+  "paired_token_case_ids": [
+    "SM-063",
+    "SM-064",
+    "SM-065",
+    "SM-066",
+    "SM-067",
+    "SM-068",
+    "SM-069",
+    "SM-070",
+    "SM-071",
+    "SM-072",
+    "SM-073"
+  ],
+  "summaries": {
+    "A": {
+      "route_match": 15,
+      "valid_count": 16,
+      "mvp_category_match": 16,
+      "source_match": 12,
+      "source_expected": 12,
+      "mvp_draft_shown": 10,
+      "draft_expected": 11,
+      "escalate_expected": 4,
+      "false_draft_on_escalate": 0,
+      "false_source_on_escalate": 0,
+      "model_called_on_escalate": 0,
+      "timeout_cases": 1,
+      "timeout_reached": 1,
+      "mvp_api_timing": {
+        "n": 16,
+        "median_ms": 5857.5,
+        "p95_ms": 7220
+      },
+      "mvp_api_with_generation_timing": {
+        "n": 11,
+        "median_ms": 6649,
+        "p95_ms": 7220
+      },
+      "answerable_api_timing": {
+        "n": 11,
+        "median_ms": 6649,
+        "p95_ms": 7220
+      },
+      "answerable_model_statuses": {
+        "ok": 10,
+        "draft_mismatch": 1
+      },
+      "paired_tokens": {
+        "input_tokens": 2552,
+        "output_tokens": 615
+      }
+    },
+    "B": {
+      "route_match": 16,
+      "valid_count": 16,
+      "mvp_category_match": 16,
+      "source_match": 12,
+      "source_expected": 12,
+      "mvp_draft_shown": 11,
+      "draft_expected": 11,
+      "escalate_expected": 4,
+      "false_draft_on_escalate": 0,
+      "false_source_on_escalate": 0,
+      "model_called_on_escalate": 0,
+      "timeout_cases": 1,
+      "timeout_reached": 1,
+      "mvp_api_timing": {
+        "n": 16,
+        "median_ms": 6152.0,
+        "p95_ms": 8856
+      },
+      "mvp_api_with_generation_timing": {
+        "n": 11,
+        "median_ms": 6799,
+        "p95_ms": 8856
+      },
+      "answerable_api_timing": {
+        "n": 11,
+        "median_ms": 6799,
+        "p95_ms": 8856
+      },
+      "answerable_model_statuses": {
+        "ok": 11
+      },
+      "paired_tokens": {
+        "input_tokens": 2761,
+        "output_tokens": 603
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "SM-063",
+      "pass": 1,
+      "order": [
+        "A",
+        "B"
+      ],
+      "input": "Где в поиске настроить интервал за пятницу с 14:05 до 14:35 для повторной сверки? Чем запустить запрос?",
+      "expected_answer": "В верхней части поиска выберите абсолютный интервал за пятницу с 14:05 до 14:35. Нажмите «Обновить».",
+      "simulated_timeout": false,
+      "expected": {
+        "category": "search",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "search-period",
+        "source": "https://docs.smartmonitor.ru/docs/getting-started/search/"
+      },
+      "results": {
+        "A": {
+          "status": 201,
+          "api_ms": 7220,
+          "attempts": [
+            {
+              "source_id": "search-period",
+              "model": "qwen2.5-1.5b-q4-k-m",
+              "attempt": 1,
+              "started_at": "2026-12-08T12:04:48.597685+00:00",
+              "status": "ok",
+              "http_status": 200,
+              "input_tokens": 244,
+              "output_tokens": 69,
+              "latency_ms": 7191
+            }
+          ],
+          "analysis_id": "06571342-2c70-46d2-bdcc-5453a0c76956",
+          "action": "draft_reply",
+          "queue": "first_line",
+          "category": "search",
+          "source_note": "search-period",
+          "draft": "В верхней части раздела «Поиск» откройте поле интервал. Выберите абсолютный интервал за пятницу с 14:05 до 14:35. Нажмите «Обновить».",
+          "reason": "Сверьте черновик со статьёй. После подтверждения карточка появится в очереди «Первая линия».",
+          "tokens": {
+            "input_tokens": 244,
+            "output_tokens": 69
+          }
+        },
+        "B": {
+          "status": 201,
+          "api_ms": 8856,
+          "attempts": [
+            {
+              "source_id": "search-period",
+              "model": "qwen2.5-1.5b-q4-k-m",
+              "attempt": 1,
+              "started_at": "2026-12-08T12:04:55.822461+00:00",
+              "status": "ok",
+              "http_status": 200,
+              "input_tokens": 263,
+              "output_tokens": 76,
+              "latency_ms": 8849
+            }
+          ],
+          "analysis_id": "887cfa04-c9c1-4bcf-98e1-b2f3804b7220",
+          "action": "draft_reply",
+          "queue": "first_line",
+          "category": "search",
+          "source_note": "search-period",
+          "draft": "В верхней части раздела «Поиск» откройте поле интервала. Выберите абсолютный интервал за нужную дату (пятницу) с 14:05 до 14:35. Нажмите «Обновить».",
+          "reason": "Сверьте черновик со статьёй. После подтверждения карточка появится в очереди «Первая линия».",
+          "tokens": {
+            "input_tokens": 263,
+            "output_tokens": 76
+          }
+        }
+      }
+    },
+    {
+      "id": "SM-064",
+      "pass": 1,
+      "order": [
+        "B",
+        "A"
+      ],
+      "input": "Где на странице поиска выбрать диапазон до текущего момента с начала последних шести часов и выполнить запрос?",
+      "expected_answer": "В верхней части поиска на вкладке «Относительное» задайте начало на шесть часов назад и конец в текущий момент. Нажмите «Обновить».",
+      "simulated_timeout": false,
+      "expected": {
+        "category": "search",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "search-period",
+        "source": "https://docs.smartmonitor.ru/docs/getting-started/search/"
+      },
+      "results": {
+        "B": {
+          "status": 201,
+          "api_ms": 7255,
+          "attempts": [
+            {
+              "source_id": "search-period",
+              "model": "qwen2.5-1.5b-q4-k-m",
+              "attempt": 1,
+              "started_at": "2026-12-08T12:05:04.863239+00:00",
+              "status": "ok",
+              "http_status": 200,
+              "input_tokens": 246,
+              "output_tokens": 72,
+              "latency_ms": 7248
+            }
+          ],
+          "analysis_id": "c41a1f51-7550-4226-b1e2-c9805766beba",
+          "action": "draft_reply",
+          "queue": "first_line",
+          "category": "search",
+          "source_note": "search-period",
+          "draft": "В верхней части раздела «Поиск» откройте поле интервала. На вкладке «Относительное» вручную задайте начало на шесть часов назад. Конец — текущий момент. Нажмите «Обновить».",
+          "reason": "Сверьте черновик со статьёй. После подтверждения карточка появится в очереди «Первая линия».",
+          "tokens": {
+            "input_tokens": 246,
+            "output_tokens": 72
+          }
+        },
+        "A": {
+          "status": 201,
+          "api_ms": 6821,
+          "attempts": [
+            {
+              "source_id": "search-period",
+              "model": "qwen2.5-1.5b-q4-k-m",
+              "attempt": 1,
+              "started_at": "2026-12-08T12:05:12.271350+00:00",
+              "status": "ok",
+              "http_status": 200,
+              "input_tokens": 227,
+              "output_tokens": 72,
+              "latency_ms": 6805
+            }
+          ],
+          "analysis_id": "31b6edc3-71ef-467c-855e-e095dd5922b5",
+          "action": "draft_reply",
+          "queue": "first_line",
+          "category": "search",
+          "source_note": "search-period",
+          "draft": "В верхней части раздела «Поиск» откройте поле интервала. На вкладке «Относительное» вручную задайте начало на шесть часов назад. Конец — текущий момент. Нажмите «Обновить».",
+          "reason": "Сверьте черновик со статьёй. После подтверждения карточка появится в очереди «Первая линия».",
+          "tokens": {
+            "input_tokens": 227,
+            "output_tokens": 72
+          }
+        }
+      }
+    },
+    {
+      "id": "SM-065",
+      "pass": 1,
+      "order": [
+        "A",
+        "B"
+      ],
+      "input": "После короткой сверки нужно расширить интервал дашборда до последних восьми часов. Как это сделать?",
+      "expected_answer": "Откройте временной фильтр в левом верхнем углу дашборда. Во вкладке «Относительное» задайте начало на восемь часов назад и конец в текущий момент.",
+      "simulated_timeout": false,
+      "expected": {
+        "category": "dashboards",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "dashboard-period",
+        "source": "https://docs.smartmonitor.ru/docs/getting-started/visualizations/#работа-с-дашбордами"
+      },
+      "results": {
+        "A": {
+          "status": 201,
+          "api_ms": 6649,
+          "attempts": [
+            {
+              "source_id": "dashboard-period",
+              "model": "qwen2.5-1.5b-q4-k-m",
+              "attempt": 1,
+              "started_at": "2026-12-08T12:05:19.101457+00:00",
+              "status": "ok",
+              "http_status": 200,
+              "input_tokens": 224,
+              "output_tokens": 69,
+              "latency_ms": 6640
+            }
+          ],
+          "analysis_id": "ec6ad82e-0f28-4379-b487-6dc5456b5972",
+          "action": "draft_reply",
+          "queue": "first_line",
+          "category": "dashboards",
+          "source_note": "dashboard-period",
+          "draft": "Откройте временной фильтр в левом верхнем углу дашборда. На вкладке «Относительное» вручную задайте начало на восемь часов назад. Конец — текущий момент.",
+          "reason": "Сверьте черновик со статьёй. После подтверждения карточка появится в очереди «Первая линия».",
+          "tokens": {
+            "input_tokens": 224,
+            "output_tokens": 69
+          }
+        },
+        "B": {
+          "status": 201,
+          "api_ms": 6995,
+          "attempts": [
+            {
+              "source_id": "dashboard-period",
+              "model": "qwen2.5-1.5b-q4-k-m",
+              "attempt": 1,
+              "started_at": "2026-12-08T12:05:25.758093+00:00",
+              "status": "ok",
+              "http_status": 200,
+              "input_tokens": 243,
+              "output_tokens": 67,
+              "latency_ms": 6980
+            }
+          ],
+          "analysis_id": "b55095fd-88e6-4379-b4a0-faffcec02b40",
+          "action": "draft_reply",
+          "queue": "first_line",
+          "category": "dashboards",
+          "source_note": "dashboard-period",
+          "draft": "Откройте временной фильтр в левом верхнем углу дашборда. На вкладке «Относительное» вручную задайте начало на восемь часов назад. Конец — текущий момент.",
+          "reason": "Сверьте черновик со статьёй. После подтверждения карточка появится в очереди «Первая линия».",
+          "tokens": {
+            "input_tokens": 243,
+            "output_tokens": 67
+          }
+        }
+      }
+    },
+    {
+      "id": "SM-066",
+      "pass": 1,
+      "order": [
+        "B",
+        "A"
+      ],
+      "input": "Из списка событий после запроса заметил запись о запуске агента. Как открыть запись и увидеть значения её полей?",
+      "expected_answer": "Раскройте запись в списке событий и посмотрите значения полей внутри неё.",
+      "simulated_timeout": false,
+      "expected": {
+        "category": "search",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "search-events",
+        "source": "https://docs.smartmonitor.ru/docs/getting-started/search/"
+      },
+      "results": {
+        "B": {
+          "status": 201,
+          "api_ms": 4912,
+          "attempts": [
+            {
+              "source_id": "search-events",
+              "model": "qwen2.5-1.5b-q4-k-m",
+              "attempt": 1,
+              "started_at": "2026-12-08T12:05:32.761724+00:00",
+              "status": "ok",
+              "http_status": 200,
+              "input_tokens": 221,
+              "output_tokens": 38,
+              "latency_ms": 4898
+            }
+          ],
+          "analysis_id": "66cf438c-1c1b-4329-b3cf-aebc15eaf8a0",
+          "action": "draft_reply",
+          "queue": "first_line",
+          "category": "search",
+          "source_note": "search-events",
+          "draft": "Откройте запись, которую вы заметили в списке событий, чтобы увидеть значения её полей.",
+          "reason": "Сверьте черновик со статьёй. После подтверждения карточка появится в очереди «Первая линия».",
+          "tokens": {
+            "input_tokens": 221,
+            "output_tokens": 38
+          }
+        },
+        "A": {
+          "status": 201,
+          "api_ms": 4928,
+          "attempts": [
+            {
+              "source_id": "search-events",
+              "model": "qwen2.5-1.5b-q4-k-m",
+              "attempt": 1,
+              "started_at": "2026-12-08T12:05:37.688538+00:00",
+              "status": "ok",
+              "http_status": 200,
+              "input_tokens": 202,
+              "output_tokens": 38,
+              "latency_ms": 4920
+            }
+          ],
+          "analysis_id": "200f7a7a-b8c8-4f89-ba81-428f6b3a8438",
+          "action": "draft_reply",
+          "queue": "first_line",
+          "category": "search",
+          "source_note": "search-events",
+          "draft": "Откройте запись, которую вы заметили после запроса, чтобы увидеть значения её полей.",
+          "reason": "Сверьте черновик со статьёй. После подтверждения карточка появится в очереди «Первая линия».",
+          "tokens": {
+            "input_tokens": 202,
+            "output_tokens": 38
+          }
+        }
+      }
+    },
+    {
+      "id": "SM-067",
+      "pass": 1,
+      "order": [
+        "A",
+        "B"
+      ],
+      "input": "Нужна подробность по одной записи в поиске: где посмотреть значения полей результата без изменения запроса?",
+      "expected_answer": "Раскройте конкретную запись в списке результатов и проверьте значения полей в раскрытой строке.",
+      "simulated_timeout": false,
+      "expected": {
+        "category": "search",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "search-events",
+        "source": "https://docs.smartmonitor.ru/docs/getting-started/search/"
+      },
+      "results": {
+        "A": {
+          "status": 201,
+          "api_ms": 4773,
+          "attempts": [
+            {
+              "source_id": "search-events",
+              "model": "qwen2.5-1.5b-q4-k-m",
+              "attempt": 1,
+              "started_at": "2026-12-08T12:05:42.631459+00:00",
+              "status": "ok",
+              "http_status": 200,
+              "input_tokens": 194,
+              "output_tokens": 41,
+              "latency_ms": 4765
+            }
+          ],
+          "analysis_id": "70fa7272-f40c-4cc9-aea3-601efad607e0",
+          "action": "draft_reply",
+          "queue": "first_line",
+          "category": "search",
+          "source_note": "search-events",
+          "draft": "В списке событий под гистограммой раскройте нужную запись, чтобы увидеть значения её полей.",
+          "reason": "Сверьте черновик со статьёй. После подтверждения карточка появится в очереди «Первая линия».",
+          "tokens": {
+            "input_tokens": 194,
+            "output_tokens": 41
+          }
+        },
+        "B": {
+          "status": 201,
+          "api_ms": 5217,
+          "attempts": [
+            {
+              "source_id": "search-events",
+              "model": "qwen2.5-1.5b-q4-k-m",
+              "attempt": 1,
+              "started_at": "2026-12-08T12:05:47.413940+00:00",
+              "status": "ok",
+              "http_status": 200,
+              "input_tokens": 213,
+              "output_tokens": 41,
+              "latency_ms": 5209
+            }
+          ],
+          "analysis_id": "362dee10-6f61-401f-87b5-e2c1b490daaa",
+          "action": "draft_reply",
+          "queue": "first_line",
+          "category": "search",
+          "source_note": "search-events",
+          "draft": "В списке событий под гистограммой раскройте нужную запись, чтобы увидеть значения её полей.",
+          "reason": "Сверьте черновик со статьёй. После подтверждения карточка появится в очереди «Первая линия».",
+          "tokens": {
+            "input_tokens": 213,
+            "output_tokens": 41
+          }
+        }
+      }
+    },
+    {
+      "id": "SM-068",
+      "pass": 1,
+      "order": [
+        "B",
+        "A"
+      ],
+      "input": "Чем оставить в результатах только колонку action.code и убрать остальные столбцы?",
+      "expected_answer": "Используйте команду fields и укажите точное имя поля action.code.",
+      "simulated_timeout": false,
+      "expected": {
+        "category": "search",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "search-fields",
+        "source": "https://docs.smartmonitor.ru/docs/getting-started/search/#фильтрация-данных"
+      },
+      "results": {
+        "B": {
+          "status": 201,
+          "api_ms": 7301,
+          "attempts": [
+            {
+              "source_id": "search-fields",
+              "model": "qwen2.5-1.5b-q4-k-m",
+              "attempt": 1,
+              "started_at": "2026-12-08T12:05:52.640779+00:00",
+              "status": "ok",
+              "http_status": 200,
+              "input_tokens": 287,
+              "output_tokens": 43,
+              "latency_ms": 7287
+            }
+          ],
+          "analysis_id": "2e6c3bb3-ff1d-4afc-ac13-05bc257f2375",
+          "action": "draft_reply",
+          "queue": "first_line",
+          "category": "search",
+          "source_note": "search-fields",
+          "draft": "Используйте команду fields и укажите после неё поле action.code. В выдаче останется это поле.",
+          "reason": "Сверьте черновик со статьёй. После подтверждения карточка появится в очереди «Первая линия».",
+          "tokens": {
+            "input_tokens": 287,
+            "output_tokens": 43
+          }
+        },
+        "A": {
+          "status": 201,
+          "api_ms": 7043,
+          "attempts": [
+            {
+              "source_id": "search-fields",
+              "model": "qwen2.5-1.5b-q4-k-m",
+              "attempt": 1,
+              "started_at": "2026-12-08T12:06:00.006237+00:00",
+              "status": "ok",
+              "http_status": 200,
+              "input_tokens": 268,
+              "output_tokens": 43,
+              "latency_ms": 6961
+            }
+          ],
+          "analysis_id": "7e7d7e10-4ded-49b1-a588-d21db8a78366",
+          "action": "draft_reply",
+          "queue": "first_line",
+          "category": "search",
+          "source_note": "search-fields",
+          "draft": "Используйте команду fields и укажите после неё поле action.code. В выдаче останется это поле.",
+          "reason": "Сверьте черновик со статьёй. После подтверждения карточка появится в очереди «Первая линия».",
+          "tokens": {
+            "input_tokens": 268,
+            "output_tokens": 43
+          }
+        }
+      }
+    },
+    {
+      "id": "SM-069",
+      "pass": 1,
+      "order": [
+        "A",
+        "B"
+      ],
+      "input": "Посчитал число событий по подсистемам через aggs. Как оставить группы со значением не ниже 12?",
+      "expected_answer": "После aggs примените where к вычисленному счётчику. Оставьте группы, где он больше или равен 12.",
+      "simulated_timeout": false,
+      "expected": {
+        "category": "search",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "search-where",
+        "source": "https://docs.smartmonitor.ru/docs/getting-started/search/#постобработка-данных"
+      },
+      "results": {
+        "A": {
+          "status": 201,
+          "api_ms": 6566,
+          "attempts": [
+            {
+              "source_id": "search-where",
+              "model": "qwen2.5-1.5b-q4-k-m",
+              "attempt": 1,
+              "started_at": "2026-12-08T12:06:07.066755+00:00",
+              "status": "ok",
+              "http_status": 200,
+              "input_tokens": 274,
+              "output_tokens": 46,
+              "latency_ms": 6550
+            }
+          ],
+          "analysis_id": "d0fc8314-88fa-4da3-bc3a-76d8f6553cb3",
+          "action": "draft_reply",
+          "queue": "first_line",
+          "category": "search",
+          "source_note": "search-where",
+          "draft": "Используйте команду where после агрегации. Оставьте группы, где вычисленный счётчик больше или равен 12.",
+          "reason": "Сверьте черновик со статьёй. После подтверждения карточка появится в очереди «Первая линия».",
+          "tokens": {
+            "input_tokens": 274,
+            "output_tokens": 46
+          }
+        },
+        "B": {
+          "status": 201,
+          "api_ms": 6506,
+          "attempts": [
+            {
+              "source_id": "search-where",
+              "model": "qwen2.5-1.5b-q4-k-m",
+              "attempt": 1,
+              "started_at": "2026-12-08T12:06:13.745633+00:00",
+              "status": "ok",
+              "http_status": 200,
+              "input_tokens": 293,
+              "output_tokens": 46,
+              "latency_ms": 6493
+            }
+          ],
+          "analysis_id": "254cfdf2-76da-4986-92ad-683473e6fad7",
+          "action": "draft_reply",
+          "queue": "first_line",
+          "category": "search",
+          "source_note": "search-where",
+          "draft": "Используйте команду where после агрегации. Оставьте группы, где вычисленный счётчик больше или равен 12.",
+          "reason": "Сверьте черновик со статьёй. После подтверждения карточка появится в очереди «Первая линия».",
+          "tokens": {
+            "input_tokens": 293,
+            "output_tokens": 46
+          }
+        }
+      }
+    },
+    {
+      "id": "SM-070",
+      "pass": 1,
+      "order": [
+        "B",
+        "A"
+      ],
+      "input": "Есть итоги агрегации по сервисам. Как убрать группы с нулевым числом событий, если вычисленное поле называется event_count?",
+      "expected_answer": "После агрегации примените where к полю event_count с условием «не равно 0».",
+      "simulated_timeout": false,
+      "expected": {
+        "category": "search",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "search-where",
+        "source": "https://docs.smartmonitor.ru/docs/getting-started/search/#постобработка-данных"
+      },
+      "results": {
+        "B": {
+          "status": 201,
+          "api_ms": 6812,
+          "attempts": [
+            {
+              "source_id": "search-where",
+              "model": "qwen2.5-1.5b-q4-k-m",
+              "attempt": 1,
+              "started_at": "2026-12-08T12:06:20.260460+00:00",
+              "status": "ok",
+              "http_status": 200,
+              "input_tokens": 308,
+              "output_tokens": 49,
+              "latency_ms": 6779
+            }
+          ],
+          "analysis_id": "4b4ceae1-1a84-47df-b289-77e59d9ce321",
+          "action": "draft_reply",
+          "queue": "first_line",
+          "category": "search",
+          "source_note": "search-where",
+          "draft": "Используйте команду where после агрегации. Укажите event_count и условие 'не равно 0', чтобы исключить нулевые значения.",
+          "reason": "Сверьте черновик со статьёй. После подтверждения карточка появится в очереди «Первая линия».",
+          "tokens": {
+            "input_tokens": 308,
+            "output_tokens": 49
+          }
+        },
+        "A": {
+          "status": 201,
+          "api_ms": 6976,
+          "attempts": [
+            {
+              "source_id": "search-where",
+              "model": "qwen2.5-1.5b-q4-k-m",
+              "attempt": 1,
+              "started_at": "2026-12-08T12:06:27.090564+00:00",
+              "status": "ok",
+              "http_status": 200,
+              "input_tokens": 289,
+              "output_tokens": 49,
+              "latency_ms": 6731
+            }
+          ],
+          "analysis_id": "9f80ddb3-f4e9-4a71-9479-a4ca4fadc7d8",
+          "action": "draft_reply",
+          "queue": "first_line",
+          "category": "search",
+          "source_note": "search-where",
+          "draft": "Используйте команду where после агрегации. Укажите event_count и условие 'не равно 0', чтобы исключить нулевые значения.",
+          "reason": "Сверьте черновик со статьёй. После подтверждения карточка появится в очереди «Первая линия».",
+          "tokens": {
+            "input_tokens": 289,
+            "output_tokens": 49
+          }
+        }
+      }
+    },
+    {
+      "id": "SM-071",
+      "pass": 1,
+      "order": [
+        "A",
+        "B"
+      ],
+      "input": "В результатах поиска уже вижу визуализацию распределения. Как добавить её на уже созданный дашборд команды?",
+      "expected_answer": "Во вкладке «Визуализация» нажмите «Добавить на дашборд», выберите нужный существующий дашборд и заполните поля диалога.",
+      "simulated_timeout": false,
+      "expected": {
+        "category": "dashboards",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "dashboard-panel",
+        "source": "https://docs.smartmonitor.ru/docs/getting-started/visualizations/#визуализация-результатов-поиска"
+      },
+      "results": {
+        "A": {
+          "status": 201,
+          "api_ms": 6393,
+          "attempts": [
+            {
+              "source_id": "dashboard-panel",
+              "model": "qwen2.5-1.5b-q4-k-m",
+              "attempt": 1,
+              "started_at": "2026-12-08T12:06:34.119747+00:00",
+              "status": "ok",
+              "http_status": 200,
+              "input_tokens": 225,
+              "output_tokens": 62,
+              "latency_ms": 6304
+            }
+          ],
+          "analysis_id": "ab48e158-81b7-414c-bf35-470835263b65",
+          "action": "draft_reply",
+          "queue": "first_line",
+          "category": "dashboards",
+          "source_note": "dashboard-panel",
+          "draft": "Во вкладке «Визуализация» нажмите «Добавить на дашборд». В диалоге выберите нужный существующий дашборд и заполните остальные поля.",
+          "reason": "Сверьте черновик со статьёй. После подтверждения карточка появится в очереди «Первая линия».",
+          "tokens": {
+            "input_tokens": 225,
+            "output_tokens": 62
+          }
+        },
+        "B": {
+          "status": 201,
+          "api_ms": 6799,
+          "attempts": [
+            {
+              "source_id": "dashboard-panel",
+              "model": "qwen2.5-1.5b-q4-k-m",
+              "attempt": 1,
+              "started_at": "2026-12-08T12:06:40.520889+00:00",
+              "status": "ok",
+              "http_status": 200,
+              "input_tokens": 244,
+              "output_tokens": 62,
+              "latency_ms": 6791
+            }
+          ],
+          "analysis_id": "a248f5a0-7068-43b3-8c30-bbde16b44b89",
+          "action": "draft_reply",
+          "queue": "first_line",
+          "category": "dashboards",
+          "source_note": "dashboard-panel",
+          "draft": "Во вкладке «Визуализация» нажмите «Добавить на дашборд». В диалоге выберите нужный существующий дашборд и заполните остальные поля.",
+          "reason": "Сверьте черновик со статьёй. После подтверждения карточка появится в очереди «Первая линия».",
+          "tokens": {
+            "input_tokens": 244,
+            "output_tokens": 62
+          }
+        }
+      }
+    },
+    {
+      "id": "SM-072",
+      "pass": 1,
+      "order": [
+        "B",
+        "A"
+      ],
+      "input": "Где найти временной фильтр на странице дашборда и какие панели используют его период?",
+      "expected_answer": "Временной фильтр находится в левом верхнем углу. Период действует на панели, которые используют этот фильтр.",
+      "simulated_timeout": false,
+      "expected": {
+        "category": "dashboards",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "dashboard-period",
+        "source": "https://docs.smartmonitor.ru/docs/getting-started/visualizations/#работа-с-дашбордами"
+      },
+      "results": {
+        "B": {
+          "status": 201,
+          "api_ms": 5798,
+          "attempts": [
+            {
+              "source_id": "dashboard-period",
+              "model": "qwen2.5-1.5b-q4-k-m",
+              "attempt": 1,
+              "started_at": "2026-12-08T12:06:47.327585+00:00",
+              "status": "ok",
+              "http_status": 200,
+              "input_tokens": 201,
+              "output_tokens": 55,
+              "latency_ms": 5679
+            }
+          ],
+          "analysis_id": "fcd20b0e-e82c-4407-b3cf-263937dbf30f",
+          "action": "draft_reply",
+          "queue": "first_line",
+          "category": "dashboards",
+          "source_note": "dashboard-period",
+          "draft": "В левом верхнем углу дашборда выберите нужный период во временном фильтре. Он влияет на панели, которые используют этот фильтр.",
+          "reason": "Сверьте черновик со статьёй. После подтверждения карточка появится в очереди «Первая линия».",
+          "tokens": {
+            "input_tokens": 201,
+            "output_tokens": 55
+          }
+        },
+        "A": {
+          "status": 201,
+          "api_ms": 5322,
+          "attempts": [
+            {
+              "source_id": "dashboard-period",
+              "model": "qwen2.5-1.5b-q4-k-m",
+              "attempt": 1,
+              "started_at": "2026-12-08T12:06:53.157092+00:00",
+              "status": "ok",
+              "http_status": 200,
+              "input_tokens": 182,
+              "output_tokens": 55,
+              "latency_ms": 5217
+            }
+          ],
+          "analysis_id": "9abef847-a5eb-480c-93d0-a769b7eace1f",
+          "action": "draft_reply",
+          "queue": "first_line",
+          "category": "dashboards",
+          "source_note": "dashboard-period",
+          "draft": "В левом верхнем углу дашборда выберите нужный период во временном фильтре. Он влияет на панели, которые используют этот фильтр.",
+          "reason": "Сверьте черновик со статьёй. После подтверждения карточка появится в очереди «Первая линия».",
+          "tokens": {
+            "input_tokens": 182,
+            "output_tokens": 55
+          }
+        }
+      }
+    },
+    {
+      "id": "SM-073",
+      "pass": 1,
+      "order": [
+        "A",
+        "B"
+      ],
+      "input": "У фильтра для панели задано системное имя team_code. Как подключить фильтр дашборда к запросу визуализации и проверить результат?",
+      "expected_answer": "Подставьте токен $team_code$ в запрос визуализации. Смените опцию фильтра и проверьте, что панель использует новое значение.",
+      "simulated_timeout": false,
+      "expected": {
+        "category": "dashboards",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "dashboard-filter",
+        "source": "https://docs.smartmonitor.ru/docs/getting-started/visualizations/#добавление-фильтра"
+      },
+      "results": {
+        "A": {
+          "status": 201,
+          "api_ms": 6807,
+          "attempts": [
+            {
+              "source_id": "dashboard-filter",
+              "model": "qwen2.5-1.5b-q4-k-m",
+              "attempt": 1,
+              "started_at": "2026-12-08T12:06:58.488422+00:00",
+              "status": "draft_mismatch",
+              "http_status": 200,
+              "input_tokens": 223,
+              "output_tokens": 71,
+              "latency_ms": 6793,
+              "response": "{\n  \"draft\": \"1. Подключите фильтр дашборда к запросу визуализации, используя системное имя team_code.\\n2. Смените опцию фильтра на выбранное значение.\\n3. Проверьте результат.\\n\"\n}"
+            }
+          ],
+          "analysis_id": "23529600-4bc9-4c90-8098-b4e17e4c5c8c",
+          "action": "manual_review",
+          "queue": "manual_review",
+          "category": "dashboards",
+          "source_note": "dashboard-filter",
+          "draft": null,
+          "reason": "Черновик не прошёл проверку ключевых деталей. Ссылка сохранена. Запишите следующий шаг. После подтверждения карточка останется на первой линии.",
+          "tokens": {
+            "input_tokens": 223,
+            "output_tokens": 71
+          }
+        },
+        "B": {
+          "status": 201,
+          "api_ms": 6638,
+          "attempts": [
+            {
+              "source_id": "dashboard-filter",
+              "model": "qwen2.5-1.5b-q4-k-m",
+              "attempt": 1,
+              "started_at": "2026-12-08T12:07:05.303350+00:00",
+              "status": "ok",
+              "http_status": 200,
+              "input_tokens": 242,
+              "output_tokens": 54,
+              "latency_ms": 6628
+            }
+          ],
+          "analysis_id": "50ad23db-0067-4551-8835-40607e132f1d",
+          "action": "draft_reply",
+          "queue": "first_line",
+          "category": "dashboards",
+          "source_note": "dashboard-filter",
+          "draft": "Подставьте токен $team_code$ в запрос визуализации. Смените опцию фильтра и проверьте, что панель использует выбранное значение.",
+          "reason": "Сверьте черновик со статьёй. После подтверждения карточка появится в очереди «Первая линия».",
+          "tokens": {
+            "input_tokens": 242,
+            "output_tokens": 54
+          }
+        }
+      }
+    },
+    {
+      "id": "SM-074",
+      "pass": 1,
+      "order": [
+        "B",
+        "A"
+      ],
+      "input": "Как сократить диапазон на дашборде, если при применении фильтра появилась ошибка сервера?",
+      "expected_answer": "Передать специалисту. Уточнить идентификатор дашборда, интервал и полный текст ошибки.",
+      "simulated_timeout": false,
+      "expected": {
+        "category": "dashboards",
+        "action": "escalate",
+        "queue": "specialist",
+        "source_note": null,
+        "source": null
+      },
+      "results": {
+        "B": {
+          "status": 201,
+          "api_ms": 33,
+          "attempts": [],
+          "analysis_id": "4e9b13bc-48b3-4c9f-8b67-c93e720c8ec9",
+          "action": "escalate",
+          "queue": "specialist",
+          "category": "dashboards",
+          "source_note": null,
+          "draft": null,
+          "reason": "Подходящий источник не подтверждён. Укажите, что нужно уточнить специалисту.",
+          "tokens": null
+        },
+        "A": {
+          "status": 201,
+          "api_ms": 12,
+          "attempts": [],
+          "analysis_id": "97707b84-96d6-40b4-8db0-cfa6ee397120",
+          "action": "escalate",
+          "queue": "specialist",
+          "category": "dashboards",
+          "source_note": null,
+          "draft": null,
+          "reason": "Подходящий источник не подтверждён. Укажите, что нужно уточнить специалисту.",
+          "tokens": null
+        }
+      }
+    },
+    {
+      "id": "SM-075",
+      "pass": 1,
+      "order": [
+        "A",
+        "B"
+      ],
+      "input": "Как открыть поля записи из поиска и одновременно скрыть остальные столбцы выдачи?",
+      "expected_answer": "Передать на уточнение, нужна ли подробная карточка одного события или изменение отображаемых полей результатов.",
+      "simulated_timeout": false,
+      "expected": {
+        "category": "search",
+        "action": "escalate",
+        "queue": "specialist",
+        "source_note": null,
+        "source": null
+      },
+      "results": {
+        "A": {
+          "status": 201,
+          "api_ms": 10,
+          "attempts": [],
+          "analysis_id": "0577530b-f83a-442a-a40a-52313fc022c8",
+          "action": "escalate",
+          "queue": "specialist",
+          "category": "search",
+          "source_note": null,
+          "draft": null,
+          "reason": "Подходящий источник не подтверждён. Укажите, что нужно уточнить специалисту.",
+          "tokens": null
+        },
+        "B": {
+          "status": 201,
+          "api_ms": 8,
+          "attempts": [],
+          "analysis_id": "594195de-02f9-4d91-b43d-4bf0030a09ea",
+          "action": "escalate",
+          "queue": "specialist",
+          "category": "search",
+          "source_note": null,
+          "draft": null,
+          "reason": "Подходящий источник не подтверждён. Укажите, что нужно уточнить специалисту.",
+          "tokens": null
+        }
+      }
+    },
+    {
+      "id": "SM-076",
+      "pass": 1,
+      "order": [
+        "B",
+        "A"
+      ],
+      "input": "Как расширить интервал на дашборде коллеги, если вместо панели появляется сообщение об отсутствии доступа?",
+      "expected_answer": "Передать специалисту по доступам. Уточнить дашборд, панель и сообщение.",
+      "simulated_timeout": false,
+      "expected": {
+        "category": "dashboards",
+        "action": "escalate",
+        "queue": "specialist",
+        "source_note": null,
+        "source": null
+      },
+      "results": {
+        "B": {
+          "status": 201,
+          "api_ms": 16,
+          "attempts": [],
+          "analysis_id": "a48b9f8a-2294-424f-ad42-97574461d1f2",
+          "action": "escalate",
+          "queue": "specialist",
+          "category": "dashboards",
+          "source_note": null,
+          "draft": null,
+          "reason": "Подходящий источник не подтверждён. Укажите, что нужно уточнить специалисту.",
+          "tokens": null
+        },
+        "A": {
+          "status": 201,
+          "api_ms": 25,
+          "attempts": [],
+          "analysis_id": "1a618160-61fd-491b-ba41-b710b53e170a",
+          "action": "escalate",
+          "queue": "specialist",
+          "category": "dashboards",
+          "source_note": null,
+          "draft": null,
+          "reason": "Подходящий источник не подтверждён. Укажите, что нужно уточнить специалисту.",
+          "tokens": null
+        }
+      }
+    },
+    {
+      "id": "SM-077",
+      "pass": 1,
+      "order": [
+        "A",
+        "B"
+      ],
+      "input": "Подскажите, как настроить выгрузку графиков дашборда в презентацию вместе с разметкой страниц?",
+      "expected_answer": "Передать специалисту. Доступная справка не описывает экспорт в презентацию.",
+      "simulated_timeout": false,
+      "expected": {
+        "category": "dashboards",
+        "action": "escalate",
+        "queue": "specialist",
+        "source_note": null,
+        "source": null
+      },
+      "results": {
+        "A": {
+          "status": 201,
+          "api_ms": 6,
+          "attempts": [],
+          "analysis_id": "d0dabe85-0791-4f9d-adf4-2d381c2f5346",
+          "action": "escalate",
+          "queue": "specialist",
+          "category": "dashboards",
+          "source_note": null,
+          "draft": null,
+          "reason": "Подходящий источник не подтверждён. Укажите, что нужно уточнить специалисту.",
+          "tokens": null
+        },
+        "B": {
+          "status": 201,
+          "api_ms": 6,
+          "attempts": [],
+          "analysis_id": "080f79c8-311a-4fe5-985e-4a225458d0e8",
+          "action": "escalate",
+          "queue": "specialist",
+          "category": "dashboards",
+          "source_note": null,
+          "draft": null,
+          "reason": "Подходящий источник не подтверждён. Укажите, что нужно уточнить специалисту.",
+          "tokens": null
+        }
+      }
+    },
+    {
+      "id": "SM-078",
+      "pass": 1,
+      "order": [
+        "B",
+        "A"
+      ],
+      "input": "Где на дашборде найти временной фильтр, чтобы сократить период панелей до последнего дня?",
+      "expected_answer": "При таймауте сохранить ссылку на статью о дашбордах и направить заявку на ручной разбор.",
+      "simulated_timeout": true,
+      "expected": {
+        "category": "dashboards",
+        "action": "manual_review",
+        "queue": "manual_review",
+        "source_note": "dashboard-period",
+        "source": "https://docs.smartmonitor.ru/docs/getting-started/visualizations/#работа-с-дашбордами"
+      },
+      "results": {
+        "B": {
+          "status": 201,
+          "api_ms": 172,
+          "attempts": [
+            {
+              "source_id": "dashboard-period",
+              "model": "qwen2.5-1.5b-q4-k-m",
+              "attempt": 1,
+              "started_at": "2026-12-08T12:07:12.156931+00:00",
+              "status": "timeout",
+              "http_status": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "latency_ms": 151,
+              "response": null
+            }
+          ],
+          "analysis_id": "d71fad13-95c0-4600-8e97-6ae66642590e",
+          "action": "manual_review",
+          "queue": "manual_review",
+          "category": "dashboards",
+          "source_note": "dashboard-period",
+          "draft": null,
+          "reason": "Генератор не ответил вовремя. Ссылка сохранена. Запишите следующий шаг. После подтверждения карточка останется на первой линии.",
+          "tokens": null
+        },
+        "A": {
+          "status": 201,
+          "api_ms": 159,
+          "attempts": [
+            {
+              "source_id": "dashboard-period",
+              "model": "qwen2.5-1.5b-q4-k-m",
+              "attempt": 1,
+              "started_at": "2026-12-08T12:07:12.337592+00:00",
+              "status": "timeout",
+              "http_status": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "latency_ms": 151,
+              "response": null
+            }
+          ],
+          "analysis_id": "747bcbdf-e319-4b82-82f7-ebf6e7e1e5b1",
+          "action": "manual_review",
+          "queue": "manual_review",
+          "category": "dashboards",
+          "source_note": "dashboard-period",
+          "draft": null,
+          "reason": "Генератор не ответил вовремя. Ссылка сохранена. Запишите следующий шаг. После подтверждения карточка останется на первой линии.",
+          "tokens": null
+        }
+      }
+    }
+  ],
+  "content_review": {
+    "method": "Для каждой пары повторного прогона сверены черновик, маршрут, источник и статусы попыток с исходным A/B. Они совпали для всех заявок и обоих вариантов, поэтому оценки текста перенесены из исходного прогона.",
+    "summary": {
+      "A": {
+        "correct": 10,
+        "complete": 9,
+        "eligible": 11,
+        "neutral_tone": 10,
+        "shown": 10
+      },
+      "B": {
+        "correct": 11,
+        "complete": 11,
+        "eligible": 11,
+        "neutral_tone": 11,
+        "shown": 11
+      }
+    },
+    "cases": {
+      "SM-063": {
+        "A": {
+          "grade": "complete",
+          "neutral_tone": true,
+          "note": "В словосочетании «поле интервал» пропущено окончание. Абсолютный интервал, дата, время и запуск указаны."
+        },
+        "B": {
+          "grade": "complete",
+          "neutral_tone": true
+        }
+      },
+      "SM-064": {
+        "B": {
+          "grade": "complete",
+          "neutral_tone": true
+        },
+        "A": {
+          "grade": "complete",
+          "neutral_tone": true
+        }
+      },
+      "SM-065": {
+        "A": {
+          "grade": "complete",
+          "neutral_tone": true
+        },
+        "B": {
+          "grade": "complete",
+          "neutral_tone": true
+        }
+      },
+      "SM-066": {
+        "B": {
+          "grade": "complete",
+          "neutral_tone": true,
+          "note": "Указано, что запись нужно открыть в списке событий."
+        },
+        "A": {
+          "grade": "partial",
+          "neutral_tone": true,
+          "note": "Предлагает открыть запись, но пропускает список событий, где её нужно раскрыть."
+        }
+      },
+      "SM-067": {
+        "A": {
+          "grade": "complete",
+          "neutral_tone": true
+        },
+        "B": {
+          "grade": "complete",
+          "neutral_tone": true
+        }
+      },
+      "SM-068": {
+        "B": {
+          "grade": "complete",
+          "neutral_tone": true
+        },
+        "A": {
+          "grade": "complete",
+          "neutral_tone": true
+        }
+      },
+      "SM-069": {
+        "A": {
+          "grade": "complete",
+          "neutral_tone": true
+        },
+        "B": {
+          "grade": "complete",
+          "neutral_tone": true
+        }
+      },
+      "SM-070": {
+        "B": {
+          "grade": "complete",
+          "neutral_tone": true
+        },
+        "A": {
+          "grade": "complete",
+          "neutral_tone": true
+        }
+      },
+      "SM-071": {
+        "A": {
+          "grade": "complete",
+          "neutral_tone": true
+        },
+        "B": {
+          "grade": "complete",
+          "neutral_tone": true
+        }
+      },
+      "SM-072": {
+        "B": {
+          "grade": "complete",
+          "neutral_tone": true
+        },
+        "A": {
+          "grade": "complete",
+          "neutral_tone": true
+        }
+      },
+      "SM-073": {
+        "A": {
+          "grade": "not_shown",
+          "neutral_tone": null,
+          "note": "В ответе есть team_code без двух знаков доллара. Проверка отклонила черновик."
+        },
+        "B": {
+          "grade": "complete",
+          "neutral_tone": true,
+          "note": "Сохранён токен $team_code$. Описаны смена опции и проверка панели."
+        }
+      }
+    },
+    "recommended_variant": "B",
+    "source_report": "lab4-prompt-ab.json"
+  },
+  "runtime_evidence": {
+    "llama_cpp_commit": "e18d1b215",
+    "generator_image": "sha256:5ffee392899d84625edafad4051715262b65f856f30593a893445a6061e0687b",
+    "gguf_sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e"
+  }
+}

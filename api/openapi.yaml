@@ -9,15 +9,26 @@ info:
     или проверенная инструкция из справочника.
     Без подтверждённой заметки предлагается передача специалисту.
     При сбое генератора ссылка сохраняется, а разбор продолжается вручную.
+    На staging API очереди требует учётные данные оператора. После успешной
+    генерации staging показывает текст из утверждённого фрагмента с проверенными
+    уточнениями из заявки.
 servers:
+  - url: http://127.0.0.1:18080
+    description: Staging с HTTP Basic для оператора
   - url: http://127.0.0.1:8000
     description: Локальная среда MVP
+security:
+  - operatorAuth: []
+  - {}
 paths:
   /api/v1/analyses:
     post:
       operationId: createAnalysis
       summary: Разобрать заявку
-      description: Разбор сохраняется для подтверждения. Он ещё не появляется в учебной очереди.
+      description: |
+        Разбор сохраняется для подтверждения. Он ещё не появляется в учебной очереди.
+        На staging число запросов и бюджет токенов модели ограничены в пределах окна в 60 секунд.
+        При исчерпании одного из лимитов разбор не создаётся.
       requestBody:
         required: true
         content:
@@ -33,7 +44,7 @@ paths:
               ticket_text: Открываю дашборд и вижу данные за сутки. Где поменять период для его панелей?
       responses:
         '201':
-          description: Создан разбор. Таймаут генератора даёт результат manual_review.
+          description: Создан разбор. Таймаут чтения утверждённого фрагмента или генератора даёт результат manual_review.
           content:
             application/json:
               schema:
@@ -68,6 +79,29 @@ paths:
                       url: https://docs.smartmonitor.ru/docs/getting-started/search/
         '400':
           $ref: '#/components/responses/InvalidInput'
+        '401':
+          $ref: '#/components/responses/OperatorAuthRequired'
+        '429':
+          description: На staging исчерпан лимит запросов или бюджет токенов Qwen.
+          headers:
+            Retry-After:
+              description: Число секунд до сброса окна лимита.
+              schema:
+                type: integer
+                minimum: 1
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                requestLimit:
+                  value:
+                    code: request_rate_limited
+                    message: Лимит разборов на минуту исчерпан. Повторите попытку позже.
+                tokenBudget:
+                  value:
+                    code: token_budget_exhausted
+                    message: Бюджет токенов модели на минуту исчерпан. Повторите попытку позже.
         '503':
           $ref: '#/components/responses/StorageUnavailable'
   /api/v1/analyses/{analysis_id}/decision:
@@ -84,6 +118,8 @@ paths:
       responses:
         '200':
           $ref: '#/components/responses/Decision'
+        '401':
+          $ref: '#/components/responses/OperatorAuthRequired'
         '404':
           $ref: '#/components/responses/NotFound'
         '503':
@@ -128,6 +164,8 @@ paths:
           $ref: '#/components/responses/Decision'
         '400':
           $ref: '#/components/responses/InvalidInput'
+        '401':
+          $ref: '#/components/responses/OperatorAuthRequired'
         '404':
           $ref: '#/components/responses/NotFound'
         '409':
@@ -170,9 +208,16 @@ paths:
               example: []
         '400':
           $ref: '#/components/responses/InvalidInput'
+        '401':
+          $ref: '#/components/responses/OperatorAuthRequired'
         '503':
           $ref: '#/components/responses/StorageUnavailable'
 components:
+  securitySchemes:
+    operatorAuth:
+      type: http
+      scheme: basic
+      description: На staging обязателен вход под учётной записью оператора.
   schemas:
     OperatorText:
       type: string
@@ -270,6 +315,20 @@ components:
           title: Работа с дашбордами
           url: 'https://docs.smartmonitor.ru/docs/getting-started/visualizations/#%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%B0-%D1%81-%D0%B4%D0%B0%D1%88%D0%B1%D0%BE%D1%80%D0%B4%D0%B0%D0%BC%D0%B8'
   responses:
+    OperatorAuthRequired:
+      description: Требуются действительные учётные данные оператора staging.
+      headers:
+        WWW-Authenticate:
+          schema:
+            type: string
+          example: 'Basic realm="Staging operator", charset="UTF-8"'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            code: operator_auth_required
+            message: Войдите как оператор.
     Decision:
       description: Подтверждённое решение.
       content:

@@ -1,0 +1,493 @@
+{
+  "dataset": "docs/quality/golden-dataset/lab3-v3.jsonl",
+  "corpus": "data/knowledge/lab3.jsonl",
+  "cases": 75,
+  "excluded_invalid_input": 1,
+  "excluded_workflows": 2,
+  "summary": {
+    "dev": {
+      "exact_source": 11,
+      "answerable": 11,
+      "wrong_source": 0,
+      "abstained_on_answerable": 0,
+      "false_accept": 0,
+      "unanswerable": 5
+    },
+    "test": {
+      "exact_source": 28,
+      "answerable": 28,
+      "wrong_source": 0,
+      "abstained_on_answerable": 0,
+      "false_accept": 0,
+      "unanswerable": 15
+    },
+    "holdout": {
+      "exact_source": 12,
+      "answerable": 12,
+      "wrong_source": 0,
+      "abstained_on_answerable": 0,
+      "false_accept": 0,
+      "unanswerable": 4
+    }
+  },
+  "overall": {
+    "exact_source": 51,
+    "answerable": 51,
+    "wrong_source": 0,
+    "abstained_on_answerable": 0,
+    "false_accept": 0,
+    "unanswerable": 24
+  },
+  "results": [
+    {
+      "id": "SM-001",
+      "split": "dev",
+      "expected_note": "search-period",
+      "selected_note": "search-period"
+    },
+    {
+      "id": "SM-002",
+      "split": "dev",
+      "expected_note": "search-events",
+      "selected_note": "search-events"
+    },
+    {
+      "id": "SM-003",
+      "split": "dev",
+      "expected_note": "search-fields",
+      "selected_note": "search-fields"
+    },
+    {
+      "id": "SM-004",
+      "split": "dev",
+      "expected_note": "search-where",
+      "selected_note": "search-where"
+    },
+    {
+      "id": "SM-005",
+      "split": "dev",
+      "expected_note": "dashboard-panel",
+      "selected_note": "dashboard-panel"
+    },
+    {
+      "id": "SM-006",
+      "split": "dev",
+      "expected_note": "dashboard-period",
+      "selected_note": "dashboard-period"
+    },
+    {
+      "id": "SM-007",
+      "split": "dev",
+      "expected_note": "dashboard-filter",
+      "selected_note": "dashboard-filter"
+    },
+    {
+      "id": "SM-008",
+      "split": "dev",
+      "expected_note": null,
+      "selected_note": null
+    },
+    {
+      "id": "SM-009",
+      "split": "dev",
+      "expected_note": null,
+      "selected_note": null
+    },
+    {
+      "id": "SM-010",
+      "split": "dev",
+      "expected_note": null,
+      "selected_note": null
+    },
+    {
+      "id": "SM-011",
+      "split": "dev",
+      "expected_note": "search-period",
+      "selected_note": "search-period"
+    },
+    {
+      "id": "SM-012",
+      "split": "dev",
+      "expected_note": "dashboard-period",
+      "selected_note": "dashboard-period"
+    },
+    {
+      "id": "SM-013",
+      "split": "dev",
+      "expected_note": "search-fields",
+      "selected_note": "search-fields"
+    },
+    {
+      "id": "SM-014",
+      "split": "dev",
+      "expected_note": "dashboard-filter",
+      "selected_note": "dashboard-filter"
+    },
+    {
+      "id": "SM-015",
+      "split": "dev",
+      "expected_note": null,
+      "selected_note": null
+    },
+    {
+      "id": "SM-016",
+      "split": "dev",
+      "expected_note": null,
+      "selected_note": null
+    },
+    {
+      "id": "SM-017",
+      "split": "test",
+      "expected_note": "search-period",
+      "selected_note": "search-period"
+    },
+    {
+      "id": "SM-018",
+      "split": "test",
+      "expected_note": "search-events",
+      "selected_note": "search-events"
+    },
+    {
+      "id": "SM-019",
+      "split": "test",
+      "expected_note": "search-fields",
+      "selected_note": "search-fields"
+    },
+    {
+      "id": "SM-020",
+      "split": "test",
+      "expected_note": "search-where",
+      "selected_note": "search-where"
+    },
+    {
+      "id": "SM-021",
+      "split": "test",
+      "expected_note": "dashboard-panel",
+      "selected_note": "dashboard-panel"
+    },
+    {
+      "id": "SM-022",
+      "split": "test",
+      "expected_note": "dashboard-period",
+      "selected_note": "dashboard-period"
+    },
+    {
+      "id": "SM-023",
+      "split": "test",
+      "expected_note": "dashboard-filter",
+      "selected_note": "dashboard-filter"
+    },
+    {
+      "id": "SM-024",
+      "split": "test",
+      "expected_note": "search-where",
+      "selected_note": "search-where"
+    },
+    {
+      "id": "SM-025",
+      "split": "test",
+      "expected_note": null,
+      "selected_note": null
+    },
+    {
+      "id": "SM-026",
+      "split": "test",
+      "expected_note": null,
+      "selected_note": null
+    },
+    {
+      "id": "SM-027",
+      "split": "test",
+      "expected_note": null,
+      "selected_note": null
+    },
+    {
+      "id": "SM-028",
+      "split": "test",
+      "expected_note": null,
+      "selected_note": null
+    },
+    {
+      "id": "SM-029",
+      "split": "test",
+      "expected_note": null,
+      "selected_note": null
+    },
+    {
+      "id": "SM-030",
+      "split": "test",
+      "expected_note": "search-period",
+      "selected_note": "search-period"
+    },
+    {
+      "id": "SM-031",
+      "split": "test",
+      "expected_note": "search-events",
+      "selected_note": "search-events"
+    },
+    {
+      "id": "SM-032",
+      "split": "test",
+      "expected_note": "dashboard-panel",
+      "selected_note": "dashboard-panel"
+    },
+    {
+      "id": "SM-033",
+      "split": "test",
+      "expected_note": "search-fields",
+      "selected_note": "search-fields"
+    },
+    {
+      "id": "SM-034",
+      "split": "test",
+      "expected_note": "dashboard-period",
+      "selected_note": "dashboard-period"
+    },
+    {
+      "id": "SM-035",
+      "split": "test",
+      "expected_note": null,
+      "selected_note": null
+    },
+    {
+      "id": "SM-036",
+      "split": "test",
+      "expected_note": null,
+      "selected_note": null
+    },
+    {
+      "id": "SM-037",
+      "split": "test",
+      "expected_note": null,
+      "selected_note": null
+    },
+    {
+      "id": "SM-038",
+      "split": "test",
+      "expected_note": null,
+      "selected_note": null
+    },
+    {
+      "id": "SM-039",
+      "split": "test",
+      "expected_note": "dashboard-period",
+      "selected_note": "dashboard-period"
+    },
+    {
+      "id": "SM-043",
+      "split": "test",
+      "expected_note": "search-fields",
+      "selected_note": "search-fields"
+    },
+    {
+      "id": "SM-044",
+      "split": "test",
+      "expected_note": "search-period",
+      "selected_note": "search-period"
+    },
+    {
+      "id": "SM-045",
+      "split": "test",
+      "expected_note": null,
+      "selected_note": null
+    },
+    {
+      "id": "SM-046",
+      "split": "test",
+      "expected_note": null,
+      "selected_note": null
+    },
+    {
+      "id": "SM-047",
+      "split": "test",
+      "expected_note": "search-period",
+      "selected_note": "search-period"
+    },
+    {
+      "id": "SM-048",
+      "split": "test",
+      "expected_note": "search-period",
+      "selected_note": "search-period"
+    },
+    {
+      "id": "SM-049",
+      "split": "test",
+      "expected_note": "search-events",
+      "selected_note": "search-events"
+    },
+    {
+      "id": "SM-050",
+      "split": "test",
+      "expected_note": "search-events",
+      "selected_note": "search-events"
+    },
+    {
+      "id": "SM-051",
+      "split": "test",
+      "expected_note": "search-fields",
+      "selected_note": "search-fields"
+    },
+    {
+      "id": "SM-052",
+      "split": "test",
+      "expected_note": "search-where",
+      "selected_note": "search-where"
+    },
+    {
+      "id": "SM-053",
+      "split": "test",
+      "expected_note": "search-where",
+      "selected_note": "search-where"
+    },
+    {
+      "id": "SM-054",
+      "split": "test",
+      "expected_note": "dashboard-panel",
+      "selected_note": "dashboard-panel"
+    },
+    {
+      "id": "SM-055",
+      "split": "test",
+      "expected_note": "dashboard-period",
+      "selected_note": "dashboard-period"
+    },
+    {
+      "id": "SM-056",
+      "split": "test",
+      "expected_note": "dashboard-period",
+      "selected_note": "dashboard-period"
+    },
+    {
+      "id": "SM-057",
+      "split": "test",
+      "expected_note": "dashboard-filter",
+      "selected_note": "dashboard-filter"
+    },
+    {
+      "id": "SM-058",
+      "split": "test",
+      "expected_note": null,
+      "selected_note": null
+    },
+    {
+      "id": "SM-059",
+      "split": "test",
+      "expected_note": null,
+      "selected_note": null
+    },
+    {
+      "id": "SM-060",
+      "split": "test",
+      "expected_note": null,
+      "selected_note": null
+    },
+    {
+      "id": "SM-061",
+      "split": "test",
+      "expected_note": null,
+      "selected_note": null
+    },
+    {
+      "id": "SM-062",
+      "split": "test",
+      "expected_note": "search-period",
+      "selected_note": "search-period"
+    },
+    {
+      "id": "SM-063",
+      "split": "holdout",
+      "expected_note": "search-period",
+      "selected_note": "search-period"
+    },
+    {
+      "id": "SM-064",
+      "split": "holdout",
+      "expected_note": "search-period",
+      "selected_note": "search-period"
+    },
+    {
+      "id": "SM-065",
+      "split": "holdout",
+      "expected_note": "dashboard-period",
+      "selected_note": "dashboard-period"
+    },
+    {
+      "id": "SM-066",
+      "split": "holdout",
+      "expected_note": "search-events",
+      "selected_note": "search-events"
+    },
+    {
+      "id": "SM-067",
+      "split": "holdout",
+      "expected_note": "search-events",
+      "selected_note": "search-events"
+    },
+    {
+      "id": "SM-068",
+      "split": "holdout",
+      "expected_note": "search-fields",
+      "selected_note": "search-fields"
+    },
+    {
+      "id": "SM-069",
+      "split": "holdout",
+      "expected_note": "search-where",
+      "selected_note": "search-where"
+    },
+    {
+      "id": "SM-070",
+      "split": "holdout",
+      "expected_note": "search-where",
+      "selected_note": "search-where"
+    },
+    {
+      "id": "SM-071",
+      "split": "holdout",
+      "expected_note": "dashboard-panel",
+      "selected_note": "dashboard-panel"
+    },
+    {
+      "id": "SM-072",
+      "split": "holdout",
+      "expected_note": "dashboard-period",
+      "selected_note": "dashboard-period"
+    },
+    {
+      "id": "SM-073",
+      "split": "holdout",
+      "expected_note": "dashboard-filter",
+      "selected_note": "dashboard-filter"
+    },
+    {
+      "id": "SM-074",
+      "split": "holdout",
+      "expected_note": null,
+      "selected_note": null
+    },
+    {
+      "id": "SM-075",
+      "split": "holdout",
+      "expected_note": null,
+      "selected_note": null
+    },
+    {
+      "id": "SM-076",
+      "split": "holdout",
+      "expected_note": null,
+      "selected_note": null
+    },
+    {
+      "id": "SM-077",
+      "split": "holdout",
+      "expected_note": null,
+      "selected_note": null
+    },
+    {
+      "id": "SM-078",
+      "split": "holdout",
+      "expected_note": "dashboard-period",
+      "selected_note": "dashboard-period"
+    }
+  ]
+}

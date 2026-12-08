@@ -3,6 +3,7 @@ import sqlite3
 import tempfile
 import threading
 import unittest
+from base64 import b64encode
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import closing, contextmanager
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -11,9 +12,12 @@ from time import sleep
 from urllib.error import HTTPError
 from urllib.parse import unquote, urlsplit
 from urllib.request import Request, urlopen
+from unittest.mock import patch
 
+from app.limits import WindowBudget
 from app.server import Handler, KNOWLEDGE_PATH, create_server
 from ml.models.baseline import MODEL_ID, BaselineGenerator
+from ml.prompts_v2.variants import VARIANTS
 from ml.tracing.jsonl import TraceLog
 
 
@@ -117,8 +121,8 @@ class TriageApiTest(unittest.TestCase):
             return []
         return [json.loads(line) for line in self.traces.read_text(encoding="utf-8").splitlines()]
 
-    def exchange(self, path, method="GET", body=None, base=None):
-        headers = {}
+    def exchange(self, path, method="GET", body=None, base=None, *, auth=None):
+        headers = {"Authorization": auth} if auth else {}
         payload = None
         if body is not None:
             payload = json.dumps(body).encode("utf-8")
@@ -165,6 +169,183 @@ class TriageApiTest(unittest.TestCase):
         with running_app(self.database, self.generator) as reopened:
             self.assertEqual(self.exchange(path, base=reopened)[:2], (200, card))
             self.assertEqual(self.exchange(DECISIONS, base=reopened)[:2], (200, [card]))
+
+    def test_request_limit_does_not_block_operator_confirmation(self):
+        with patch.dict("os.environ", {"APP_ANALYSES_PER_MINUTE": "1"}):
+            server = create_server("127.0.0.1", 0, self.database, self.generator)
+        with running_http(server) as url:
+            body = {"ticket_text": DASHBOARD_TICKET}
+            status, analysis, _ = self.exchange(ANALYSES, "POST", body, base=url)
+            self.assertEqual(status, 201)
+            request = Request(url + ANALYSES, json.dumps(body).encode("utf-8"),
+                              {"Content-Type": "application/json"}, method="POST")
+            with self.assertRaises(HTTPError) as error:
+                urlopen(request, timeout=5)
+            with error.exception as response:
+                self.assertEqual(response.status, 429)
+                self.assertEqual(json.load(response)["code"], "request_rate_limited")
+                self.assertIn(int(response.headers["Retry-After"]), range(1, 61))
+            self.assertEqual(len(self.model_calls), 1)
+            self.assertEqual(self.exchange(DECISIONS, base=url)[:2], (200, []))
+            path = f"{ANALYSES}/{analysis['id']}/decision"
+            self.assertEqual(self.exchange(path, "PUT", {"note": "Сверено со статьёй."}, base=url)[0], 201)
+            self.assertEqual(self.exchange(path, base=url)[0], 200)
+
+    def test_configured_prompt_reaches_generator(self):
+        body = {"ticket_text": DASHBOARD_TICKET}
+        for variant in ("A", "B"):
+            with self.subTest(variant=variant):
+                settings = {"APP_GENERATOR_URL": self.generator.url, "APP_PROMPT_VARIANT": variant}
+                with patch.dict("os.environ", settings):
+                    server = create_server("127.0.0.1", 0, self.database)
+                with running_http(server) as url:
+                    self.assertEqual(self.exchange(ANALYSES, "POST", body, base=url)[0], 201)
+                system_message = self.model_calls[-1]["messages"][0]["content"]
+                self.assertTrue(system_message.startswith(VARIANTS[variant] + "\n"))
+
+    def test_operator_auth_blocks_reading_and_confirming(self):
+        password = "test-only-operator-password"
+        secret = self.database.with_name("operator-password")
+        secret.write_text(password, encoding="utf-8")
+        auth = "Basic " + b64encode(f"operator:{password}".encode()).decode()
+        with patch.dict("os.environ", {"APP_OPERATOR_PASSWORD_FILE": str(secret)}):
+            server = create_server("127.0.0.1", 0, self.database, self.generator)
+        with running_http(server) as url:
+            response = self.exchange(ANALYSES, "POST", {"ticket_text": DASHBOARD_TICKET}, url)
+            self.assertEqual((response[0], response[1]["code"]), (401, "operator_auth_required"))
+            self.assertEqual(self.model_calls, [])
+            self.assertEqual(self.exchange("/health", base=url)[0], 200)
+            self.assertEqual(self.exchange(DECISIONS, base=url)[0], 401)
+            self.assertEqual(self.exchange(DECISIONS, base=url, auth="Basic invalid")[0], 401)
+            status, analysis, _ = self.exchange(ANALYSES, "POST", {"ticket_text": DASHBOARD_TICKET}, url, auth=auth)
+            self.assertEqual(status, 201)
+            path = f"{ANALYSES}/{analysis['id']}/decision"
+            self.assertEqual(self.exchange(path, base=url)[0], 401)
+            note = {"note": "Сверено со статьёй."}
+            self.assertEqual(self.exchange(path, "PUT", note, url)[0], 401)
+            self.assertEqual(self.exchange(DECISIONS, base=url, auth=auth)[:2], (200, []))
+            self.assertEqual(self.exchange(path, "PUT", note, url, auth=auth)[0], 201)
+            self.assertEqual(self.exchange(path, base=url, auth=auth)[0], 200)
+
+    def test_approved_draft_excludes_unapproved_model_text(self):
+        marker = "Учебная пометка модели."
+        with patch.dict("os.environ", {
+            "APP_GENERATOR_URL": self.generator.url,
+            "APP_PROMPT_VARIANT": "B",
+            "APP_APPROVED_DRAFTS_ONLY": "1",
+            "APP_TRACE_PATH": str(self.traces),
+            "APP_TRACE_PAYLOADS": "0",
+        }):
+            server = create_server("127.0.0.1", 0, self.database)
+        approved = server.store.knowledge.approved["dashboard-period"]["excerpt"]
+        self.behavior = lambda _: (200, model_reply(f"{approved} {marker}"))
+        with running_http(server) as url:
+            status, result, _ = self.exchange(ANALYSES, "POST", {"ticket_text": DASHBOARD_TICKET}, url)
+            self.assertEqual((status, result["outcome"], result["source"]["id"]), (201, "draft_reply", "dashboard-period"))
+            self.assertEqual(result["draft"], approved)
+            self.assertEqual(self.exchange(DECISIONS, base=url)[:2], (200, []))
+            decision_path = f"{ANALYSES}/{result['id']}/decision"
+            status, card, _ = self.exchange(decision_path, "PUT", {"note": result["draft"]}, url)
+            self.assertEqual((status, card["queue"], card["note"]), (201, "first_line", approved))
+        self.assertEqual(len(self.model_calls), 1)
+        trace, = self.trace_rows()
+        self.assertEqual((trace["analysis_id"], trace["status"]), (result["id"], "ok"))
+        self.assertNotIn("response", trace)
+        self.assertNotIn(marker, json.dumps(trace, ensure_ascii=False))
+
+    def test_exact_repeat_reuses_only_successful_approved_draft(self):
+        self.behavior = lambda _: (200, model_reply("Неподтверждённая ссылка https://example.invalid"))
+        with patch.dict("os.environ", {
+            "APP_GENERATOR_URL": self.generator.url,
+            "APP_PROMPT_VARIANT": "B",
+            "APP_APPROVED_DRAFTS_ONLY": "1",
+            "APP_CACHE_APPROVED_DRAFTS": "1",
+        }):
+            server = create_server("127.0.0.1", 0, self.database)
+        with running_http(server) as url:
+            body = {"ticket_text": DASHBOARD_TICKET}
+            status, failed, _ = self.exchange(ANALYSES, "POST", body, url)
+            self.assertEqual((status, failed["outcome"]), (201, "manual_review"))
+            self.behavior = lambda _: (200, model_reply())
+            status, first, _ = self.exchange(ANALYSES, "POST", body, url)
+            self.assertEqual((status, first["outcome"]), (201, "draft_reply"))
+            self.assertEqual(len(self.model_calls), 2)
+
+            status, repeated, _ = self.exchange(ANALYSES, "POST", body, url)
+            self.assertEqual((status, repeated["outcome"], repeated["draft"]), (201, "draft_reply", first["draft"]))
+            self.assertNotEqual(first["id"], repeated["id"])
+            self.assertEqual(len(self.model_calls), 2)
+            self.assertEqual(self.exchange(DECISIONS, base=url)[:2], (200, []))
+
+            edited = {"ticket_text": DASHBOARD_TICKET + " Подскажите, пожалуйста."}
+            self.assertEqual(self.exchange(ANALYSES, "POST", edited, url)[1]["outcome"], "draft_reply")
+            self.assertEqual(len(self.model_calls), 3)
+
+    def test_token_reservation_prevents_concurrent_overbooking(self):
+        started = threading.Event()
+        release = threading.Event()
+
+        def delayed_model_reply(_):
+            started.set()
+            release.wait(3)
+            return 200, model_reply()
+
+        self.behavior = delayed_model_reply
+        self.generator.token_budget = WindowBudget(250, "token_budget_exhausted", reservation=150)
+        body = {"ticket_text": DASHBOARD_TICKET}
+        with ThreadPoolExecutor(max_workers=1) as pool:
+            first = pool.submit(self.exchange, ANALYSES, "POST", body)
+            try:
+                self.assertTrue(started.wait(1))
+                status, error, _ = self.exchange(ANALYSES, "POST", body)
+                self.assertEqual((status, error["code"]), (429, "token_budget_exhausted"))
+            finally:
+                release.set()
+            self.assertEqual(first.result()[0], 201)
+        self.assertEqual(self.exchange(ANALYSES, "POST", body)[0], 201)
+        self.assertEqual(len(self.model_calls), 2)
+
+    def test_knowledge_lookup_rejects_a_changed_fragment(self):
+        with closing(sqlite3.connect(self.database)) as db, db:
+            db.execute("UPDATE knowledge_sources SET excerpt = excerpt || ? WHERE id = ?",
+                       ("\nУчебная пометка из источника.", "dashboard-period"))
+
+        analysis, decision_path = self.analyze(DASHBOARD_TICKET)
+        self.assertEqual(analysis["outcome"], "escalate")
+        self.assertNotIn("source", analysis)
+        self.assertNotIn("draft", analysis)
+        self.assertEqual(self.model_calls, [])
+        self.assertEqual(self.trace_rows(), [])
+        self.assertEqual(self.exchange(decision_path)[0], 404)
+        self.assertEqual(self.exchange(DECISIONS)[:2], (200, []))
+
+    def test_knowledge_read_timeout_routes_to_manual_review(self):
+        server = create_server("127.0.0.1", 0, self.database, self.generator)
+        timeout_seen = threading.Event()
+
+        def observe(_, status, __):
+            if status == "timeout":
+                timeout_seen.set()
+
+        server.store.knowledge.observe = observe
+        with running_http(server) as url, closing(sqlite3.connect(self.database)) as lock:
+            lock.execute("BEGIN EXCLUSIVE")
+            with ThreadPoolExecutor(max_workers=1) as pool:
+                pending = pool.submit(self.exchange, ANALYSES, "POST", {"ticket_text": DASHBOARD_TICKET}, url)
+                try:
+                    self.assertTrue(timeout_seen.wait(2))
+                finally:
+                    lock.rollback()
+                status, analysis, _ = pending.result()
+            self.assertEqual((status, analysis["outcome"]), (201, "manual_review"))
+            self.assertEqual(analysis["source"]["id"], "dashboard-period")
+            self.assertIn("База знаний не ответила вовремя", analysis["reason"])
+            self.assertNotIn("draft", analysis)
+            self.assertEqual(self.model_calls, [])
+            path = f"{ANALYSES}/{analysis['id']}/decision"
+            self.assertEqual(self.exchange(path, base=url)[0], 404)
+            status, card, _ = self.exchange(path, "PUT", {"note": "Сверить статью вручную."}, base=url)
+            self.assertEqual((status, card["queue"], card["source"]), (201, "manual_review", analysis["source"]))
 
     def test_existing_database_loads_revised_notes_after_restart(self):
         ticket = "Где в поиске задать интервал вчера с 10 до 11 перед запуском запроса?"

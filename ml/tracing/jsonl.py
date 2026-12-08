@@ -7,9 +7,10 @@ from pathlib import Path
 
 
 class TraceLog:
-    def __init__(self, path, *, capture_payloads=False):
+    def __init__(self, path, *, capture_payloads=False, observe_attempt=None):
         self.path = Path(path)
         self.capture_payloads = capture_payloads
+        self.observe_attempt = observe_attempt
         self.lock = threading.Lock()
 
     def record(self, event, messages, response):
@@ -25,3 +26,5 @@ class TraceLog:
                     file.write(line)
         except OSError:
             logging.getLogger(__name__).exception("Trace file unavailable: %s", json.dumps(event))
+        if self.observe_attempt is not None:
+            self.observe_attempt(event)

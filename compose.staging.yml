@@ -1,0 +1,57 @@
+name: pervaya-liniya-staging
+
+x-staging-qwen: &staging-qwen
+  build:
+    context: .
+    dockerfile: Dockerfile.qwen
+
+services:
+  app:
+    image: ${STAGING_APP_IMAGE:-pervaya-liniya-staging-app:local}
+    networks: [backend, inference]
+    secrets: [staging_operator_password]
+    environment:
+      APP_DB_PATH: /srv/data/triage.sqlite3
+      APP_GENERATOR_URL: http://generator:8000/v1/chat/completions
+      APP_GENERATOR_MODEL: qwen2.5-1.5b-q4-k-m
+      APP_GENERATOR_TIMEOUT: "15"
+      APP_PROMPT_VARIANT: ${STAGING_PROMPT_VARIANT:-B}
+      APP_APPROVED_DRAFTS_ONLY: "1"
+      APP_OPERATOR_PASSWORD_FILE: /run/secrets/staging_operator_password
+      APP_TRACE_PAYLOADS: "0"
+      APP_ANALYSES_PER_MINUTE: "8"
+      APP_TOKENS_PER_MINUTE: "2500"
+      APP_GENERATOR_CONTEXT_TOKENS: "1536"
+      APP_KNOWLEDGE_TIMEOUT_MS: "250"
+    ports: !override
+      - "127.0.0.1:${STAGING_PORT:-18080}:8000"
+
+  generator:
+    <<: *staging-qwen
+    image: pervaya-liniya-staging-generator
+    networks: !override [inference]
+    command: ["--serve-only"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    volumes: !override
+      - qwen_models:/models:ro
+    depends_on:
+      prepare-model:
+        condition: service_completed_successfully
+
+  prepare-model:
+    <<: *staging-qwen
+    image: pervaya-liniya-staging-prepare-model
+    command: ["--prepare-only"]
+    networks: [model-download]
+    volumes:
+      - qwen_models:/models
+
+networks:
+  inference:
+    internal: true
+  model-download:
+
+secrets:
+  staging_operator_password:
+    file: ${STAGING_OPERATOR_PASSWORD_FILE:-.local/staging-operator-password.txt}

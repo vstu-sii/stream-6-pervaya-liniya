@@ -5,8 +5,13 @@ model=/models/qwen2.5-1.5b-instruct-q4_k_m.gguf
 revision=91cad51170dc346986eccefdc2dd33a9da36ead9
 checksum=6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e
 size=1117320736
+mode=${1:-}
 
 if [ ! -f "$model" ]; then
+    if [ "$mode" = --serve-only ]; then
+        echo "Model weights are missing. Run the model preparation service."
+        exit 1
+    fi
     part="$model.part"
     url="https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF/resolve/$revision/${model##*/}?download=true"
     for attempt in 1 2 3; do
@@ -30,6 +35,10 @@ if [ ! -f "$model" ]; then
     mv -- "$part" "$model"
 else
     printf '%s  %s\n' "$checksum" "$model" | sha256sum --check
+fi
+
+if [ "$mode" = --prepare-only ]; then
+    exit 0
 fi
 
 exec /opt/llama/llama-server --model "$model" --host 0.0.0.0 --port 8000 \

@@ -17,7 +17,12 @@ HOURS = (
     ("девять", "девяти"), ("десять", "десяти"),
 )
 HOUR_VALUES = {form: number for number, forms in enumerate(HOURS, 1) for form in forms}
-RELATIVE = re.compile(r"\bпоследн(?:ие|их)\s+([1-9]\d*|" + "|".join(HOUR_VALUES) + r")\s+час(?:а|ов)?\b")
+HOUR_VALUE_PATTERN = r"[1-9]\d*|" + "|".join(HOUR_VALUES)
+RELATIVE = re.compile(rf"\bпоследн(?:ие|их)\s+({HOUR_VALUE_PATTERN})\s+час(?:а|ов)?\b")
+SEARCH_RELATIVE = re.compile(
+    rf"\b(?:за\s+(?:последн(?:ие|их)\s+)?|последн(?:ие|их)\s+)"
+    rf"(?:сутки|({HOUR_VALUE_PATTERN})\s*(?:час(?:а|ов)?|ч))\b"
+)
 CLOCK = r"(?:[01]?\d|2[0-3]):[0-5]\d"
 ABSOLUTE = re.compile(rf"\bс\s+({CLOCK})\s+до\s+({CLOCK})\b")
 DAY = re.compile(r"\b(?:понедельник|вторник|сред|четверг|пятниц|суббот|воскресень)\w*\b")
@@ -56,21 +61,27 @@ def time_details(ticket, source_id):
     refresh = " Нажмите «Обновить»." if source_id == "search-period" else ""
     refresh_check = (r"\bобновить\b",) if refresh else ()
     place = TIME_PLACE[source_id]
-    if period := RELATIVE.search(ticket):
-        number = HOUR_VALUES.get(period[1]) or int(period[1])
+    absolute = ABSOLUTE.search(ticket)
+    relative = RELATIVE.search(ticket)
+    hours = relative[1] if relative else None
+    if hours is None and absolute is None and source_id == "search-period":
+        if window := SEARCH_RELATIVE.search(ticket):
+            hours = window[1] or "24"
+    if hours is not None:
+        number = HOUR_VALUES.get(hours) or int(hours)
         forms = HOURS[number - 1] if number <= len(HOURS) else (str(number),)
         unit = "час" if number % 10 == 1 and number % 100 != 11 else (
             "часа" if number % 10 in (2, 3, 4) and number % 100 not in (12, 13, 14) else "часов"
         )
         return DraftDetails(
             f"{place} На вкладке «Относительное» вручную задайте начало на "
-            f"{period[1] if period[1].isdigit() else forms[0]} {unit} назад. "
+            f"{hours if hours.isdigit() else forms[0]} {unit} назад. "
             f"Конец — текущий момент.{refresh}",
             (r"\bотносительн", rf"\b(?:{number}|{'|'.join(forms)})\s+час\w*\s+назад\b",
              r"\bтекущ\w*\s+(?:момент|время)\b", *refresh_check),
         )
-    if period := ABSOLUTE.search(ticket):
-        start, end = period.groups()
+    if absolute:
+        start, end = absolute.groups()
         day = DAY.search(ticket)
         date_text = f" за нужную дату ({day[0]})" if day else " за нужную дату"
         date_check = (re.escape(day[0][:-1]),) if day else ()

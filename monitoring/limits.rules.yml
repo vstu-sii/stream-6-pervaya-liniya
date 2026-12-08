@@ -1,0 +1,13 @@
+groups:
+  - name: triage-staging-limits
+    interval: 5s
+    rules:
+      - alert: StagingLimitRejections
+        expr: sum by (kind) (increase(triage_limit_rejections_total{job="triage-staging"}[1m])) >= 3
+        for: 5s
+        labels:
+          severity: warning
+          environment: staging
+        annotations:
+          summary: "Повторные отказы разбора по лимиту"
+          description: "Причина {{ $labels.kind }}. За последнюю минуту отклонено не менее трёх разборов."
