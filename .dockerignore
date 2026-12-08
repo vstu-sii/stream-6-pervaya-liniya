@@ -8,6 +8,7 @@
 !ml/models/draft_cache.py
 !ml/prompts_v2/
 !ml/prompts_v2/variants.py
+!ml/prompts_v2/*.txt
 !ml/tools/
 !ml/tools/approved_knowledge.py
 !ml/tracing/

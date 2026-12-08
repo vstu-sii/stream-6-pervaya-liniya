@@ -19,10 +19,22 @@ from lab3 import (
     DATASETS, KNOWLEDGE_PATH, MODEL_ID, TOKEN_LIMIT, BaselineGenerator, SlowModel, TraceLog,
     create_server, gold_draft, load_dataset, measure_mvp, measure_mvp_queue_count, score, serve, timing,
 )
-from ml.prompts_v2.variants import COMPACT_SYSTEM_PROMPT, VARIANTS
+from ml.prompts_v2.variants import (
+    COMPACT_SYSTEM_PROMPT, REQUIRED_DETAILS_FILE, REQUIRED_DETAILS_PROMPT,
+    SML_DRAFT_FILE, SML_DRAFT_PROMPT, SYSTEM_PROMPT_FILES, VARIANTS,
+)
 
 
 EXPERIMENT_PROMPTS = VARIANTS | {"B-compact": COMPACT_SYSTEM_PROMPT, "B-cache": VARIANTS["B"]}
+EXPERIMENT_PROMPT_FILES = SYSTEM_PROMPT_FILES | {"B-cache": SYSTEM_PROMPT_FILES["B"]}
+
+
+def prompt_version(path, text):
+    return {
+        "version": path.stem,
+        "file": path.relative_to(ROOT).as_posix(),
+        "text_sha256": sha256(text.encode("utf-8")).hexdigest(),
+    }
 
 
 def tokens_for(attempts):
@@ -138,6 +150,13 @@ def run(endpoint, timeout, runtime, *, variant_names=("A", "B"), approved_text_o
                      "repetitions_per_variant": repetitions},
         "warmup": {"id": warmup["id"], "status": warmup_status},
         "variants": prompts,
+        "prompt_versions": {
+            "system": {name: prompt_version(EXPERIMENT_PROMPT_FILES[name], prompt) for name, prompt in prompts.items()},
+            "supplements": {
+                "sml": prompt_version(SML_DRAFT_FILE, SML_DRAFT_PROMPT),
+                "required_details": prompt_version(REQUIRED_DETAILS_FILE, REQUIRED_DETAILS_PROMPT),
+            },
+        },
         "finished_utc": datetime.now(timezone.utc).isoformat(),
         "input_sha256": {path.relative_to(ROOT).as_posix(): sha256(path.read_bytes()).hexdigest() for path in inputs},
         "paired_token_case_ids": [pair["id"] for pair in comparable],

@@ -13,16 +13,13 @@ from urllib.request import ProxyHandler, Request, build_opener
 
 from ml.models.draft_cache import ApprovedDraftCache
 from ml.models.draft_details import draft_details
+from ml.prompts_v2.variants import REQUIRED_DETAILS_PROMPT, SML_DRAFT_PROMPT, SYSTEM_PROMPT
 
 
 MODEL_ID = "qwen2.5-1.5b-q4-k-m"
 DEFAULT_URL = "http://127.0.0.1:17843/v1/chat/completions"
 TOKEN_LIMIT = 120
-SYSTEM_PROMPT = """В поле draft верни готовый ответ клиенту на русском. Возьми ответ из справочной инструкции ниже, сохрани её формулировки, место и все шаги.
-Можешь уточнить явно указанный в вопросе период, порог или техническое имя поля. Описывай команды словами, без строки запроса. Без ссылки и повторения вопроса."""
 SML_SOURCES = {"search-fields", "search-where"}
-SML_DRAFT_PROMPT = """Начни со слов «Используйте команду» и назови команду из справки. Объясни аргументы человеческими словами.
-Если в заявке нет точных имён полей или порога, оставь описание аргумента. Не показывай пример запроса."""
 RESPONSE_FORMAT = {
     "type": "json_schema",
     "schema": {
@@ -67,7 +64,7 @@ class BaselineGenerator:
         if source_id in SML_SOURCES:
             instructions = f"{instructions}\n{SML_DRAFT_PROMPT}"
         if details.required:
-            instructions += "\nСохрани все детали и шаги справочной инструкции. Не добавляй другие действия."
+            instructions = f"{instructions}\n{REQUIRED_DETAILS_PROMPT}"
         messages = [
             {"role": "system", "content": f"{instructions}\n\nСправочная инструкция\n{details.excerpt}"},
             {"role": "user", "content": ticket_text},

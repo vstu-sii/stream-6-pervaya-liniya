@@ -229,18 +229,29 @@ class TriageApiTest(unittest.TestCase):
 
     def test_approved_draft_excludes_unapproved_model_text(self):
         marker = "Учебная пометка модели."
-        self.behavior = lambda _: (200, model_reply(f"Используйте временной фильтр дашборда. {marker}"))
         with patch.dict("os.environ", {
             "APP_GENERATOR_URL": self.generator.url,
             "APP_PROMPT_VARIANT": "B",
             "APP_APPROVED_DRAFTS_ONLY": "1",
+            "APP_TRACE_PATH": str(self.traces),
+            "APP_TRACE_PAYLOADS": "0",
         }):
             server = create_server("127.0.0.1", 0, self.database)
+        approved = server.store.knowledge.approved["dashboard-period"]["excerpt"]
+        self.behavior = lambda _: (200, model_reply(f"{approved} {marker}"))
         with running_http(server) as url:
             status, result, _ = self.exchange(ANALYSES, "POST", {"ticket_text": DASHBOARD_TICKET}, url)
-        self.assertEqual((status, result["outcome"], result["source"]["id"]), (201, "draft_reply", "dashboard-period"))
-        self.assertIn("временном фильтре", result["draft"])
-        self.assertNotIn(marker, result["draft"])
+            self.assertEqual((status, result["outcome"], result["source"]["id"]), (201, "draft_reply", "dashboard-period"))
+            self.assertEqual(result["draft"], approved)
+            self.assertEqual(self.exchange(DECISIONS, base=url)[:2], (200, []))
+            decision_path = f"{ANALYSES}/{result['id']}/decision"
+            status, card, _ = self.exchange(decision_path, "PUT", {"note": result["draft"]}, url)
+            self.assertEqual((status, card["queue"], card["note"]), (201, "first_line", approved))
+        self.assertEqual(len(self.model_calls), 1)
+        trace, = self.trace_rows()
+        self.assertEqual((trace["analysis_id"], trace["status"]), (result["id"], "ok"))
+        self.assertNotIn("response", trace)
+        self.assertNotIn(marker, json.dumps(trace, ensure_ascii=False))
 
     def test_exact_repeat_reuses_only_successful_approved_draft(self):
         self.behavior = lambda _: (200, model_reply("Неподтверждённая ссылка https://example.invalid"))
@@ -296,14 +307,17 @@ class TriageApiTest(unittest.TestCase):
 
     def test_knowledge_lookup_rejects_a_changed_fragment(self):
         with closing(sqlite3.connect(self.database)) as db, db:
-            db.execute("UPDATE knowledge_sources SET excerpt = ? WHERE id = ?",
-                       ("Фрагмент отсутствует в утверждённой версии.", "dashboard-period"))
+            db.execute("UPDATE knowledge_sources SET excerpt = excerpt || ? WHERE id = ?",
+                       ("\nУчебная пометка из источника.", "dashboard-period"))
 
-        analysis, _ = self.analyze(DASHBOARD_TICKET)
+        analysis, decision_path = self.analyze(DASHBOARD_TICKET)
         self.assertEqual(analysis["outcome"], "escalate")
         self.assertNotIn("source", analysis)
         self.assertNotIn("draft", analysis)
         self.assertEqual(self.model_calls, [])
+        self.assertEqual(self.trace_rows(), [])
+        self.assertEqual(self.exchange(decision_path)[0], 404)
+        self.assertEqual(self.exchange(DECISIONS)[:2], (200, []))
 
     def test_knowledge_read_timeout_routes_to_manual_review(self):
         server = create_server("127.0.0.1", 0, self.database, self.generator)

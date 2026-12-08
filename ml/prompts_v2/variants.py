@@ -1,22 +1,26 @@
-"""System instructions evaluated in the Lab 4 paired prompt comparison."""
+"""Load versioned instructions for the application and the Lab 4 experiments."""
 
-from ml.models.baseline import SYSTEM_PROMPT
+from pathlib import Path
 
 
-VARIANTS = {
-    "A": SYSTEM_PROMPT,
-    "B": (
-        "В поле draft напиши ответ клиенту по-русски по справочной инструкции. "
-        "Сохрани место действия и шаги, включая проверку результата. "
-        "Имена полей, числа, интервалы и токены вида $имя$ перепиши точно. "
-        "Описывай команды словами. Не добавляй действий вне инструкции, ссылок или примеров запросов. "
-        "Если инструкция не отвечает на вопрос, верни null."
-    ),
+PROMPT_DIR = Path(__file__).resolve().parent
+SYSTEM_PROMPT_FILES = {
+    "A": PROMPT_DIR / "system-a-v1.txt",
+    "B": PROMPT_DIR / "system-b-v1.txt",
+    "B-compact": PROMPT_DIR / "system-b-compact-v1.txt",
 }
+SML_DRAFT_FILE = PROMPT_DIR / "sml-v1.txt"
+REQUIRED_DETAILS_FILE = PROMPT_DIR / "required-details-v1.txt"
+
+
+def _read_prompt(path):
+    return path.read_text(encoding="utf-8").removesuffix("\n")
+
+
+VARIANTS = {variant: _read_prompt(SYSTEM_PROMPT_FILES[variant]) for variant in ("A", "B")}
+SYSTEM_PROMPT = VARIANTS["A"]
+SML_DRAFT_PROMPT = _read_prompt(SML_DRAFT_FILE)
+REQUIRED_DETAILS_PROMPT = _read_prompt(REQUIRED_DETAILS_FILE)
 
 # Candidate for the paired cost experiment. Staging continues to select B.
-COMPACT_SYSTEM_PROMPT = (
-    "В draft — ответ по справке на русском: место, шаги и проверка. "
-    "Поля, числа, интервалы и $токены$ перенеси точно. Команды опиши словами. "
-    "Без лишних действий, ссылок и примеров запросов. Нет ответа в справке — null."
-)
+COMPACT_SYSTEM_PROMPT = _read_prompt(SYSTEM_PROMPT_FILES["B-compact"])
