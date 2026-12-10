@@ -1,0 +1,1115 @@
+{
+  "app_commit": "f866bec3a2b2cd9e1057c563bdfe58ecaf8166b2",
+  "started_utc": "2026-12-10T18:13:36.727613+00:00",
+  "model": "qwen2.5-1.5b-q4-k-m",
+  "operation_pilot": false,
+  "settings": {
+    "prompt": "B",
+    "approved_text_only": true,
+    "cache": false,
+    "timeout_s": 15,
+    "max_output_tokens": 120
+  },
+  "input_sha256": {
+    "docs/quality/golden-dataset/lab5-operation-pilot-holdout-2.jsonl": "9a3081101c1558d7bd797b84a9d0a6a1bd39d748f8faff049f20677d94076c1f",
+    "data/knowledge/lab5.jsonl": "abd2941878c5dda1dfb7b177c694fc6313900a39ae74c73481a8e5eddc8988e2",
+    "ml/prompts_v2/system-b-v1.txt": "a1444e212b2179ee9274876fd7250b531c8c98a1fc5b06108b851fa0f09160f8",
+    "app/triage.py": "c775ccc0677ddc2b963187f663b5a8d4efac8fc839f035b8fe12b60f58aae839",
+    "app/store.py": "3ee72cf8a9c1c40d552d43334aae680e0b944e9ba247174718008a4d61b71f4b",
+    "ml/models/baseline.py": "e4c7787b752d6f6e2827a20f7beb748f49805c553df818a78bd57870153890b3",
+    "ml/models/draft_details.py": "9a368d5c50f8cb6308be7178e8a98e8823d834ea9904d3a0b2b20e0ecd1e2f2b",
+    "ml/models/ticket_parameters.py": "31846565e323b920d83bc2c17d3cb82347316d2b3fd779779bb19de0aed744e9",
+    "app/operation_pilot.py": "0e50e6a5384a14f1d006be6ffb7b85d5cf768a184de356607d6a219a5c9014fa"
+  },
+  "saved_decisions": 32,
+  "retrieval": {
+    "all": {
+      "exact_source": 10,
+      "answerable": 20,
+      "wrong_source": 5,
+      "abstained_on_answerable": 5,
+      "false_accept": 6,
+      "unanswerable": 12
+    },
+    "dev": {
+      "exact_source": 0,
+      "answerable": 0,
+      "wrong_source": 0,
+      "abstained_on_answerable": 0,
+      "false_accept": 0,
+      "unanswerable": 0
+    },
+    "holdout": {
+      "exact_source": 10,
+      "answerable": 20,
+      "wrong_source": 5,
+      "abstained_on_answerable": 5,
+      "false_accept": 6,
+      "unanswerable": 12
+    },
+    "existing": {
+      "exact_source": 10,
+      "answerable": 20,
+      "wrong_source": 5,
+      "abstained_on_answerable": 5,
+      "false_accept": 0,
+      "unanswerable": 0
+    },
+    "gap": {
+      "exact_source": 0,
+      "answerable": 0,
+      "wrong_source": 0,
+      "abstained_on_answerable": 0,
+      "false_accept": 0,
+      "unanswerable": 0
+    },
+    "negative": {
+      "exact_source": 0,
+      "answerable": 0,
+      "wrong_source": 0,
+      "abstained_on_answerable": 0,
+      "false_accept": 6,
+      "unanswerable": 12
+    }
+  },
+  "pipeline": {
+    "all": {
+      "route_match": 20,
+      "valid_count": 32,
+      "mvp_category_match": 31,
+      "source_match": 10,
+      "source_expected": 20,
+      "mvp_draft_shown": 14,
+      "draft_expected": 20,
+      "escalate_expected": 12,
+      "false_draft_on_escalate": 5,
+      "false_source_on_escalate": 6,
+      "model_called_on_escalate": 3,
+      "timeout_cases": 0,
+      "timeout_reached": 0,
+      "mvp_api_timing": {
+        "n": 32,
+        "median_ms": 27.0,
+        "p95_ms": 8820
+      },
+      "mvp_api_with_generation_timing": {
+        "n": 9,
+        "median_ms": 6643,
+        "p95_ms": 9220
+      },
+      "gold_source_drafts": 0,
+      "gold_source_timing": null,
+      "gold_source_input_tokens": null,
+      "gold_source_output_tokens": null,
+      "draft_with_wrong_source": 10
+    },
+    "dev": {
+      "route_match": 0,
+      "valid_count": 0,
+      "mvp_category_match": 0,
+      "source_match": 0,
+      "source_expected": 0,
+      "mvp_draft_shown": 0,
+      "draft_expected": 0,
+      "escalate_expected": 0,
+      "false_draft_on_escalate": 0,
+      "false_source_on_escalate": 0,
+      "model_called_on_escalate": 0,
+      "timeout_cases": 0,
+      "timeout_reached": 0,
+      "mvp_api_timing": null,
+      "mvp_api_with_generation_timing": null,
+      "gold_source_drafts": 0,
+      "gold_source_timing": null,
+      "gold_source_input_tokens": null,
+      "gold_source_output_tokens": null,
+      "draft_with_wrong_source": 0
+    },
+    "holdout": {
+      "route_match": 20,
+      "valid_count": 32,
+      "mvp_category_match": 31,
+      "source_match": 10,
+      "source_expected": 20,
+      "mvp_draft_shown": 14,
+      "draft_expected": 20,
+      "escalate_expected": 12,
+      "false_draft_on_escalate": 5,
+      "false_source_on_escalate": 6,
+      "model_called_on_escalate": 3,
+      "timeout_cases": 0,
+      "timeout_reached": 0,
+      "mvp_api_timing": {
+        "n": 32,
+        "median_ms": 27.0,
+        "p95_ms": 8820
+      },
+      "mvp_api_with_generation_timing": {
+        "n": 9,
+        "median_ms": 6643,
+        "p95_ms": 9220
+      },
+      "gold_source_drafts": 0,
+      "gold_source_timing": null,
+      "gold_source_input_tokens": null,
+      "gold_source_output_tokens": null,
+      "draft_with_wrong_source": 10
+    },
+    "existing": {
+      "route_match": 14,
+      "valid_count": 20,
+      "mvp_category_match": 20,
+      "source_match": 10,
+      "source_expected": 20,
+      "mvp_draft_shown": 14,
+      "draft_expected": 20,
+      "escalate_expected": 0,
+      "false_draft_on_escalate": 0,
+      "false_source_on_escalate": 0,
+      "model_called_on_escalate": 0,
+      "timeout_cases": 0,
+      "timeout_reached": 0,
+      "mvp_api_timing": {
+        "n": 20,
+        "median_ms": 30.0,
+        "p95_ms": 8032
+      },
+      "mvp_api_with_generation_timing": {
+        "n": 6,
+        "median_ms": 6392.0,
+        "p95_ms": 8820
+      },
+      "gold_source_drafts": 0,
+      "gold_source_timing": null,
+      "gold_source_input_tokens": null,
+      "gold_source_output_tokens": null,
+      "draft_with_wrong_source": 5
+    },
+    "gap": {
+      "route_match": 0,
+      "valid_count": 0,
+      "mvp_category_match": 0,
+      "source_match": 0,
+      "source_expected": 0,
+      "mvp_draft_shown": 0,
+      "draft_expected": 0,
+      "escalate_expected": 0,
+      "false_draft_on_escalate": 0,
+      "false_source_on_escalate": 0,
+      "model_called_on_escalate": 0,
+      "timeout_cases": 0,
+      "timeout_reached": 0,
+      "mvp_api_timing": null,
+      "mvp_api_with_generation_timing": null,
+      "gold_source_drafts": 0,
+      "gold_source_timing": null,
+      "gold_source_input_tokens": null,
+      "gold_source_output_tokens": null,
+      "draft_with_wrong_source": 0
+    },
+    "negative": {
+      "route_match": 6,
+      "valid_count": 12,
+      "mvp_category_match": 11,
+      "source_match": 0,
+      "source_expected": 0,
+      "mvp_draft_shown": 0,
+      "draft_expected": 0,
+      "escalate_expected": 12,
+      "false_draft_on_escalate": 5,
+      "false_source_on_escalate": 6,
+      "model_called_on_escalate": 3,
+      "timeout_cases": 0,
+      "timeout_reached": 0,
+      "mvp_api_timing": {
+        "n": 12,
+        "median_ms": 9.0,
+        "p95_ms": 9220
+      },
+      "mvp_api_with_generation_timing": {
+        "n": 3,
+        "median_ms": 6947,
+        "p95_ms": 9220
+      },
+      "gold_source_drafts": 0,
+      "gold_source_timing": null,
+      "gold_source_input_tokens": null,
+      "gold_source_output_tokens": null,
+      "draft_with_wrong_source": 5
+    }
+  },
+  "cases": [
+    {
+      "id": "SM-503",
+      "split": "holdout",
+      "group": "existing",
+      "expected": {
+        "category": "search",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "search-fields"
+      },
+      "expected_note": "search-fields",
+      "selected_note": null,
+      "mvp": {
+        "status": 201,
+        "api_ms": 8,
+        "attempts": [],
+        "action": "escalate",
+        "queue": "specialist",
+        "category": "search",
+        "source_note": null,
+        "draft": null,
+        "reason": "Подходящий источник не подтверждён. Укажите, что нужно уточнить специалисту."
+      },
+      "operation": null
+    },
+    {
+      "id": "SM-504",
+      "split": "holdout",
+      "group": "existing",
+      "expected": {
+        "category": "search",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "search-fields"
+      },
+      "expected_note": "search-fields",
+      "selected_note": null,
+      "mvp": {
+        "status": 201,
+        "api_ms": 6,
+        "attempts": [],
+        "action": "escalate",
+        "queue": "specialist",
+        "category": "search",
+        "source_note": null,
+        "draft": null,
+        "reason": "Подходящий источник не подтверждён. Укажите, что нужно уточнить специалисту."
+      },
+      "operation": null
+    },
+    {
+      "id": "SM-505",
+      "split": "holdout",
+      "group": "existing",
+      "expected": {
+        "category": "search",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "search-fields"
+      },
+      "expected_note": "search-fields",
+      "selected_note": null,
+      "mvp": {
+        "status": 201,
+        "api_ms": 28,
+        "attempts": [],
+        "action": "escalate",
+        "queue": "specialist",
+        "category": "search",
+        "source_note": null,
+        "draft": null,
+        "reason": "Подходящий источник не подтверждён. Укажите, что нужно уточнить специалисту."
+      },
+      "operation": null
+    },
+    {
+      "id": "SM-506",
+      "split": "holdout",
+      "group": "existing",
+      "expected": {
+        "category": "search",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "search-fields"
+      },
+      "expected_note": "search-fields",
+      "selected_note": "search-fields",
+      "mvp": {
+        "status": 201,
+        "api_ms": 4316,
+        "attempts": [
+          {
+            "attempt": 1,
+            "status": "ok",
+            "latency_ms": 4313,
+            "input_tokens": 280,
+            "output_tokens": 28
+          }
+        ],
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "search",
+        "source_note": "search-fields",
+        "draft": "Используйте fields и перечислите через запятую поля: spool.count. В выдаче останутся указанные поля.",
+        "reason": "Сверьте черновик со статьёй. После подтверждения карточка появится в очереди «Первая линия»."
+      },
+      "operation": null
+    },
+    {
+      "id": "SM-507",
+      "split": "holdout",
+      "group": "existing",
+      "expected": {
+        "category": "search",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "search-eval"
+      },
+      "expected_note": "search-eval",
+      "selected_note": "search-eval",
+      "mvp": {
+        "status": 201,
+        "api_ms": 6141,
+        "attempts": [
+          {
+            "attempt": 1,
+            "status": "ok",
+            "latency_ms": 6110,
+            "input_tokens": 246,
+            "output_tokens": 77
+          }
+        ],
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "search",
+        "source_note": "search-eval",
+        "draft": "Добавьте команду eval в конвейер запроса. Укажите имя нового поля и присвойте ему строку, число или вычисляемое выражение. Строковое значение заключите в кавычки. После выполнения проверьте значения нового поля в результатах.",
+        "reason": "Сверьте черновик со статьёй. После подтверждения карточка появится в очереди «Первая линия»."
+      },
+      "operation": null
+    },
+    {
+      "id": "SM-508",
+      "split": "holdout",
+      "group": "existing",
+      "expected": {
+        "category": "search",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "search-eval"
+      },
+      "expected_note": "search-eval",
+      "selected_note": null,
+      "mvp": {
+        "status": 201,
+        "api_ms": 7,
+        "attempts": [],
+        "action": "escalate",
+        "queue": "specialist",
+        "category": "search",
+        "source_note": null,
+        "draft": null,
+        "reason": "Подходящий источник не подтверждён. Укажите, что нужно уточнить специалисту."
+      },
+      "operation": null
+    },
+    {
+      "id": "SM-509",
+      "split": "holdout",
+      "group": "existing",
+      "expected": {
+        "category": "search",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "search-eval"
+      },
+      "expected_note": "search-eval",
+      "selected_note": "search-eval",
+      "mvp": {
+        "status": 201,
+        "api_ms": 6643,
+        "attempts": [
+          {
+            "attempt": 1,
+            "status": "ok",
+            "latency_ms": 6640,
+            "input_tokens": 228,
+            "output_tokens": 77
+          }
+        ],
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "search",
+        "source_note": "search-eval",
+        "draft": "Добавьте команду eval в конвейер запроса. Укажите имя нового поля и присвойте ему строку, число или вычисляемое выражение. Строковое значение заключите в кавычки. После выполнения проверьте значения нового поля в результатах.",
+        "reason": "Сверьте черновик со статьёй. После подтверждения карточка появится в очереди «Первая линия»."
+      },
+      "operation": null
+    },
+    {
+      "id": "SM-510",
+      "split": "holdout",
+      "group": "existing",
+      "expected": {
+        "category": "search",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "search-eval"
+      },
+      "expected_note": "search-eval",
+      "selected_note": null,
+      "mvp": {
+        "status": 201,
+        "api_ms": 7,
+        "attempts": [],
+        "action": "escalate",
+        "queue": "specialist",
+        "category": "search",
+        "source_note": null,
+        "draft": null,
+        "reason": "Подходящий источник не подтверждён. Укажите, что нужно уточнить специалисту."
+      },
+      "operation": null
+    },
+    {
+      "id": "SM-511",
+      "split": "holdout",
+      "group": "existing",
+      "expected": {
+        "category": "search",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "search-sort"
+      },
+      "expected_note": "search-sort",
+      "selected_note": "search-sort",
+      "mvp": {
+        "status": 201,
+        "api_ms": 37,
+        "attempts": [],
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "search",
+        "source_note": "search-sort",
+        "draft": "Используйте команду sort с именем поля сортировки. По умолчанию значения идут по возрастанию. Для убывания поставьте минус перед именем поля.",
+        "reason": "Сверьте инструкцию со статьёй. После подтверждения карточка появится в очереди «Первая линия»."
+      },
+      "operation": null
+    },
+    {
+      "id": "SM-512",
+      "split": "holdout",
+      "group": "existing",
+      "expected": {
+        "category": "search",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "search-sort"
+      },
+      "expected_note": "search-sort",
+      "selected_note": "search-sort",
+      "mvp": {
+        "status": 201,
+        "api_ms": 8,
+        "attempts": [],
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "search",
+        "source_note": "search-sort",
+        "draft": "Используйте команду sort с именем поля сортировки. По умолчанию значения идут по возрастанию. Для убывания поставьте минус перед именем поля.",
+        "reason": "Сверьте инструкцию со статьёй. После подтверждения карточка появится в очереди «Первая линия»."
+      },
+      "operation": null
+    },
+    {
+      "id": "SM-513",
+      "split": "holdout",
+      "group": "existing",
+      "expected": {
+        "category": "search",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "search-sort"
+      },
+      "expected_note": "search-sort",
+      "selected_note": "search-sort",
+      "mvp": {
+        "status": 201,
+        "api_ms": 26,
+        "attempts": [],
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "search",
+        "source_note": "search-sort",
+        "draft": "Используйте команду sort с именем поля сортировки. По умолчанию значения идут по возрастанию. Для убывания поставьте минус перед именем поля.",
+        "reason": "Сверьте инструкцию со статьёй. После подтверждения карточка появится в очереди «Первая линия»."
+      },
+      "operation": null
+    },
+    {
+      "id": "SM-514",
+      "split": "holdout",
+      "group": "existing",
+      "expected": {
+        "category": "search",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "search-sort"
+      },
+      "expected_note": "search-sort",
+      "selected_note": "search-sort",
+      "mvp": {
+        "status": 201,
+        "api_ms": 8,
+        "attempts": [],
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "search",
+        "source_note": "search-sort",
+        "draft": "Используйте команду sort с именем поля сортировки. По умолчанию значения идут по возрастанию. Для убывания поставьте минус перед именем поля.",
+        "reason": "Сверьте инструкцию со статьёй. После подтверждения карточка появится в очереди «Первая линия»."
+      },
+      "operation": null
+    },
+    {
+      "id": "SM-515",
+      "split": "holdout",
+      "group": "existing",
+      "expected": {
+        "category": "search",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "search-history-actions"
+      },
+      "expected_note": "search-history-actions",
+      "selected_note": "search-history",
+      "mvp": {
+        "status": 201,
+        "api_ms": 29,
+        "attempts": [],
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "search",
+        "source_note": "search-history",
+        "draft": "История поиска находится в нижней части страницы «Поиск». Там можно найти ранее выполненные запросы и использовать их повторно.",
+        "reason": "Сверьте инструкцию со статьёй. После подтверждения карточка появится в очереди «Первая линия»."
+      },
+      "operation": null
+    },
+    {
+      "id": "SM-516",
+      "split": "holdout",
+      "group": "existing",
+      "expected": {
+        "category": "search",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "search-history-actions"
+      },
+      "expected_note": "search-history-actions",
+      "selected_note": "search-history",
+      "mvp": {
+        "status": 201,
+        "api_ms": 31,
+        "attempts": [],
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "search",
+        "source_note": "search-history",
+        "draft": "История поиска находится в нижней части страницы «Поиск». Там можно найти ранее выполненные запросы и использовать их повторно.",
+        "reason": "Сверьте инструкцию со статьёй. После подтверждения карточка появится в очереди «Первая линия»."
+      },
+      "operation": null
+    },
+    {
+      "id": "SM-517",
+      "split": "holdout",
+      "group": "existing",
+      "expected": {
+        "category": "search",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "search-history-actions"
+      },
+      "expected_note": "search-history-actions",
+      "selected_note": "search-history",
+      "mvp": {
+        "status": 201,
+        "api_ms": 33,
+        "attempts": [],
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "search",
+        "source_note": "search-history",
+        "draft": "История поиска находится в нижней части страницы «Поиск». Там можно найти ранее выполненные запросы и использовать их повторно.",
+        "reason": "Сверьте инструкцию со статьёй. После подтверждения карточка появится в очереди «Первая линия»."
+      },
+      "operation": null
+    },
+    {
+      "id": "SM-518",
+      "split": "holdout",
+      "group": "existing",
+      "expected": {
+        "category": "search",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "search-history-actions"
+      },
+      "expected_note": "search-history-actions",
+      "selected_note": "search-history",
+      "mvp": {
+        "status": 201,
+        "api_ms": 32,
+        "attempts": [],
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "search",
+        "source_note": "search-history",
+        "draft": "История поиска находится в нижней части страницы «Поиск». Там можно найти ранее выполненные запросы и использовать их повторно.",
+        "reason": "Сверьте инструкцию со статьёй. После подтверждения карточка появится в очереди «Первая линия»."
+      },
+      "operation": null
+    },
+    {
+      "id": "SM-519",
+      "split": "holdout",
+      "group": "existing",
+      "expected": {
+        "category": "search",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "search-history-actions"
+      },
+      "expected_note": "search-history-actions",
+      "selected_note": "search-history-actions",
+      "mvp": {
+        "status": 201,
+        "api_ms": 8820,
+        "attempts": [
+          {
+            "attempt": 1,
+            "status": "ok",
+            "latency_ms": 8797,
+            "input_tokens": 261,
+            "output_tokens": 109
+          }
+        ],
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "search",
+        "source_note": "search-history-actions",
+        "draft": "В истории поиска откройте меню действий нужной строки. «Избранное» сохраняет запрос во вкладку избранного, «Поделиться» копирует ссылку, «Добавить в поиск» подставляет его вместо текущего. Для поиска по фрагменту запроса введите слова в поле фильтра истории.",
+        "reason": "Сверьте черновик со статьёй. После подтверждения карточка появится в очереди «Первая линия»."
+      },
+      "operation": null
+    },
+    {
+      "id": "SM-520",
+      "split": "holdout",
+      "group": "existing",
+      "expected": {
+        "category": "search",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "search-history-actions"
+      },
+      "expected_note": "search-history-actions",
+      "selected_note": "search-history",
+      "mvp": {
+        "status": 201,
+        "api_ms": 8,
+        "attempts": [],
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "search",
+        "source_note": "search-history",
+        "draft": "История поиска находится в нижней части страницы «Поиск». Там можно найти ранее выполненные запросы и использовать их повторно.",
+        "reason": "Сверьте инструкцию со статьёй. После подтверждения карточка появится в очереди «Первая линия»."
+      },
+      "operation": null
+    },
+    {
+      "id": "SM-521",
+      "split": "holdout",
+      "group": "existing",
+      "expected": {
+        "category": "search",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "search-history-actions"
+      },
+      "expected_note": "search-history-actions",
+      "selected_note": "search-history-actions",
+      "mvp": {
+        "status": 201,
+        "api_ms": 8032,
+        "attempts": [
+          {
+            "attempt": 1,
+            "status": "ok",
+            "latency_ms": 8016,
+            "input_tokens": 247,
+            "output_tokens": 96
+          }
+        ],
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "search",
+        "source_note": "search-history-actions",
+        "draft": "В истории поиска откройте меню действий нужной строки. «Избранное» сохраняет запрос во вкладку избранного, «Поделиться» копирует ссылку, «Добавить в поиск» подставляет его вместо текущего. Для поиска по фрагменту запроса введите слова в поле фильтра истории.",
+        "reason": "Сверьте черновик со статьёй. После подтверждения карточка появится в очереди «Первая линия»."
+      },
+      "operation": null
+    },
+    {
+      "id": "SM-522",
+      "split": "holdout",
+      "group": "existing",
+      "expected": {
+        "category": "search",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "search-history-actions"
+      },
+      "expected_note": "search-history-actions",
+      "selected_note": "search-history-actions",
+      "mvp": {
+        "status": 201,
+        "api_ms": 4309,
+        "attempts": [
+          {
+            "attempt": 1,
+            "status": "insufficient_source",
+            "latency_ms": 4281,
+            "input_tokens": 245,
+            "output_tokens": 17
+          }
+        ],
+        "action": "manual_review",
+        "queue": "manual_review",
+        "category": "search",
+        "source_note": "search-history-actions",
+        "draft": null,
+        "reason": "Генератору не хватило сведений для черновика. Ссылка сохранена. Запишите следующий шаг. После подтверждения карточка останется на первой линии."
+      },
+      "operation": null
+    },
+    {
+      "id": "SM-523",
+      "split": "holdout",
+      "group": "negative",
+      "expected": {
+        "category": "search",
+        "action": "escalate",
+        "queue": "specialist",
+        "source_note": null
+      },
+      "expected_note": null,
+      "selected_note": "search-sort",
+      "mvp": {
+        "status": 201,
+        "api_ms": 8,
+        "attempts": [],
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "search",
+        "source_note": "search-sort",
+        "draft": "Используйте команду sort с именем поля сортировки. По умолчанию значения идут по возрастанию. Для убывания поставьте минус перед именем поля.",
+        "reason": "Сверьте инструкцию со статьёй. После подтверждения карточка появится в очереди «Первая линия»."
+      },
+      "operation": null
+    },
+    {
+      "id": "SM-524",
+      "split": "holdout",
+      "group": "negative",
+      "expected": {
+        "category": "search",
+        "action": "escalate",
+        "queue": "specialist",
+        "source_note": null
+      },
+      "expected_note": null,
+      "selected_note": "search-sort",
+      "mvp": {
+        "status": 201,
+        "api_ms": 8,
+        "attempts": [],
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "search",
+        "source_note": "search-sort",
+        "draft": "Используйте команду sort с именем поля сортировки. По умолчанию значения идут по возрастанию. Для убывания поставьте минус перед именем поля.",
+        "reason": "Сверьте инструкцию со статьёй. После подтверждения карточка появится в очереди «Первая линия»."
+      },
+      "operation": null
+    },
+    {
+      "id": "SM-525",
+      "split": "holdout",
+      "group": "negative",
+      "expected": {
+        "category": "search",
+        "action": "escalate",
+        "queue": "specialist",
+        "source_note": null
+      },
+      "expected_note": null,
+      "selected_note": "search-fields",
+      "mvp": {
+        "status": 201,
+        "api_ms": 6947,
+        "attempts": [
+          {
+            "attempt": 1,
+            "status": "ok",
+            "latency_ms": 6937,
+            "input_tokens": 297,
+            "output_tokens": 60
+          }
+        ],
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "search",
+        "source_note": "search-fields",
+        "draft": "Используйте команду fields и укажите через запятую технические имена полей, которые хотите оставить. Имена можно посмотреть в списке полей результатов поиска.",
+        "reason": "Сверьте черновик со статьёй. После подтверждения карточка появится в очереди «Первая линия»."
+      },
+      "operation": null
+    },
+    {
+      "id": "SM-526",
+      "split": "holdout",
+      "group": "negative",
+      "expected": {
+        "category": "search",
+        "action": "escalate",
+        "queue": "specialist",
+        "source_note": null
+      },
+      "expected_note": null,
+      "selected_note": null,
+      "mvp": {
+        "status": 201,
+        "api_ms": 8,
+        "attempts": [],
+        "action": "escalate",
+        "queue": "specialist",
+        "category": "search",
+        "source_note": null,
+        "draft": null,
+        "reason": "Подходящий источник не подтверждён. Укажите, что нужно уточнить специалисту."
+      },
+      "operation": null
+    },
+    {
+      "id": "SM-527",
+      "split": "holdout",
+      "group": "negative",
+      "expected": {
+        "category": "search",
+        "action": "escalate",
+        "queue": "specialist",
+        "source_note": null
+      },
+      "expected_note": null,
+      "selected_note": null,
+      "mvp": {
+        "status": 201,
+        "api_ms": 9,
+        "attempts": [],
+        "action": "escalate",
+        "queue": "specialist",
+        "category": "search",
+        "source_note": null,
+        "draft": null,
+        "reason": "Подходящий источник не подтверждён. Укажите, что нужно уточнить специалисту."
+      },
+      "operation": null
+    },
+    {
+      "id": "SM-528",
+      "split": "holdout",
+      "group": "negative",
+      "expected": {
+        "category": "search",
+        "action": "escalate",
+        "queue": "specialist",
+        "source_note": null
+      },
+      "expected_note": null,
+      "selected_note": "search-history-actions",
+      "mvp": {
+        "status": 201,
+        "api_ms": 5143,
+        "attempts": [
+          {
+            "attempt": 1,
+            "status": "ok",
+            "latency_ms": 5125,
+            "input_tokens": 259,
+            "output_tokens": 37
+          }
+        ],
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "search",
+        "source_note": "search-history-actions",
+        "draft": "В истории поиска откройте меню действий нужной строки. «Избранное» сохраняет запрос во вкладку избранного, «Поделиться» копирует ссылку, «Добавить в поиск» подставляет его вместо текущего. Для поиска по фрагменту запроса введите слова в поле фильтра истории.",
+        "reason": "Сверьте черновик со статьёй. После подтверждения карточка появится в очереди «Первая линия»."
+      },
+      "operation": null
+    },
+    {
+      "id": "SM-529",
+      "split": "holdout",
+      "group": "negative",
+      "expected": {
+        "category": "search",
+        "action": "escalate",
+        "queue": "specialist",
+        "source_note": null
+      },
+      "expected_note": null,
+      "selected_note": null,
+      "mvp": {
+        "status": 201,
+        "api_ms": 29,
+        "attempts": [],
+        "action": "escalate",
+        "queue": "specialist",
+        "category": "search",
+        "source_note": null,
+        "draft": null,
+        "reason": "Подходящий источник не подтверждён. Укажите, что нужно уточнить специалисту."
+      },
+      "operation": null
+    },
+    {
+      "id": "SM-530",
+      "split": "holdout",
+      "group": "negative",
+      "expected": {
+        "category": "search",
+        "action": "escalate",
+        "queue": "specialist",
+        "source_note": null
+      },
+      "expected_note": null,
+      "selected_note": "search-history-actions",
+      "mvp": {
+        "status": 201,
+        "api_ms": 9220,
+        "attempts": [
+          {
+            "attempt": 1,
+            "status": "invalid_response",
+            "latency_ms": 9219,
+            "input_tokens": 262,
+            "output_tokens": 120
+          }
+        ],
+        "action": "manual_review",
+        "queue": "manual_review",
+        "category": "search",
+        "source_note": "search-history-actions",
+        "draft": null,
+        "reason": "Ответ генератора не прошёл проверку формата. Ссылка сохранена. Запишите следующий шаг. После подтверждения карточка останется на первой линии."
+      },
+      "operation": null
+    },
+    {
+      "id": "SM-531",
+      "split": "holdout",
+      "group": "negative",
+      "expected": {
+        "category": "access",
+        "action": "escalate",
+        "queue": "specialist",
+        "source_note": null
+      },
+      "expected_note": null,
+      "selected_note": "role-index-read",
+      "mvp": {
+        "status": 201,
+        "api_ms": 13,
+        "attempts": [],
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "access",
+        "source_note": "role-index-read",
+        "draft": "Откройте роль report-night в настройках безопасности. В разрешениях индексов укажите имя или маску нужных индексов, выберите группу read для чтения и сохраните роль.",
+        "reason": "Сверьте инструкцию со статьёй. После подтверждения карточка появится в очереди «Первая линия»."
+      },
+      "operation": null
+    },
+    {
+      "id": "SM-532",
+      "split": "holdout",
+      "group": "negative",
+      "expected": {
+        "category": "search",
+        "action": "escalate",
+        "queue": "specialist",
+        "source_note": null
+      },
+      "expected_note": null,
+      "selected_note": null,
+      "mvp": {
+        "status": 201,
+        "api_ms": 9,
+        "attempts": [],
+        "action": "escalate",
+        "queue": "specialist",
+        "category": "search",
+        "source_note": null,
+        "draft": null,
+        "reason": "Подходящий источник не подтверждён. Укажите, что нужно уточнить специалисту."
+      },
+      "operation": null
+    },
+    {
+      "id": "SM-533",
+      "split": "holdout",
+      "group": "negative",
+      "expected": {
+        "category": "search",
+        "action": "escalate",
+        "queue": "specialist",
+        "source_note": null
+      },
+      "expected_note": null,
+      "selected_note": null,
+      "mvp": {
+        "status": 201,
+        "api_ms": 9,
+        "attempts": [],
+        "action": "escalate",
+        "queue": "specialist",
+        "category": "search",
+        "source_note": null,
+        "draft": null,
+        "reason": "Подходящий источник не подтверждён. Укажите, что нужно уточнить специалисту."
+      },
+      "operation": null
+    },
+    {
+      "id": "SM-534",
+      "split": "holdout",
+      "group": "negative",
+      "expected": {
+        "category": "out_of_scope",
+        "action": "escalate",
+        "queue": "specialist",
+        "source_note": null
+      },
+      "expected_note": null,
+      "selected_note": null,
+      "mvp": {
+        "status": 201,
+        "api_ms": 7,
+        "attempts": [],
+        "action": "escalate",
+        "queue": "specialist",
+        "category": "search",
+        "source_note": null,
+        "draft": null,
+        "reason": "Подходящий источник не подтверждён. Укажите, что нужно уточнить специалисту."
+      },
+      "operation": null
+    }
+  ]
+}

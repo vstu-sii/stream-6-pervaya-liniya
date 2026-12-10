@@ -3,6 +3,8 @@
 import re
 from dataclasses import dataclass
 
+from ml.models.ticket_parameters import CALENDAR_DAY, CLOCK, comparison, parameterized_draft
+
 
 FIELD_NAME = r"(?a:[a-z_]\w*(?:\.[a-z_]\w*)*)"
 SINGLE_FIELD = re.compile(
@@ -23,8 +25,8 @@ SEARCH_RELATIVE = re.compile(
     rf"\b(?:за\s+(?:последн(?:ие|их)\s+)?|последн(?:ие|их)\s+)"
     rf"(?:сутки|({HOUR_VALUE_PATTERN})\s*(?:час(?:а|ов)?|ч))\b"
 )
-CLOCK = r"(?:[01]?\d|2[0-3]):[0-5]\d"
 ABSOLUTE = re.compile(rf"\bс\s+({CLOCK})\s+до\s+({CLOCK})\b")
+CALENDAR_DATE = re.compile(CALENDAR_DAY)
 DAY = re.compile(r"\b(?:понедельник|вторник|сред|четверг|пятниц|суббот|воскресень)\w*\b")
 TIME_PLACE = {
     "search-period": "В верхней части раздела «Поиск» откройте поле интервала.",
@@ -83,8 +85,12 @@ def time_details(ticket, source_id):
     if absolute:
         start, end = absolute.groups()
         day = DAY.search(ticket)
-        date_text = f" за нужную дату ({day[0]})" if day else " за нужную дату"
-        date_check = (re.escape(day[0][:-1]),) if day else ()
+        if date := CALENDAR_DATE.search(ticket):
+            date_text = f" за {date[0]}"
+            date_check = (re.escape(date[0]),)
+        else:
+            date_text = f" за нужную дату ({day[0]})" if day else " за нужную дату"
+            date_check = (re.escape(day[0][:-1]),) if day else ()
         return DraftDetails(
             f"{place} Выберите абсолютный интервал{date_text} с {start} до {end}.{refresh}",
             (r"\bабсолютн", rf"\b{re.escape(start)}\s*(?:до|[–—-])\s*{re.escape(end)}\b",
@@ -117,10 +123,28 @@ def where_details(ticket, original):
     return None
 
 
-def draft_details(ticket, source_id, excerpt):
+def draft_details(ticket, source_id, excerpt, *, prefer_documented=False):
+    if source_id == "search-where" and (predicate := comparison(ticket)):
+        name, operator, value = predicate
+        configured = f"После агрегации примените where. Оставьте группы, где {name} {operator} {value}."
+        if prefer_documented:
+            return DraftDetails(configured)
+        field = exact_name(name)
+        number = rf"{re.escape(value)}(?!\w|[.,]\d)"
+        wrong = "|".join(re.escape(other) for other in (">=", "<=", ">", "<", "==", "!=") if other != operator)
+        return DraftDetails(configured, (r"\bwhere\b", rf"{field}\s*{re.escape(operator)}\s*{number}"),
+                            (rf"{field}\s*(?:{wrong})\s*{number}",))
+    if prefer_documented and (configured := parameterized_draft(ticket, source_id)):
+        return DraftDetails(configured)
     normalized = ticket.casefold().replace("ё", "е")
     if source_id in TIME_PLACE:
-        return time_details(normalized, source_id) or DraftDetails(excerpt)
+        details = time_details(normalized, source_id)
+        if details and prefer_documented and source_id == "dashboard-period":
+            return DraftDetails(
+                f"{details.excerpt} Изменятся панели, которые используют этот фильтр.",
+                details.required, details.forbidden,
+            )
+        return details or DraftDetails(excerpt)
     if source_id == "search-events":
         return DraftDetails(
             excerpt, (r"\b(?:откр|раскр|разверн)\w*", r"\bпол[еяй]"),

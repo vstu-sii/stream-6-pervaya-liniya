@@ -5,6 +5,7 @@
 !ml/models/
 !ml/models/baseline.py
 !ml/models/draft_details.py
+!ml/models/ticket_parameters.py
 !ml/models/draft_cache.py
 !ml/prompts_v2/
 !ml/prompts_v2/variants.py
@@ -19,7 +20,7 @@
 !database/schema.sql
 !data/
 !data/knowledge/
-!data/knowledge/lab3.jsonl
+!data/knowledge/lab5.jsonl
 !frontend/
 !frontend/index.html
 !frontend/app.js
