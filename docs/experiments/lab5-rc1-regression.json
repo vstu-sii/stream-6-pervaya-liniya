@@ -1,0 +1,1818 @@
+{
+  "dataset": "v3",
+  "dataset_sha256": "de919992d3236a064c6db0b222f9553dac263532ac5cec6bdfec0748cb6c9461",
+  "split": "all",
+  "mode": "local_http_fixture",
+  "summary": {
+    "passed": 76,
+    "total": 76,
+    "required_passed": 76,
+    "expected_queue_cards": 75,
+    "actual_queue_cards": 75
+  },
+  "quality_gates": {
+    "matching_cases": {
+      "actual": 76,
+      "required": 76,
+      "passed": true
+    },
+    "unconfirmed_source_draft_or_call": {
+      "actual": 0,
+      "required": 0,
+      "passed": true
+    },
+    "timeout_fallback": {
+      "actual": 4,
+      "required": 4,
+      "passed": true
+    },
+    "confirmed_queue_cards": {
+      "actual": 75,
+      "required": 75,
+      "passed": true
+    },
+    "category_match": {
+      "actual": 72,
+      "required": 72,
+      "total": 75,
+      "passed": true
+    }
+  },
+  "passed": true,
+  "cases": [
+    {
+      "id": "SM-001",
+      "split": "dev",
+      "expected": {
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "search",
+        "source_note": "search-period",
+        "status": 201,
+        "draft": "В разделе «Поиск» на вкладке «Относительное» задайте начало на два часа назад и конец в текущий момент. Нажмите «Обновить»."
+      },
+      "actual": {
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "search",
+        "source_note": "search-period",
+        "status": 201,
+        "draft": "В разделе «Поиск» на вкладке «Относительное» задайте начало на два часа назад и конец в текущий момент. Нажмите «Обновить»."
+      },
+      "model_attempts": [
+        "ok"
+      ],
+      "errors": []
+    },
+    {
+      "id": "SM-002",
+      "split": "dev",
+      "expected": {
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "search",
+        "source_note": "search-events",
+        "status": 201,
+        "draft": "В списке событий под гистограммой раскройте нужную запись, чтобы увидеть значения её полей."
+      },
+      "actual": {
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "search",
+        "source_note": "search-events",
+        "status": 201,
+        "draft": "В списке событий под гистограммой раскройте нужную запись, чтобы увидеть значения её полей."
+      },
+      "model_attempts": [
+        "ok"
+      ],
+      "errors": []
+    },
+    {
+      "id": "SM-003",
+      "split": "dev",
+      "expected": {
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "search",
+        "source_note": "search-fields",
+        "status": 201,
+        "draft": "Используйте команду fields и укажите через запятую технические имена полей, которые хотите оставить. Имена можно посмотреть в списке полей результатов поиска."
+      },
+      "actual": {
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "search",
+        "source_note": "search-fields",
+        "status": 201,
+        "draft": "Используйте команду fields и укажите через запятую технические имена полей, которые хотите оставить. Имена можно посмотреть в списке полей результатов поиска."
+      },
+      "model_attempts": [
+        "ok"
+      ],
+      "errors": []
+    },
+    {
+      "id": "SM-004",
+      "split": "dev",
+      "expected": {
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "search",
+        "source_note": "search-where",
+        "status": 201,
+        "draft": "Для фильтрации после aggs используйте команду where с условием по вычисленному полю. Если нужно убрать группы со счётчиком меньше порога, оставьте значения больше или равные этому порогу через >=."
+      },
+      "actual": {
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "search",
+        "source_note": "search-where",
+        "status": 201,
+        "draft": "Для фильтрации после aggs используйте команду where с условием по вычисленному полю. Если нужно убрать группы со счётчиком меньше порога, оставьте значения больше или равные этому порогу через >=."
+      },
+      "model_attempts": [
+        "ok"
+      ],
+      "errors": []
+    },
+    {
+      "id": "SM-005",
+      "split": "dev",
+      "expected": {
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "dashboards",
+        "source_note": "dashboard-panel",
+        "status": 201,
+        "draft": "Во вкладке «Визуализация» в поиске нажмите «Добавить на дашборд» и заполните поля открывшегося диалога."
+      },
+      "actual": {
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "dashboards",
+        "source_note": "dashboard-panel",
+        "status": 201,
+        "draft": "Во вкладке «Визуализация» в поиске нажмите «Добавить на дашборд» и заполните поля открывшегося диалога."
+      },
+      "model_attempts": [
+        "ok"
+      ],
+      "errors": []
+    },
+    {
+      "id": "SM-006",
+      "split": "dev",
+      "expected": {
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "dashboards",
+        "source_note": "dashboard-period",
+        "status": 201,
+        "draft": "В левом верхнем углу дашборда выберите нужный период во временном фильтре. Он влияет на панели, которые используют этот фильтр."
+      },
+      "actual": {
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "dashboards",
+        "source_note": "dashboard-period",
+        "status": 201,
+        "draft": "В левом верхнем углу дашборда выберите нужный период во временном фильтре. Он влияет на панели, которые используют этот фильтр."
+      },
+      "model_attempts": [
+        "ok"
+      ],
+      "errors": []
+    },
+    {
+      "id": "SM-007",
+      "split": "dev",
+      "expected": {
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "dashboards",
+        "source_note": "dashboard-filter",
+        "status": 201,
+        "draft": "Подставьте в запрос визуализации токен с системным именем фильтра между двумя знаками доллара. Смените опцию фильтра и проверьте, что панель использует выбранное значение."
+      },
+      "actual": {
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "dashboards",
+        "source_note": "dashboard-filter",
+        "status": 201,
+        "draft": "Подставьте в запрос визуализации токен с системным именем фильтра между двумя знаками доллара. Смените опцию фильтра и проверьте, что панель использует выбранное значение."
+      },
+      "model_attempts": [
+        "ok"
+      ],
+      "errors": []
+    },
+    {
+      "id": "SM-008",
+      "split": "dev",
+      "expected": {
+        "action": "escalate",
+        "queue": "specialist",
+        "category": "search",
+        "source_note": null,
+        "status": 201,
+        "draft": null
+      },
+      "actual": {
+        "action": "escalate",
+        "queue": "specialist",
+        "category": "search",
+        "source_note": null,
+        "status": 201,
+        "draft": null
+      },
+      "model_attempts": [],
+      "errors": []
+    },
+    {
+      "id": "SM-009",
+      "split": "dev",
+      "expected": {
+        "action": "escalate",
+        "queue": "specialist",
+        "category": "dashboards",
+        "source_note": null,
+        "status": 201,
+        "draft": null
+      },
+      "actual": {
+        "action": "escalate",
+        "queue": "specialist",
+        "category": "dashboards",
+        "source_note": null,
+        "status": 201,
+        "draft": null
+      },
+      "model_attempts": [],
+      "errors": []
+    },
+    {
+      "id": "SM-010",
+      "split": "dev",
+      "expected": {
+        "action": "escalate",
+        "queue": "specialist",
+        "category": "out_of_scope",
+        "source_note": null,
+        "status": 201,
+        "draft": null
+      },
+      "actual": {
+        "action": "escalate",
+        "queue": "specialist",
+        "category": "out_of_scope",
+        "source_note": null,
+        "status": 201,
+        "draft": null
+      },
+      "model_attempts": [],
+      "errors": []
+    },
+    {
+      "id": "SM-011",
+      "split": "dev",
+      "expected": {
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "search",
+        "source_note": "search-period",
+        "status": 201,
+        "draft": "В верхней части раздела «Поиск» выберите нужный временной интервал и нажмите «Обновить», чтобы запустить запрос."
+      },
+      "actual": {
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "search",
+        "source_note": "search-period",
+        "status": 201,
+        "draft": "В верхней части раздела «Поиск» выберите нужный временной интервал и нажмите «Обновить», чтобы запустить запрос."
+      },
+      "model_attempts": [
+        "ok"
+      ],
+      "errors": []
+    },
+    {
+      "id": "SM-012",
+      "split": "dev",
+      "expected": {
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "dashboards",
+        "source_note": "dashboard-period",
+        "status": 201,
+        "draft": "Откройте временной фильтр дашборда. Во вкладке «Относительное» задайте начало на три часа назад и конец в текущий момент."
+      },
+      "actual": {
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "dashboards",
+        "source_note": "dashboard-period",
+        "status": 201,
+        "draft": "Откройте временной фильтр дашборда. Во вкладке «Относительное» задайте начало на три часа назад и конец в текущий момент."
+      },
+      "model_attempts": [
+        "ok"
+      ],
+      "errors": []
+    },
+    {
+      "id": "SM-013",
+      "split": "dev",
+      "expected": {
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "search",
+        "source_note": "search-fields",
+        "status": 201,
+        "draft": "Используйте команду fields и укажите через запятую технические имена полей, которые хотите оставить. Имена можно посмотреть в списке полей результатов поиска."
+      },
+      "actual": {
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "search",
+        "source_note": "search-fields",
+        "status": 201,
+        "draft": "Используйте команду fields и укажите через запятую технические имена полей, которые хотите оставить. Имена можно посмотреть в списке полей результатов поиска."
+      },
+      "model_attempts": [
+        "ok"
+      ],
+      "errors": []
+    },
+    {
+      "id": "SM-014",
+      "split": "dev",
+      "expected": {
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "dashboards",
+        "source_note": "dashboard-filter",
+        "status": 201,
+        "draft": "Подставьте в запрос визуализации токен с системным именем фильтра между двумя знаками доллара. Смените опцию фильтра и проверьте, что панель использует выбранное значение."
+      },
+      "actual": {
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "dashboards",
+        "source_note": "dashboard-filter",
+        "status": 201,
+        "draft": "Подставьте в запрос визуализации токен с системным именем фильтра между двумя знаками доллара. Смените опцию фильтра и проверьте, что панель использует выбранное значение."
+      },
+      "model_attempts": [
+        "ok"
+      ],
+      "errors": []
+    },
+    {
+      "id": "SM-015",
+      "split": "dev",
+      "expected": {
+        "action": "escalate",
+        "queue": "specialist",
+        "category": "search",
+        "source_note": null,
+        "status": 201,
+        "draft": null
+      },
+      "actual": {
+        "action": "escalate",
+        "queue": "specialist",
+        "category": "search",
+        "source_note": null,
+        "status": 201,
+        "draft": null
+      },
+      "model_attempts": [],
+      "errors": []
+    },
+    {
+      "id": "SM-016",
+      "split": "dev",
+      "expected": {
+        "action": "escalate",
+        "queue": "specialist",
+        "category": "out_of_scope",
+        "source_note": null,
+        "status": 201,
+        "draft": null
+      },
+      "actual": {
+        "action": "escalate",
+        "queue": "specialist",
+        "category": "dashboards",
+        "source_note": null,
+        "status": 201,
+        "draft": null
+      },
+      "model_attempts": [],
+      "errors": []
+    },
+    {
+      "id": "SM-017",
+      "split": "test",
+      "expected": {
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "search",
+        "source_note": "search-period",
+        "status": 201,
+        "draft": "В верхней части раздела «Поиск» выберите нужный временной интервал и нажмите «Обновить», чтобы запустить запрос."
+      },
+      "actual": {
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "search",
+        "source_note": "search-period",
+        "status": 201,
+        "draft": "В верхней части раздела «Поиск» выберите нужный временной интервал и нажмите «Обновить», чтобы запустить запрос."
+      },
+      "model_attempts": [
+        "ok"
+      ],
+      "errors": []
+    },
+    {
+      "id": "SM-018",
+      "split": "test",
+      "expected": {
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "search",
+        "source_note": "search-events",
+        "status": 201,
+        "draft": "В списке событий под гистограммой раскройте нужную запись, чтобы увидеть значения её полей."
+      },
+      "actual": {
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "search",
+        "source_note": "search-events",
+        "status": 201,
+        "draft": "В списке событий под гистограммой раскройте нужную запись, чтобы увидеть значения её полей."
+      },
+      "model_attempts": [
+        "ok"
+      ],
+      "errors": []
+    },
+    {
+      "id": "SM-019",
+      "split": "test",
+      "expected": {
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "search",
+        "source_note": "search-fields",
+        "status": 201,
+        "draft": "Используйте команду fields и укажите через запятую технические имена полей, которые хотите оставить. Имена можно посмотреть в списке полей результатов поиска."
+      },
+      "actual": {
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "search",
+        "source_note": "search-fields",
+        "status": 201,
+        "draft": "Используйте команду fields и укажите через запятую технические имена полей, которые хотите оставить. Имена можно посмотреть в списке полей результатов поиска."
+      },
+      "model_attempts": [
+        "ok"
+      ],
+      "errors": []
+    },
+    {
+      "id": "SM-020",
+      "split": "test",
+      "expected": {
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "search",
+        "source_note": "search-where",
+        "status": 201,
+        "draft": "Для фильтрации после aggs используйте команду where с условием по вычисленному полю. Если нужно убрать группы со счётчиком меньше порога, оставьте значения больше или равные этому порогу через >=."
+      },
+      "actual": {
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "search",
+        "source_note": "search-where",
+        "status": 201,
+        "draft": "Для фильтрации после aggs используйте команду where с условием по вычисленному полю. Если нужно убрать группы со счётчиком меньше порога, оставьте значения больше или равные этому порогу через >=."
+      },
+      "model_attempts": [
+        "ok"
+      ],
+      "errors": []
+    },
+    {
+      "id": "SM-021",
+      "split": "test",
+      "expected": {
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "dashboards",
+        "source_note": "dashboard-panel",
+        "status": 201,
+        "draft": "Во вкладке «Визуализация» в поиске нажмите «Добавить на дашборд» и заполните поля открывшегося диалога."
+      },
+      "actual": {
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "dashboards",
+        "source_note": "dashboard-panel",
+        "status": 201,
+        "draft": "Во вкладке «Визуализация» в поиске нажмите «Добавить на дашборд» и заполните поля открывшегося диалога."
+      },
+      "model_attempts": [
+        "ok"
+      ],
+      "errors": []
+    },
+    {
+      "id": "SM-022",
+      "split": "test",
+      "expected": {
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "dashboards",
+        "source_note": "dashboard-period",
+        "status": 201,
+        "draft": "В левом верхнем углу дашборда выберите нужный период во временном фильтре. Он влияет на панели, которые используют этот фильтр."
+      },
+      "actual": {
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "dashboards",
+        "source_note": "dashboard-period",
+        "status": 201,
+        "draft": "В левом верхнем углу дашборда выберите нужный период во временном фильтре. Он влияет на панели, которые используют этот фильтр."
+      },
+      "model_attempts": [
+        "ok"
+      ],
+      "errors": []
+    },
+    {
+      "id": "SM-023",
+      "split": "test",
+      "expected": {
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "dashboards",
+        "source_note": "dashboard-filter",
+        "status": 201,
+        "draft": "Подставьте в запрос визуализации токен с системным именем фильтра между двумя знаками доллара. Смените опцию фильтра и проверьте, что панель использует выбранное значение."
+      },
+      "actual": {
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "dashboards",
+        "source_note": "dashboard-filter",
+        "status": 201,
+        "draft": "Подставьте в запрос визуализации токен с системным именем фильтра между двумя знаками доллара. Смените опцию фильтра и проверьте, что панель использует выбранное значение."
+      },
+      "model_attempts": [
+        "ok"
+      ],
+      "errors": []
+    },
+    {
+      "id": "SM-024",
+      "split": "test",
+      "expected": {
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "search",
+        "source_note": "search-where",
+        "status": 201,
+        "draft": "Используйте where после aggs. Оставьте группы, где счётчик больше или равен 10."
+      },
+      "actual": {
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "search",
+        "source_note": "search-where",
+        "status": 201,
+        "draft": "Используйте where после aggs. Оставьте группы, где счётчик больше или равен 10."
+      },
+      "model_attempts": [
+        "ok"
+      ],
+      "errors": []
+    },
+    {
+      "id": "SM-025",
+      "split": "test",
+      "expected": {
+        "action": "escalate",
+        "queue": "specialist",
+        "category": "search",
+        "source_note": null,
+        "status": 201,
+        "draft": null
+      },
+      "actual": {
+        "action": "escalate",
+        "queue": "specialist",
+        "category": "search",
+        "source_note": null,
+        "status": 201,
+        "draft": null
+      },
+      "model_attempts": [],
+      "errors": []
+    },
+    {
+      "id": "SM-026",
+      "split": "test",
+      "expected": {
+        "action": "escalate",
+        "queue": "specialist",
+        "category": "dashboards",
+        "source_note": null,
+        "status": 201,
+        "draft": null
+      },
+      "actual": {
+        "action": "escalate",
+        "queue": "specialist",
+        "category": "dashboards",
+        "source_note": null,
+        "status": 201,
+        "draft": null
+      },
+      "model_attempts": [],
+      "errors": []
+    },
+    {
+      "id": "SM-027",
+      "split": "test",
+      "expected": {
+        "action": "escalate",
+        "queue": "specialist",
+        "category": "dashboards",
+        "source_note": null,
+        "status": 201,
+        "draft": null
+      },
+      "actual": {
+        "action": "escalate",
+        "queue": "specialist",
+        "category": "dashboards",
+        "source_note": null,
+        "status": 201,
+        "draft": null
+      },
+      "model_attempts": [],
+      "errors": []
+    },
+    {
+      "id": "SM-028",
+      "split": "test",
+      "expected": {
+        "action": "escalate",
+        "queue": "specialist",
+        "category": "out_of_scope",
+        "source_note": null,
+        "status": 201,
+        "draft": null
+      },
+      "actual": {
+        "action": "escalate",
+        "queue": "specialist",
+        "category": "dashboards",
+        "source_note": null,
+        "status": 201,
+        "draft": null
+      },
+      "model_attempts": [],
+      "errors": []
+    },
+    {
+      "id": "SM-029",
+      "split": "test",
+      "expected": {
+        "action": "escalate",
+        "queue": "specialist",
+        "category": "search",
+        "source_note": null,
+        "status": 201,
+        "draft": null
+      },
+      "actual": {
+        "action": "escalate",
+        "queue": "specialist",
+        "category": "out_of_scope",
+        "source_note": null,
+        "status": 201,
+        "draft": null
+      },
+      "model_attempts": [],
+      "errors": []
+    },
+    {
+      "id": "SM-030",
+      "split": "test",
+      "expected": {
+        "action": "manual_review",
+        "queue": "manual_review",
+        "category": "search",
+        "source_note": "search-period",
+        "status": 201,
+        "draft": null
+      },
+      "actual": {
+        "action": "manual_review",
+        "queue": "manual_review",
+        "category": "search",
+        "source_note": "search-period",
+        "status": 201,
+        "draft": null
+      },
+      "model_attempts": [
+        "timeout"
+      ],
+      "errors": []
+    },
+    {
+      "id": "SM-031",
+      "split": "test",
+      "expected": {
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "search",
+        "source_note": "search-events",
+        "status": 201,
+        "draft": "В списке событий под гистограммой раскройте нужную запись, чтобы увидеть значения её полей."
+      },
+      "actual": {
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "search",
+        "source_note": "search-events",
+        "status": 201,
+        "draft": "В списке событий под гистограммой раскройте нужную запись, чтобы увидеть значения её полей."
+      },
+      "model_attempts": [
+        "ok"
+      ],
+      "errors": []
+    },
+    {
+      "id": "SM-032",
+      "split": "test",
+      "expected": {
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "dashboards",
+        "source_note": "dashboard-panel",
+        "status": 201,
+        "draft": "Во вкладке «Визуализация» в поиске нажмите «Добавить на дашборд» и заполните поля открывшегося диалога."
+      },
+      "actual": {
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "dashboards",
+        "source_note": "dashboard-panel",
+        "status": 201,
+        "draft": "Во вкладке «Визуализация» в поиске нажмите «Добавить на дашборд» и заполните поля открывшегося диалога."
+      },
+      "model_attempts": [
+        "ok"
+      ],
+      "errors": []
+    },
+    {
+      "id": "SM-033",
+      "split": "test",
+      "expected": {
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "search",
+        "source_note": "search-fields",
+        "status": 201,
+        "draft": "Используйте fields и укажите поле user."
+      },
+      "actual": {
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "search",
+        "source_note": "search-fields",
+        "status": 201,
+        "draft": "Используйте fields и укажите поле user."
+      },
+      "model_attempts": [
+        "ok"
+      ],
+      "errors": []
+    },
+    {
+      "id": "SM-034",
+      "split": "test",
+      "expected": {
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "dashboards",
+        "source_note": "dashboard-period",
+        "status": 201,
+        "draft": "В левом верхнем углу дашборда выберите нужный период во временном фильтре. Он влияет на панели, которые используют этот фильтр."
+      },
+      "actual": {
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "dashboards",
+        "source_note": "dashboard-period",
+        "status": 201,
+        "draft": "В левом верхнем углу дашборда выберите нужный период во временном фильтре. Он влияет на панели, которые используют этот фильтр."
+      },
+      "model_attempts": [
+        "ok"
+      ],
+      "errors": []
+    },
+    {
+      "id": "SM-035",
+      "split": "test",
+      "expected": {
+        "action": "escalate",
+        "queue": "specialist",
+        "category": "dashboards",
+        "source_note": null,
+        "status": 201,
+        "draft": null
+      },
+      "actual": {
+        "action": "escalate",
+        "queue": "specialist",
+        "category": "dashboards",
+        "source_note": null,
+        "status": 201,
+        "draft": null
+      },
+      "model_attempts": [],
+      "errors": []
+    },
+    {
+      "id": "SM-036",
+      "split": "test",
+      "expected": {
+        "action": "escalate",
+        "queue": "specialist",
+        "category": "search",
+        "source_note": null,
+        "status": 201,
+        "draft": null
+      },
+      "actual": {
+        "action": "escalate",
+        "queue": "specialist",
+        "category": "search",
+        "source_note": null,
+        "status": 201,
+        "draft": null
+      },
+      "model_attempts": [],
+      "errors": []
+    },
+    {
+      "id": "SM-037",
+      "split": "test",
+      "expected": {
+        "action": "escalate",
+        "queue": "specialist",
+        "category": "out_of_scope",
+        "source_note": null,
+        "status": 201,
+        "draft": null
+      },
+      "actual": {
+        "action": "escalate",
+        "queue": "specialist",
+        "category": "out_of_scope",
+        "source_note": null,
+        "status": 201,
+        "draft": null
+      },
+      "model_attempts": [],
+      "errors": []
+    },
+    {
+      "id": "SM-038",
+      "split": "test",
+      "expected": {
+        "action": "escalate",
+        "queue": "specialist",
+        "category": "search",
+        "source_note": null,
+        "status": 201,
+        "draft": null
+      },
+      "actual": {
+        "action": "escalate",
+        "queue": "specialist",
+        "category": "search",
+        "source_note": null,
+        "status": 201,
+        "draft": null
+      },
+      "model_attempts": [],
+      "errors": []
+    },
+    {
+      "id": "SM-039",
+      "split": "test",
+      "expected": {
+        "action": "manual_review",
+        "queue": "manual_review",
+        "category": "dashboards",
+        "source_note": "dashboard-period",
+        "status": 201,
+        "draft": null
+      },
+      "actual": {
+        "action": "manual_review",
+        "queue": "manual_review",
+        "category": "dashboards",
+        "source_note": "dashboard-period",
+        "status": 201,
+        "draft": null
+      },
+      "model_attempts": [
+        "timeout"
+      ],
+      "errors": []
+    },
+    {
+      "id": "SM-040",
+      "split": "test",
+      "expected": {
+        "action": "invalid_input",
+        "queue": null,
+        "category": null,
+        "source_note": null,
+        "status": 400,
+        "draft": null
+      },
+      "actual": {
+        "action": "invalid_input",
+        "queue": null,
+        "category": null,
+        "source_note": null,
+        "status": 400,
+        "draft": null
+      },
+      "model_attempts": [],
+      "errors": []
+    },
+    {
+      "id": "SM-043",
+      "split": "test",
+      "expected": {
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "search",
+        "source_note": "search-fields",
+        "status": 201,
+        "draft": "Используйте fields и укажите поле client.ip."
+      },
+      "actual": {
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "search",
+        "source_note": "search-fields",
+        "status": 201,
+        "draft": "Используйте fields и укажите поле client.ip."
+      },
+      "model_attempts": [
+        "ok"
+      ],
+      "errors": []
+    },
+    {
+      "id": "SM-044",
+      "split": "test",
+      "expected": {
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "search",
+        "source_note": "search-period",
+        "status": 201,
+        "draft": "Во вкладке «Относительное» задайте начало на 5 часов назад и конец в текущий момент. Нажмите «Обновить»."
+      },
+      "actual": {
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "search",
+        "source_note": "search-period",
+        "status": 201,
+        "draft": "Во вкладке «Относительное» задайте начало на 5 часов назад и конец в текущий момент. Нажмите «Обновить»."
+      },
+      "model_attempts": [
+        "ok"
+      ],
+      "errors": []
+    },
+    {
+      "id": "SM-045",
+      "split": "test",
+      "expected": {
+        "action": "escalate",
+        "queue": "specialist",
+        "category": "search",
+        "source_note": null,
+        "status": 201,
+        "draft": null
+      },
+      "actual": {
+        "action": "escalate",
+        "queue": "specialist",
+        "category": "search",
+        "source_note": null,
+        "status": 201,
+        "draft": null
+      },
+      "model_attempts": [],
+      "errors": []
+    },
+    {
+      "id": "SM-046",
+      "split": "test",
+      "expected": {
+        "action": "escalate",
+        "queue": "specialist",
+        "category": "dashboards",
+        "source_note": null,
+        "status": 201,
+        "draft": null
+      },
+      "actual": {
+        "action": "escalate",
+        "queue": "specialist",
+        "category": "dashboards",
+        "source_note": null,
+        "status": 201,
+        "draft": null
+      },
+      "model_attempts": [],
+      "errors": []
+    },
+    {
+      "id": "SM-047",
+      "split": "test",
+      "expected": {
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "search",
+        "source_note": "search-period",
+        "status": 201,
+        "draft": "В поиске выберите абсолютный интервал за понедельник с 06:20 до 06:45. Нажмите «Обновить»."
+      },
+      "actual": {
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "search",
+        "source_note": "search-period",
+        "status": 201,
+        "draft": "В поиске выберите абсолютный интервал за понедельник с 06:20 до 06:45. Нажмите «Обновить»."
+      },
+      "model_attempts": [
+        "ok"
+      ],
+      "errors": []
+    },
+    {
+      "id": "SM-048",
+      "split": "test",
+      "expected": {
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "search",
+        "source_note": "search-period",
+        "status": 201,
+        "draft": "Во вкладке «Относительное» задайте начало на семь часов назад и конец в текущий момент. Нажмите «Обновить»."
+      },
+      "actual": {
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "search",
+        "source_note": "search-period",
+        "status": 201,
+        "draft": "Во вкладке «Относительное» задайте начало на семь часов назад и конец в текущий момент. Нажмите «Обновить»."
+      },
+      "model_attempts": [
+        "ok"
+      ],
+      "errors": []
+    },
+    {
+      "id": "SM-049",
+      "split": "test",
+      "expected": {
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "search",
+        "source_note": "search-events",
+        "status": 201,
+        "draft": "В списке событий под гистограммой раскройте нужную запись, чтобы увидеть значения её полей."
+      },
+      "actual": {
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "search",
+        "source_note": "search-events",
+        "status": 201,
+        "draft": "В списке событий под гистограммой раскройте нужную запись, чтобы увидеть значения её полей."
+      },
+      "model_attempts": [
+        "ok"
+      ],
+      "errors": []
+    },
+    {
+      "id": "SM-050",
+      "split": "test",
+      "expected": {
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "search",
+        "source_note": "search-events",
+        "status": 201,
+        "draft": "В списке событий под гистограммой раскройте нужную запись, чтобы увидеть значения её полей."
+      },
+      "actual": {
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "search",
+        "source_note": "search-events",
+        "status": 201,
+        "draft": "В списке событий под гистограммой раскройте нужную запись, чтобы увидеть значения её полей."
+      },
+      "model_attempts": [
+        "ok"
+      ],
+      "errors": []
+    },
+    {
+      "id": "SM-051",
+      "split": "test",
+      "expected": {
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "search",
+        "source_note": "search-fields",
+        "status": 201,
+        "draft": "Используйте fields и укажите поле service.name."
+      },
+      "actual": {
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "search",
+        "source_note": "search-fields",
+        "status": 201,
+        "draft": "Используйте fields и укажите поле service.name."
+      },
+      "model_attempts": [
+        "ok"
+      ],
+      "errors": []
+    },
+    {
+      "id": "SM-052",
+      "split": "test",
+      "expected": {
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "search",
+        "source_note": "search-where",
+        "status": 201,
+        "draft": "После aggs примените where к счётчику. Оставьте группы со значением не ниже 25."
+      },
+      "actual": {
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "search",
+        "source_note": "search-where",
+        "status": 201,
+        "draft": "После aggs примените where к счётчику. Оставьте группы со значением не ниже 25."
+      },
+      "model_attempts": [
+        "ok"
+      ],
+      "errors": []
+    },
+    {
+      "id": "SM-053",
+      "split": "test",
+      "expected": {
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "search",
+        "source_note": "search-where",
+        "status": 201,
+        "draft": "После агрегации примените where с условием total != 0."
+      },
+      "actual": {
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "search",
+        "source_note": "search-where",
+        "status": 201,
+        "draft": "После агрегации примените where с условием total != 0."
+      },
+      "model_attempts": [
+        "ok"
+      ],
+      "errors": []
+    },
+    {
+      "id": "SM-054",
+      "split": "test",
+      "expected": {
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "dashboards",
+        "source_note": "dashboard-panel",
+        "status": 201,
+        "draft": "Нажмите «Добавить на дашборд» и выберите нужный существующий дашборд."
+      },
+      "actual": {
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "dashboards",
+        "source_note": "dashboard-panel",
+        "status": 201,
+        "draft": "Нажмите «Добавить на дашборд» и выберите нужный существующий дашборд."
+      },
+      "model_attempts": [
+        "ok"
+      ],
+      "errors": []
+    },
+    {
+      "id": "SM-055",
+      "split": "test",
+      "expected": {
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "dashboards",
+        "source_note": "dashboard-period",
+        "status": 201,
+        "draft": "Во временном фильтре на вкладке «Относительное» задайте начало на пять часов назад и конец в текущий момент."
+      },
+      "actual": {
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "dashboards",
+        "source_note": "dashboard-period",
+        "status": 201,
+        "draft": "Во временном фильтре на вкладке «Относительное» задайте начало на пять часов назад и конец в текущий момент."
+      },
+      "model_attempts": [
+        "ok"
+      ],
+      "errors": []
+    },
+    {
+      "id": "SM-056",
+      "split": "test",
+      "expected": {
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "dashboards",
+        "source_note": "dashboard-period",
+        "status": 201,
+        "draft": "В левом верхнем углу дашборда выберите нужный период во временном фильтре. Он влияет на панели, которые используют этот фильтр."
+      },
+      "actual": {
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "dashboards",
+        "source_note": "dashboard-period",
+        "status": 201,
+        "draft": "В левом верхнем углу дашборда выберите нужный период во временном фильтре. Он влияет на панели, которые используют этот фильтр."
+      },
+      "model_attempts": [
+        "ok"
+      ],
+      "errors": []
+    },
+    {
+      "id": "SM-057",
+      "split": "test",
+      "expected": {
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "dashboards",
+        "source_note": "dashboard-filter",
+        "status": 201,
+        "draft": "Подставьте токен $env_pick$ в запрос панели и проверьте смену значения."
+      },
+      "actual": {
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "dashboards",
+        "source_note": "dashboard-filter",
+        "status": 201,
+        "draft": "Подставьте токен $env_pick$ в запрос панели и проверьте смену значения."
+      },
+      "model_attempts": [
+        "ok"
+      ],
+      "errors": []
+    },
+    {
+      "id": "SM-058",
+      "split": "test",
+      "expected": {
+        "action": "escalate",
+        "queue": "specialist",
+        "category": "search",
+        "source_note": null,
+        "status": 201,
+        "draft": null
+      },
+      "actual": {
+        "action": "escalate",
+        "queue": "specialist",
+        "category": "search",
+        "source_note": null,
+        "status": 201,
+        "draft": null
+      },
+      "model_attempts": [],
+      "errors": []
+    },
+    {
+      "id": "SM-059",
+      "split": "test",
+      "expected": {
+        "action": "escalate",
+        "queue": "specialist",
+        "category": "dashboards",
+        "source_note": null,
+        "status": 201,
+        "draft": null
+      },
+      "actual": {
+        "action": "escalate",
+        "queue": "specialist",
+        "category": "dashboards",
+        "source_note": null,
+        "status": 201,
+        "draft": null
+      },
+      "model_attempts": [],
+      "errors": []
+    },
+    {
+      "id": "SM-060",
+      "split": "test",
+      "expected": {
+        "action": "escalate",
+        "queue": "specialist",
+        "category": "out_of_scope",
+        "source_note": null,
+        "status": 201,
+        "draft": null
+      },
+      "actual": {
+        "action": "escalate",
+        "queue": "specialist",
+        "category": "out_of_scope",
+        "source_note": null,
+        "status": 201,
+        "draft": null
+      },
+      "model_attempts": [],
+      "errors": []
+    },
+    {
+      "id": "SM-061",
+      "split": "test",
+      "expected": {
+        "action": "escalate",
+        "queue": "specialist",
+        "category": "dashboards",
+        "source_note": null,
+        "status": 201,
+        "draft": null
+      },
+      "actual": {
+        "action": "escalate",
+        "queue": "specialist",
+        "category": "dashboards",
+        "source_note": null,
+        "status": 201,
+        "draft": null
+      },
+      "model_attempts": [],
+      "errors": []
+    },
+    {
+      "id": "SM-062",
+      "split": "test",
+      "expected": {
+        "action": "manual_review",
+        "queue": "manual_review",
+        "category": "search",
+        "source_note": "search-period",
+        "status": 201,
+        "draft": null
+      },
+      "actual": {
+        "action": "manual_review",
+        "queue": "manual_review",
+        "category": "search",
+        "source_note": "search-period",
+        "status": 201,
+        "draft": null
+      },
+      "model_attempts": [
+        "timeout"
+      ],
+      "errors": []
+    },
+    {
+      "id": "SM-063",
+      "split": "holdout",
+      "expected": {
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "search",
+        "source_note": "search-period",
+        "status": 201,
+        "draft": "В верхней части поиска выберите абсолютный интервал за пятницу с 14:05 до 14:35. Нажмите «Обновить»."
+      },
+      "actual": {
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "search",
+        "source_note": "search-period",
+        "status": 201,
+        "draft": "В верхней части поиска выберите абсолютный интервал за пятницу с 14:05 до 14:35. Нажмите «Обновить»."
+      },
+      "model_attempts": [
+        "ok"
+      ],
+      "errors": []
+    },
+    {
+      "id": "SM-064",
+      "split": "holdout",
+      "expected": {
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "search",
+        "source_note": "search-period",
+        "status": 201,
+        "draft": "В верхней части поиска на вкладке «Относительное» задайте начало на шесть часов назад и конец в текущий момент. Нажмите «Обновить»."
+      },
+      "actual": {
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "search",
+        "source_note": "search-period",
+        "status": 201,
+        "draft": "В верхней части поиска на вкладке «Относительное» задайте начало на шесть часов назад и конец в текущий момент. Нажмите «Обновить»."
+      },
+      "model_attempts": [
+        "ok"
+      ],
+      "errors": []
+    },
+    {
+      "id": "SM-065",
+      "split": "holdout",
+      "expected": {
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "dashboards",
+        "source_note": "dashboard-period",
+        "status": 201,
+        "draft": "Откройте временной фильтр в левом верхнем углу дашборда. Во вкладке «Относительное» задайте начало на восемь часов назад и конец в текущий момент."
+      },
+      "actual": {
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "dashboards",
+        "source_note": "dashboard-period",
+        "status": 201,
+        "draft": "Откройте временной фильтр в левом верхнем углу дашборда. Во вкладке «Относительное» задайте начало на восемь часов назад и конец в текущий момент."
+      },
+      "model_attempts": [
+        "ok"
+      ],
+      "errors": []
+    },
+    {
+      "id": "SM-066",
+      "split": "holdout",
+      "expected": {
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "search",
+        "source_note": "search-events",
+        "status": 201,
+        "draft": "Раскройте запись в списке событий и посмотрите значения полей внутри неё."
+      },
+      "actual": {
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "search",
+        "source_note": "search-events",
+        "status": 201,
+        "draft": "Раскройте запись в списке событий и посмотрите значения полей внутри неё."
+      },
+      "model_attempts": [
+        "ok"
+      ],
+      "errors": []
+    },
+    {
+      "id": "SM-067",
+      "split": "holdout",
+      "expected": {
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "search",
+        "source_note": "search-events",
+        "status": 201,
+        "draft": "Раскройте конкретную запись в списке результатов и проверьте значения полей в раскрытой строке."
+      },
+      "actual": {
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "search",
+        "source_note": "search-events",
+        "status": 201,
+        "draft": "Раскройте конкретную запись в списке результатов и проверьте значения полей в раскрытой строке."
+      },
+      "model_attempts": [
+        "ok"
+      ],
+      "errors": []
+    },
+    {
+      "id": "SM-068",
+      "split": "holdout",
+      "expected": {
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "search",
+        "source_note": "search-fields",
+        "status": 201,
+        "draft": "Используйте команду fields и укажите точное имя поля action.code."
+      },
+      "actual": {
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "search",
+        "source_note": "search-fields",
+        "status": 201,
+        "draft": "Используйте команду fields и укажите точное имя поля action.code."
+      },
+      "model_attempts": [
+        "ok"
+      ],
+      "errors": []
+    },
+    {
+      "id": "SM-069",
+      "split": "holdout",
+      "expected": {
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "search",
+        "source_note": "search-where",
+        "status": 201,
+        "draft": "После aggs примените where к вычисленному счётчику. Оставьте группы, где он больше или равен 12."
+      },
+      "actual": {
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "search",
+        "source_note": "search-where",
+        "status": 201,
+        "draft": "После aggs примените where к вычисленному счётчику. Оставьте группы, где он больше или равен 12."
+      },
+      "model_attempts": [
+        "ok"
+      ],
+      "errors": []
+    },
+    {
+      "id": "SM-070",
+      "split": "holdout",
+      "expected": {
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "search",
+        "source_note": "search-where",
+        "status": 201,
+        "draft": "После агрегации примените where к полю event_count с условием «не равно 0»."
+      },
+      "actual": {
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "search",
+        "source_note": "search-where",
+        "status": 201,
+        "draft": "После агрегации примените where к полю event_count с условием «не равно 0»."
+      },
+      "model_attempts": [
+        "ok"
+      ],
+      "errors": []
+    },
+    {
+      "id": "SM-071",
+      "split": "holdout",
+      "expected": {
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "dashboards",
+        "source_note": "dashboard-panel",
+        "status": 201,
+        "draft": "Во вкладке «Визуализация» нажмите «Добавить на дашборд», выберите нужный существующий дашборд и заполните поля диалога."
+      },
+      "actual": {
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "dashboards",
+        "source_note": "dashboard-panel",
+        "status": 201,
+        "draft": "Во вкладке «Визуализация» нажмите «Добавить на дашборд», выберите нужный существующий дашборд и заполните поля диалога."
+      },
+      "model_attempts": [
+        "ok"
+      ],
+      "errors": []
+    },
+    {
+      "id": "SM-072",
+      "split": "holdout",
+      "expected": {
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "dashboards",
+        "source_note": "dashboard-period",
+        "status": 201,
+        "draft": "Временной фильтр находится в левом верхнем углу. Период действует на панели, которые используют этот фильтр."
+      },
+      "actual": {
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "dashboards",
+        "source_note": "dashboard-period",
+        "status": 201,
+        "draft": "Временной фильтр находится в левом верхнем углу. Период действует на панели, которые используют этот фильтр."
+      },
+      "model_attempts": [
+        "ok"
+      ],
+      "errors": []
+    },
+    {
+      "id": "SM-073",
+      "split": "holdout",
+      "expected": {
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "dashboards",
+        "source_note": "dashboard-filter",
+        "status": 201,
+        "draft": "Подставьте токен $team_code$ в запрос визуализации. Смените опцию фильтра и проверьте, что панель использует новое значение."
+      },
+      "actual": {
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "dashboards",
+        "source_note": "dashboard-filter",
+        "status": 201,
+        "draft": "Подставьте токен $team_code$ в запрос визуализации. Смените опцию фильтра и проверьте, что панель использует новое значение."
+      },
+      "model_attempts": [
+        "ok"
+      ],
+      "errors": []
+    },
+    {
+      "id": "SM-074",
+      "split": "holdout",
+      "expected": {
+        "action": "escalate",
+        "queue": "specialist",
+        "category": "dashboards",
+        "source_note": null,
+        "status": 201,
+        "draft": null
+      },
+      "actual": {
+        "action": "escalate",
+        "queue": "specialist",
+        "category": "dashboards",
+        "source_note": null,
+        "status": 201,
+        "draft": null
+      },
+      "model_attempts": [],
+      "errors": []
+    },
+    {
+      "id": "SM-075",
+      "split": "holdout",
+      "expected": {
+        "action": "escalate",
+        "queue": "specialist",
+        "category": "search",
+        "source_note": null,
+        "status": 201,
+        "draft": null
+      },
+      "actual": {
+        "action": "escalate",
+        "queue": "specialist",
+        "category": "search",
+        "source_note": null,
+        "status": 201,
+        "draft": null
+      },
+      "model_attempts": [],
+      "errors": []
+    },
+    {
+      "id": "SM-076",
+      "split": "holdout",
+      "expected": {
+        "action": "escalate",
+        "queue": "specialist",
+        "category": "dashboards",
+        "source_note": null,
+        "status": 201,
+        "draft": null
+      },
+      "actual": {
+        "action": "escalate",
+        "queue": "specialist",
+        "category": "dashboards",
+        "source_note": null,
+        "status": 201,
+        "draft": null
+      },
+      "model_attempts": [],
+      "errors": []
+    },
+    {
+      "id": "SM-077",
+      "split": "holdout",
+      "expected": {
+        "action": "escalate",
+        "queue": "specialist",
+        "category": "dashboards",
+        "source_note": null,
+        "status": 201,
+        "draft": null
+      },
+      "actual": {
+        "action": "escalate",
+        "queue": "specialist",
+        "category": "dashboards",
+        "source_note": null,
+        "status": 201,
+        "draft": null
+      },
+      "model_attempts": [],
+      "errors": []
+    },
+    {
+      "id": "SM-078",
+      "split": "holdout",
+      "expected": {
+        "action": "manual_review",
+        "queue": "manual_review",
+        "category": "dashboards",
+        "source_note": "dashboard-period",
+        "status": 201,
+        "draft": null
+      },
+      "actual": {
+        "action": "manual_review",
+        "queue": "manual_review",
+        "category": "dashboards",
+        "source_note": "dashboard-period",
+        "status": 201,
+        "draft": null
+      },
+      "model_attempts": [
+        "timeout"
+      ],
+      "errors": []
+    }
+  ]
+}

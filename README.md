@@ -56,6 +56,10 @@
 
 [Отчёт по стоимости](docs/ml-cost.md) · [Изменения AI-части](docs/ml-changes.md)
 
+## Лабораторная № 5
+
+[Отчёт по качеству](docs/quality/final-quality-report.md) · [Исходный замер](docs/experiments/lab5-baseline-v2.md) · [Сравнение с пилотом](docs/experiments/lab5-operation-pilot-holdout-2.md)
+
 ## Локальный запуск
 
 Из корня репозитория запустите приложение и Qwen через Docker Compose.
