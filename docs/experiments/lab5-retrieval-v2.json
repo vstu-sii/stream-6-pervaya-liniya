@@ -1,5 +1,6 @@
 {
   "app_commit": "f866bec3a2b2cd9e1057c563bdfe58ecaf8166b2",
+  "app_commit_scope": "working_tree_base",
   "started_utc": "2026-12-10T13:21:56.687016+00:00",
   "model": "qwen2.5-1.5b-q4-k-m",
   "settings": {
