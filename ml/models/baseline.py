@@ -12,7 +12,7 @@ from urllib.parse import urlsplit
 from urllib.request import ProxyHandler, Request, build_opener
 
 from ml.models.draft_cache import ApprovedDraftCache
-from ml.models.draft_details import draft_details
+from ml.models.draft_details import DraftDetails, draft_details
 from ml.prompts_v2.variants import REQUIRED_DETAILS_PROMPT, SML_DRAFT_PROMPT, SYSTEM_PROMPT
 
 
@@ -58,8 +58,9 @@ class BaselineGenerator:
         self.approved_cache = ApprovedDraftCache() if cache_approved_drafts else None
         self.opener = build_opener(ProxyHandler({}))
 
-    def draft(self, analysis_id, ticket_text, source_id, excerpt):
-        details = draft_details(ticket_text, source_id, excerpt)
+    def draft(self, analysis_id, ticket_text, source_id, excerpt, *, approved_draft=None):
+        details = (DraftDetails(approved_draft) if approved_draft is not None else
+                   draft_details(ticket_text, source_id, excerpt, prefer_documented=self.approved_text_only))
         instructions = self.system_prompt
         if source_id in SML_SOURCES:
             instructions = f"{instructions}\n{SML_DRAFT_PROMPT}"
@@ -95,7 +96,7 @@ class BaselineGenerator:
             draft = self._attempt(request, messages, analysis_id, source_id, details, attempt=2, timeout=remaining)
         if cache is not None:
             cache.remember(key)
-        return draft
+        return details.excerpt.strip() if approved_draft is not None else draft
 
     def _attempt(self, request, messages, analysis_id, source_id, details, *, attempt, timeout):
         reserved_until = self.token_budget.reserve() if self.token_budget else None

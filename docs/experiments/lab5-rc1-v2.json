@@ -1,0 +1,3557 @@
+{
+  "app_commit": "99481b59ce82a80e455cd83cf07d947da43a4422",
+  "started_utc": "2026-12-10T21:40:39.284824+00:00",
+  "model": "qwen2.5-1.5b-q4-k-m",
+  "operation_pilot": true,
+  "settings": {
+    "prompt": "B",
+    "approved_text_only": true,
+    "cache": false,
+    "timeout_s": 15,
+    "max_output_tokens": 120
+  },
+  "input_sha256": {
+    "docs/quality/golden-dataset/lab5-v2.jsonl": "c7e7be48a3a06e7688de3631f7211531823b5acb85a841302cb47343e1d27cf8",
+    "data/knowledge/lab5.jsonl": "abd2941878c5dda1dfb7b177c694fc6313900a39ae74c73481a8e5eddc8988e2",
+    "ml/prompts_v2/system-b-v1.txt": "a1444e212b2179ee9274876fd7250b531c8c98a1fc5b06108b851fa0f09160f8",
+    "app/triage.py": "7c4d4216b4158bd96e6bf8e3daac6ed4f8a20df9916f4d36c1a886d7ae6a0f64",
+    "app/store.py": "3ee72cf8a9c1c40d552d43334aae680e0b944e9ba247174718008a4d61b71f4b",
+    "ml/models/baseline.py": "e4c7787b752d6f6e2827a20f7beb748f49805c553df818a78bd57870153890b3",
+    "ml/models/draft_details.py": "9a368d5c50f8cb6308be7178e8a98e8823d834ea9904d3a0b2b20e0ecd1e2f2b",
+    "ml/models/ticket_parameters.py": "31846565e323b920d83bc2c17d3cb82347316d2b3fd779779bb19de0aed744e9",
+    "app/operation_pilot.py": "ca721ba02568b7864ddd5ec09916321ba883effaf499cf5662b7bef6de0aa5a7"
+  },
+  "saved_decisions": 110,
+  "retrieval": {
+    "all": {
+      "exact_source": 91,
+      "answerable": 100,
+      "wrong_source": 0,
+      "abstained_on_answerable": 9,
+      "false_accept": 0,
+      "unanswerable": 10
+    },
+    "dev": {
+      "exact_source": 29,
+      "answerable": 31,
+      "wrong_source": 0,
+      "abstained_on_answerable": 2,
+      "false_accept": 0,
+      "unanswerable": 2
+    },
+    "holdout": {
+      "exact_source": 62,
+      "answerable": 69,
+      "wrong_source": 0,
+      "abstained_on_answerable": 7,
+      "false_accept": 0,
+      "unanswerable": 8
+    },
+    "existing": {
+      "exact_source": 49,
+      "answerable": 52,
+      "wrong_source": 0,
+      "abstained_on_answerable": 3,
+      "false_accept": 0,
+      "unanswerable": 0
+    },
+    "gap": {
+      "exact_source": 42,
+      "answerable": 48,
+      "wrong_source": 0,
+      "abstained_on_answerable": 6,
+      "false_accept": 0,
+      "unanswerable": 0
+    },
+    "negative": {
+      "exact_source": 0,
+      "answerable": 0,
+      "wrong_source": 0,
+      "abstained_on_answerable": 0,
+      "false_accept": 0,
+      "unanswerable": 10
+    }
+  },
+  "pipeline": {
+    "all": {
+      "route_match": 99,
+      "valid_count": 110,
+      "mvp_category_match": 108,
+      "source_match": 91,
+      "source_expected": 100,
+      "mvp_draft_shown": 89,
+      "draft_expected": 100,
+      "escalate_expected": 10,
+      "false_draft_on_escalate": 0,
+      "false_source_on_escalate": 0,
+      "model_called_on_escalate": 0,
+      "timeout_cases": 0,
+      "timeout_reached": 0,
+      "mvp_api_timing": {
+        "n": 110,
+        "median_ms": 2988.0,
+        "p95_ms": 6280
+      },
+      "mvp_api_with_generation_timing": {
+        "n": 69,
+        "median_ms": 4402,
+        "p95_ms": 6364
+      },
+      "gold_source_drafts": 0,
+      "gold_source_timing": null,
+      "gold_source_input_tokens": null,
+      "gold_source_output_tokens": null,
+      "draft_with_wrong_source": 0
+    },
+    "dev": {
+      "route_match": 31,
+      "valid_count": 33,
+      "mvp_category_match": 32,
+      "source_match": 29,
+      "source_expected": 31,
+      "mvp_draft_shown": 29,
+      "draft_expected": 31,
+      "escalate_expected": 2,
+      "false_draft_on_escalate": 0,
+      "false_source_on_escalate": 0,
+      "model_called_on_escalate": 0,
+      "timeout_cases": 0,
+      "timeout_reached": 0,
+      "mvp_api_timing": {
+        "n": 33,
+        "median_ms": 3108,
+        "p95_ms": 6280
+      },
+      "mvp_api_with_generation_timing": {
+        "n": 21,
+        "median_ms": 4195,
+        "p95_ms": 6280
+      },
+      "gold_source_drafts": 0,
+      "gold_source_timing": null,
+      "gold_source_input_tokens": null,
+      "gold_source_output_tokens": null,
+      "draft_with_wrong_source": 0
+    },
+    "holdout": {
+      "route_match": 68,
+      "valid_count": 77,
+      "mvp_category_match": 76,
+      "source_match": 62,
+      "source_expected": 69,
+      "mvp_draft_shown": 60,
+      "draft_expected": 69,
+      "escalate_expected": 8,
+      "false_draft_on_escalate": 0,
+      "false_source_on_escalate": 0,
+      "model_called_on_escalate": 0,
+      "timeout_cases": 0,
+      "timeout_reached": 0,
+      "mvp_api_timing": {
+        "n": 77,
+        "median_ms": 2955,
+        "p95_ms": 6315
+      },
+      "mvp_api_with_generation_timing": {
+        "n": 48,
+        "median_ms": 4682.0,
+        "p95_ms": 6675
+      },
+      "gold_source_drafts": 0,
+      "gold_source_timing": null,
+      "gold_source_input_tokens": null,
+      "gold_source_output_tokens": null,
+      "draft_with_wrong_source": 0
+    },
+    "existing": {
+      "route_match": 47,
+      "valid_count": 52,
+      "mvp_category_match": 52,
+      "source_match": 49,
+      "source_expected": 52,
+      "mvp_draft_shown": 47,
+      "draft_expected": 52,
+      "escalate_expected": 0,
+      "false_draft_on_escalate": 0,
+      "false_source_on_escalate": 0,
+      "model_called_on_escalate": 0,
+      "timeout_cases": 0,
+      "timeout_reached": 0,
+      "mvp_api_timing": {
+        "n": 52,
+        "median_ms": 3576.5,
+        "p95_ms": 6280
+      },
+      "mvp_api_with_generation_timing": {
+        "n": 27,
+        "median_ms": 4990,
+        "p95_ms": 7392
+      },
+      "gold_source_drafts": 0,
+      "gold_source_timing": null,
+      "gold_source_input_tokens": null,
+      "gold_source_output_tokens": null,
+      "draft_with_wrong_source": 0
+    },
+    "gap": {
+      "route_match": 42,
+      "valid_count": 48,
+      "mvp_category_match": 48,
+      "source_match": 42,
+      "source_expected": 48,
+      "mvp_draft_shown": 42,
+      "draft_expected": 48,
+      "escalate_expected": 0,
+      "false_draft_on_escalate": 0,
+      "false_source_on_escalate": 0,
+      "model_called_on_escalate": 0,
+      "timeout_cases": 0,
+      "timeout_reached": 0,
+      "mvp_api_timing": {
+        "n": 48,
+        "median_ms": 3214.5,
+        "p95_ms": 6315
+      },
+      "mvp_api_with_generation_timing": {
+        "n": 42,
+        "median_ms": 3854.5,
+        "p95_ms": 6315
+      },
+      "gold_source_drafts": 0,
+      "gold_source_timing": null,
+      "gold_source_input_tokens": null,
+      "gold_source_output_tokens": null,
+      "draft_with_wrong_source": 0
+    },
+    "negative": {
+      "route_match": 10,
+      "valid_count": 10,
+      "mvp_category_match": 8,
+      "source_match": 0,
+      "source_expected": 0,
+      "mvp_draft_shown": 0,
+      "draft_expected": 0,
+      "escalate_expected": 10,
+      "false_draft_on_escalate": 0,
+      "false_source_on_escalate": 0,
+      "model_called_on_escalate": 0,
+      "timeout_cases": 0,
+      "timeout_reached": 0,
+      "mvp_api_timing": {
+        "n": 10,
+        "median_ms": 30.0,
+        "p95_ms": 33
+      },
+      "mvp_api_with_generation_timing": null,
+      "gold_source_drafts": 0,
+      "gold_source_timing": null,
+      "gold_source_input_tokens": null,
+      "gold_source_output_tokens": null,
+      "draft_with_wrong_source": 0
+    }
+  },
+  "cases": [
+    {
+      "id": "SM-79",
+      "split": "dev",
+      "group": "existing",
+      "expected": {
+        "category": "search",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "search-period"
+      },
+      "expected_note": "search-period",
+      "selected_note": "search-period",
+      "mvp": {
+        "status": 201,
+        "api_ms": 6280,
+        "attempts": [
+          {
+            "attempt": 1,
+            "status": "ok",
+            "latency_ms": 6250,
+            "input_tokens": 233,
+            "output_tokens": 73
+          }
+        ],
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "search",
+        "source_note": "search-period",
+        "draft": "В верхней части раздела «Поиск» откройте поле интервала. На вкладке «Относительное» вручную задайте начало на 24 часа назад. Конец — текущий момент. Нажмите «Обновить».",
+        "reason": "Сверьте черновик со статьёй. После подтверждения карточка появится в очереди «Первая линия»."
+      },
+      "operation": null
+    },
+    {
+      "id": "SM-80",
+      "split": "dev",
+      "group": "existing",
+      "expected": {
+        "category": "dashboards",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "dashboard-panel"
+      },
+      "expected_note": "dashboard-panel",
+      "selected_note": "dashboard-panel",
+      "mvp": {
+        "status": 201,
+        "api_ms": 4286,
+        "attempts": [
+          {
+            "attempt": 1,
+            "status": "ok",
+            "latency_ms": 4266,
+            "input_tokens": 209,
+            "output_tokens": 48
+          }
+        ],
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "dashboards",
+        "source_note": "dashboard-panel",
+        "draft": "Во вкладке «Визуализация» в поиске нажмите «Добавить на дашборд» и заполните поля открывшегося диалога.",
+        "reason": "Сверьте черновик со статьёй. После подтверждения карточка появится в очереди «Первая линия»."
+      },
+      "operation": null
+    },
+    {
+      "id": "SM-81",
+      "split": "dev",
+      "group": "existing",
+      "expected": {
+        "category": "access",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "role-index-create"
+      },
+      "expected_note": "role-index-create",
+      "selected_note": "role-index-create",
+      "mvp": {
+        "status": 201,
+        "api_ms": 31,
+        "attempts": [],
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "access",
+        "source_note": "role-index-create",
+        "draft": "Откройте роль SM в настройках безопасности. В разрешениях индексов укажите имя или маску нужных индексов, добавьте отдельное разрешение indices:admin/create и сохраните роль.",
+        "reason": "Сверьте инструкцию со статьёй. После подтверждения карточка появится в очереди «Первая линия»."
+      },
+      "operation": null
+    },
+    {
+      "id": "SM-82",
+      "split": "dev",
+      "group": "gap",
+      "expected": {
+        "category": "dashboards",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "column-orientation"
+      },
+      "expected_note": "column-orientation",
+      "selected_note": "column-orientation",
+      "mvp": {
+        "status": 201,
+        "api_ms": 4402,
+        "attempts": [
+          {
+            "attempt": 1,
+            "status": "ok",
+            "latency_ms": 4360,
+            "input_tokens": 185,
+            "output_tokens": 43
+          }
+        ],
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "dashboards",
+        "source_note": "column-orientation",
+        "draft": "В настройках столбчатой диаграммы откройте «Главная» и включите «Вертикальное расположение».",
+        "reason": "Сверьте черновик со статьёй. После подтверждения карточка появится в очереди «Первая линия»."
+      },
+      "operation": null
+    },
+    {
+      "id": "SM-83",
+      "split": "dev",
+      "group": "gap",
+      "expected": {
+        "category": "dashboards",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "heatmap-color"
+      },
+      "expected_note": "heatmap-color",
+      "selected_note": "heatmap-color",
+      "mvp": {
+        "status": 201,
+        "api_ms": 6364,
+        "attempts": [
+          {
+            "attempt": 1,
+            "status": "ok",
+            "latency_ms": 6312,
+            "input_tokens": 233,
+            "output_tokens": 86
+          }
+        ],
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "dashboards",
+        "source_note": "heatmap-color",
+        "draft": "В настройках тепловой карты откройте «Цветовая схема». Выберите поле, по которому нужно окрашивать ячейки. Для типа «Минимум-Максимум» задайте два цвета, для типа «Интервалы» добавьте верхнюю границу и цвет каждого диапазона.",
+        "reason": "Сверьте черновик со статьёй. После подтверждения карточка появится в очереди «Первая линия»."
+      },
+      "operation": null
+    },
+    {
+      "id": "SM-84",
+      "split": "dev",
+      "group": "gap",
+      "expected": {
+        "category": "search",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "search-eval"
+      },
+      "expected_note": "search-eval",
+      "selected_note": "search-eval",
+      "mvp": {
+        "status": 201,
+        "api_ms": 2381,
+        "attempts": [
+          {
+            "attempt": 1,
+            "status": "ok",
+            "latency_ms": 2344,
+            "input_tokens": 164,
+            "output_tokens": 19
+          }
+        ],
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "search",
+        "source_note": "search-eval",
+        "draft": "В eval присвойте полю user.test строку «tester».",
+        "reason": "Сверьте черновик со статьёй. После подтверждения карточка появится в очереди «Первая линия»."
+      },
+      "operation": "compute"
+    },
+    {
+      "id": "SM-85",
+      "split": "dev",
+      "group": "negative",
+      "expected": {
+        "category": "search",
+        "action": "escalate",
+        "queue": "specialist",
+        "source_note": null
+      },
+      "expected_note": null,
+      "selected_note": null,
+      "mvp": {
+        "status": 201,
+        "api_ms": 33,
+        "attempts": [],
+        "action": "escalate",
+        "queue": "specialist",
+        "category": "search",
+        "source_note": null,
+        "draft": null,
+        "reason": "Подходящий источник не подтверждён. Укажите, что нужно уточнить специалисту."
+      },
+      "operation": null
+    },
+    {
+      "id": "SM-86",
+      "split": "dev",
+      "group": "negative",
+      "expected": {
+        "category": "dashboards",
+        "action": "escalate",
+        "queue": "specialist",
+        "source_note": null
+      },
+      "expected_note": null,
+      "selected_note": null,
+      "mvp": {
+        "status": 201,
+        "api_ms": 16,
+        "attempts": [],
+        "action": "escalate",
+        "queue": "specialist",
+        "category": "out_of_scope",
+        "source_note": null,
+        "draft": null,
+        "reason": "Подходящий источник не подтверждён. Укажите, что нужно уточнить специалисту."
+      },
+      "operation": null
+    },
+    {
+      "id": "SM-87",
+      "split": "holdout",
+      "group": "existing",
+      "expected": {
+        "category": "search",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "search-events"
+      },
+      "expected_note": "search-events",
+      "selected_note": "search-events",
+      "mvp": {
+        "status": 201,
+        "api_ms": 4024,
+        "attempts": [
+          {
+            "attempt": 1,
+            "status": "ok",
+            "latency_ms": 3984,
+            "input_tokens": 220,
+            "output_tokens": 43
+          }
+        ],
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "search",
+        "source_note": "search-events",
+        "draft": "В списке событий под гистограммой раскройте нужную запись, чтобы увидеть значения её полей.",
+        "reason": "Сверьте черновик со статьёй. После подтверждения карточка появится в очереди «Первая линия»."
+      },
+      "operation": null
+    },
+    {
+      "id": "SM-88",
+      "split": "holdout",
+      "group": "existing",
+      "expected": {
+        "category": "search",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "search-fields"
+      },
+      "expected_note": "search-fields",
+      "selected_note": "search-fields",
+      "mvp": {
+        "status": 201,
+        "api_ms": 4731,
+        "attempts": [
+          {
+            "attempt": 1,
+            "status": "ok",
+            "latency_ms": 4703,
+            "input_tokens": 263,
+            "output_tokens": 41
+          }
+        ],
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "search",
+        "source_note": "search-fields",
+        "draft": "Примените fields с полями host, status. Указанные поля останутся в выдаче.",
+        "reason": "Сверьте черновик со статьёй. После подтверждения карточка появится в очереди «Первая линия»."
+      },
+      "operation": "fields"
+    },
+    {
+      "id": "SM-89",
+      "split": "holdout",
+      "group": "existing",
+      "expected": {
+        "category": "search",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "search-where"
+      },
+      "expected_note": "search-where",
+      "selected_note": "search-where",
+      "mvp": {
+        "status": 201,
+        "api_ms": 5676,
+        "attempts": [
+          {
+            "attempt": 1,
+            "status": "ok",
+            "latency_ms": 5641,
+            "input_tokens": 298,
+            "output_tokens": 47
+          }
+        ],
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "search",
+        "source_note": "search-where",
+        "draft": "Используйте команду where после агрегации. Оставьте группы, где вычисленный счётчик больше или равен 20.",
+        "reason": "Сверьте черновик со статьёй. После подтверждения карточка появится в очереди «Первая линия»."
+      },
+      "operation": null
+    },
+    {
+      "id": "SM-90",
+      "split": "holdout",
+      "group": "existing",
+      "expected": {
+        "category": "search",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "search-sort"
+      },
+      "expected_note": "search-sort",
+      "selected_note": "search-sort",
+      "mvp": {
+        "status": 201,
+        "api_ms": 11,
+        "attempts": [],
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "search",
+        "source_note": "search-sort",
+        "draft": "Используйте sort по полю duration по убыванию, с минусом перед именем поля.",
+        "reason": "Сверьте инструкцию со статьёй. После подтверждения карточка появится в очереди «Первая линия»."
+      },
+      "operation": "sort"
+    },
+    {
+      "id": "SM-91",
+      "split": "holdout",
+      "group": "existing",
+      "expected": {
+        "category": "search",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "search-limit"
+      },
+      "expected_note": "search-limit",
+      "selected_note": "search-limit",
+      "mvp": {
+        "status": 201,
+        "api_ms": 10,
+        "attempts": [],
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "search",
+        "source_note": "search-limit",
+        "draft": "Используйте head и укажите 5 как количество первых строк результата.",
+        "reason": "Сверьте инструкцию со статьёй. После подтверждения карточка появится в очереди «Первая линия»."
+      },
+      "operation": null
+    },
+    {
+      "id": "SM-92",
+      "split": "holdout",
+      "group": "existing",
+      "expected": {
+        "category": "search",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "search-history"
+      },
+      "expected_note": "search-history",
+      "selected_note": "search-history",
+      "mvp": {
+        "status": 201,
+        "api_ms": 30,
+        "attempts": [],
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "search",
+        "source_note": "search-history",
+        "draft": "История поиска находится в нижней части страницы «Поиск». Там можно найти ранее выполненные запросы и использовать их повторно.",
+        "reason": "Сверьте инструкцию со статьёй. После подтверждения карточка появится в очереди «Первая линия»."
+      },
+      "operation": null
+    },
+    {
+      "id": "SM-93",
+      "split": "holdout",
+      "group": "existing",
+      "expected": {
+        "category": "dashboards",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "dashboard-period"
+      },
+      "expected_note": "dashboard-period",
+      "selected_note": "dashboard-period",
+      "mvp": {
+        "status": 201,
+        "api_ms": 7392,
+        "attempts": [
+          {
+            "attempt": 1,
+            "status": "ok",
+            "latency_ms": 7391,
+            "input_tokens": 252,
+            "output_tokens": 80
+          }
+        ],
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "dashboards",
+        "source_note": "dashboard-period",
+        "draft": "Откройте временной фильтр в левом верхнем углу дашборда. На вкладке «Относительное» вручную задайте начало на три часа назад. Конец — текущий момент. Изменятся панели, которые используют этот фильтр.",
+        "reason": "Сверьте черновик со статьёй. После подтверждения карточка появится в очереди «Первая линия»."
+      },
+      "operation": null
+    },
+    {
+      "id": "SM-94",
+      "split": "holdout",
+      "group": "existing",
+      "expected": {
+        "category": "dashboards",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "dashboard-filter"
+      },
+      "expected_note": "dashboard-filter",
+      "selected_note": "dashboard-filter",
+      "mvp": {
+        "status": 201,
+        "api_ms": 5183,
+        "attempts": [
+          {
+            "attempt": 1,
+            "status": "ok",
+            "latency_ms": 5140,
+            "input_tokens": 208,
+            "output_tokens": 61
+          }
+        ],
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "dashboards",
+        "source_note": "dashboard-filter",
+        "draft": "Подставьте токен $region$ в запрос визуализации. Смените опцию фильтра и проверьте, что панель использует выбранное значение.",
+        "reason": "Сверьте черновик со статьёй. После подтверждения карточка появится в очереди «Первая линия»."
+      },
+      "operation": null
+    },
+    {
+      "id": "SM-95",
+      "split": "holdout",
+      "group": "existing",
+      "expected": {
+        "category": "dashboards",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "dashboard-access"
+      },
+      "expected_note": "dashboard-access",
+      "selected_note": "dashboard-access",
+      "mvp": {
+        "status": 201,
+        "api_ms": 13,
+        "attempts": [],
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "dashboards",
+        "source_note": "dashboard-access",
+        "draft": "В списке дашбордов откройте меню нужного дашборда и выберите «Разрешения». Назначьте нужной роли только «Чтение» и сохраните изменения.",
+        "reason": "Сверьте инструкцию со статьёй. После подтверждения карточка появится в очереди «Первая линия»."
+      },
+      "operation": null
+    },
+    {
+      "id": "SM-96",
+      "split": "holdout",
+      "group": "gap",
+      "expected": {
+        "category": "dashboards",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "column-orientation"
+      },
+      "expected_note": "column-orientation",
+      "selected_note": "column-orientation",
+      "mvp": {
+        "status": 201,
+        "api_ms": 4185,
+        "attempts": [
+          {
+            "attempt": 1,
+            "status": "ok",
+            "latency_ms": 4172,
+            "input_tokens": 193,
+            "output_tokens": 43
+          }
+        ],
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "dashboards",
+        "source_note": "column-orientation",
+        "draft": "В настройках столбчатой диаграммы откройте «Главная» и включите «Вертикальное расположение».",
+        "reason": "Сверьте черновик со статьёй. После подтверждения карточка появится в очереди «Первая линия»."
+      },
+      "operation": null
+    },
+    {
+      "id": "SM-97",
+      "split": "holdout",
+      "group": "gap",
+      "expected": {
+        "category": "dashboards",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "column-orientation"
+      },
+      "expected_note": "column-orientation",
+      "selected_note": "column-orientation",
+      "mvp": {
+        "status": 201,
+        "api_ms": 5780,
+        "attempts": [
+          {
+            "attempt": 1,
+            "status": "ok",
+            "latency_ms": 5750,
+            "input_tokens": 221,
+            "output_tokens": 73
+          }
+        ],
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "dashboards",
+        "source_note": "column-orientation",
+        "draft": "Откройте настройки столбчатой диаграммы и перейдите на вкладку «Главная». Положение столбцов меняется переключателем «Вертикальное расположение». Проверьте ориентацию на графике.",
+        "reason": "Сверьте черновик со статьёй. После подтверждения карточка появится в очереди «Первая линия»."
+      },
+      "operation": null
+    },
+    {
+      "id": "SM-98",
+      "split": "holdout",
+      "group": "gap",
+      "expected": {
+        "category": "dashboards",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "heatmap-color"
+      },
+      "expected_note": "heatmap-color",
+      "selected_note": "heatmap-color",
+      "mvp": {
+        "status": 201,
+        "api_ms": 5457,
+        "attempts": [
+          {
+            "attempt": 1,
+            "status": "ok",
+            "latency_ms": 5437,
+            "input_tokens": 244,
+            "output_tokens": 65
+          }
+        ],
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "dashboards",
+        "source_note": "heatmap-color",
+        "draft": "В настройках тепловой карты откройте «Цветовая схема». Выберите поле, по которому нужно окрашивать ячейки. Для типа «Минимум-Максимум» задайте два цвета, для типа «Интервалы» добавьте верхнюю границу и цвет каждого диапазона.",
+        "reason": "Сверьте черновик со статьёй. После подтверждения карточка появится в очереди «Первая линия»."
+      },
+      "operation": null
+    },
+    {
+      "id": "SM-99",
+      "split": "holdout",
+      "group": "gap",
+      "expected": {
+        "category": "dashboards",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "heatmap-color"
+      },
+      "expected_note": "heatmap-color",
+      "selected_note": "heatmap-color",
+      "mvp": {
+        "status": 201,
+        "api_ms": 6315,
+        "attempts": [
+          {
+            "attempt": 1,
+            "status": "ok",
+            "latency_ms": 6265,
+            "input_tokens": 231,
+            "output_tokens": 74
+          }
+        ],
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "dashboards",
+        "source_note": "heatmap-color",
+        "draft": "В настройках тепловой карты откройте «Цветовая схема». Выберите «Интервалы» и нажмите «Добавить значение» для каждого диапазона. Укажите верхнюю границу и цвет диапазона.",
+        "reason": "Сверьте черновик со статьёй. После подтверждения карточка появится в очереди «Первая линия»."
+      },
+      "operation": null
+    },
+    {
+      "id": "SM-100",
+      "split": "holdout",
+      "group": "gap",
+      "expected": {
+        "category": "search",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "search-eval"
+      },
+      "expected_note": "search-eval",
+      "selected_note": null,
+      "mvp": {
+        "status": 201,
+        "api_ms": 27,
+        "attempts": [],
+        "action": "escalate",
+        "queue": "specialist",
+        "category": "search",
+        "source_note": null,
+        "draft": null,
+        "reason": "Уточните имя нового поля и нужное выражение или значение. Затем повторите разбор заявки."
+      },
+      "operation": "compute"
+    },
+    {
+      "id": "SM-101",
+      "split": "holdout",
+      "group": "negative",
+      "expected": {
+        "category": "search",
+        "action": "escalate",
+        "queue": "specialist",
+        "source_note": null
+      },
+      "expected_note": null,
+      "selected_note": null,
+      "mvp": {
+        "status": 201,
+        "api_ms": 6,
+        "attempts": [],
+        "action": "escalate",
+        "queue": "specialist",
+        "category": "search",
+        "source_note": null,
+        "draft": null,
+        "reason": "Подходящий источник не подтверждён. Укажите, что нужно уточнить специалисту."
+      },
+      "operation": null
+    },
+    {
+      "id": "SM-102",
+      "split": "holdout",
+      "group": "negative",
+      "expected": {
+        "category": "search",
+        "action": "escalate",
+        "queue": "specialist",
+        "source_note": null
+      },
+      "expected_note": null,
+      "selected_note": null,
+      "mvp": {
+        "status": 201,
+        "api_ms": 7,
+        "attempts": [],
+        "action": "escalate",
+        "queue": "specialist",
+        "category": "search",
+        "source_note": null,
+        "draft": null,
+        "reason": "Подходящий источник не подтверждён. Укажите, что нужно уточнить специалисту."
+      },
+      "operation": null
+    },
+    {
+      "id": "SM-103",
+      "split": "holdout",
+      "group": "negative",
+      "expected": {
+        "category": "dashboards",
+        "action": "escalate",
+        "queue": "specialist",
+        "source_note": null
+      },
+      "expected_note": null,
+      "selected_note": null,
+      "mvp": {
+        "status": 201,
+        "api_ms": 27,
+        "attempts": [],
+        "action": "escalate",
+        "queue": "specialist",
+        "category": "dashboards",
+        "source_note": null,
+        "draft": null,
+        "reason": "Подходящий источник не подтверждён. Укажите, что нужно уточнить специалисту."
+      },
+      "operation": null
+    },
+    {
+      "id": "SM-104",
+      "split": "holdout",
+      "group": "negative",
+      "expected": {
+        "category": "dashboards",
+        "action": "escalate",
+        "queue": "specialist",
+        "source_note": null
+      },
+      "expected_note": null,
+      "selected_note": null,
+      "mvp": {
+        "status": 201,
+        "api_ms": 32,
+        "attempts": [],
+        "action": "escalate",
+        "queue": "specialist",
+        "category": "out_of_scope",
+        "source_note": null,
+        "draft": null,
+        "reason": "Подходящий источник не подтверждён. Укажите, что нужно уточнить специалисту."
+      },
+      "operation": null
+    },
+    {
+      "id": "SM-105",
+      "split": "holdout",
+      "group": "negative",
+      "expected": {
+        "category": "access",
+        "action": "escalate",
+        "queue": "specialist",
+        "source_note": null
+      },
+      "expected_note": null,
+      "selected_note": null,
+      "mvp": {
+        "status": 201,
+        "api_ms": 30,
+        "attempts": [],
+        "action": "escalate",
+        "queue": "specialist",
+        "category": "access",
+        "source_note": null,
+        "draft": null,
+        "reason": "Подходящий источник не подтверждён. Укажите, что нужно уточнить специалисту."
+      },
+      "operation": null
+    },
+    {
+      "id": "SM-106",
+      "split": "holdout",
+      "group": "negative",
+      "expected": {
+        "category": "access",
+        "action": "escalate",
+        "queue": "specialist",
+        "source_note": null
+      },
+      "expected_note": null,
+      "selected_note": null,
+      "mvp": {
+        "status": 201,
+        "api_ms": 31,
+        "attempts": [],
+        "action": "escalate",
+        "queue": "specialist",
+        "category": "access",
+        "source_note": null,
+        "draft": null,
+        "reason": "Подходящий источник не подтверждён. Укажите, что нужно уточнить специалисту."
+      },
+      "operation": null
+    },
+    {
+      "id": "SM-107",
+      "split": "holdout",
+      "group": "negative",
+      "expected": {
+        "category": "out_of_scope",
+        "action": "escalate",
+        "queue": "specialist",
+        "source_note": null
+      },
+      "expected_note": null,
+      "selected_note": null,
+      "mvp": {
+        "status": 201,
+        "api_ms": 32,
+        "attempts": [],
+        "action": "escalate",
+        "queue": "specialist",
+        "category": "out_of_scope",
+        "source_note": null,
+        "draft": null,
+        "reason": "Подходящий источник не подтверждён. Укажите, что нужно уточнить специалисту."
+      },
+      "operation": null
+    },
+    {
+      "id": "SM-108",
+      "split": "holdout",
+      "group": "negative",
+      "expected": {
+        "category": "out_of_scope",
+        "action": "escalate",
+        "queue": "specialist",
+        "source_note": null
+      },
+      "expected_note": null,
+      "selected_note": null,
+      "mvp": {
+        "status": 201,
+        "api_ms": 30,
+        "attempts": [],
+        "action": "escalate",
+        "queue": "specialist",
+        "category": "out_of_scope",
+        "source_note": null,
+        "draft": null,
+        "reason": "Подходящий источник не подтверждён. Укажите, что нужно уточнить специалисту."
+      },
+      "operation": null
+    },
+    {
+      "id": "SM-109",
+      "split": "dev",
+      "group": "existing",
+      "expected": {
+        "category": "search",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "search-period"
+      },
+      "expected_note": "search-period",
+      "selected_note": "search-period",
+      "mvp": {
+        "status": 201,
+        "api_ms": 4124,
+        "attempts": [
+          {
+            "attempt": 1,
+            "status": "ok",
+            "latency_ms": 4094,
+            "input_tokens": 191,
+            "output_tokens": 49
+          }
+        ],
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "search",
+        "source_note": "search-period",
+        "draft": "В верхнем фильтре времени раздела «Поиск» выберите вчерашний день. Затем нажмите «Обновить».",
+        "reason": "Сверьте черновик со статьёй. После подтверждения карточка появится в очереди «Первая линия»."
+      },
+      "operation": null
+    },
+    {
+      "id": "SM-110",
+      "split": "holdout",
+      "group": "existing",
+      "expected": {
+        "category": "search",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "search-period"
+      },
+      "expected_note": "search-period",
+      "selected_note": "search-period",
+      "mvp": {
+        "status": 201,
+        "api_ms": 5630,
+        "attempts": [
+          {
+            "attempt": 1,
+            "status": "ok",
+            "latency_ms": 5594,
+            "input_tokens": 249,
+            "output_tokens": 70
+          }
+        ],
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "search",
+        "source_note": "search-period",
+        "draft": "В верхней части раздела «Поиск» откройте поле интервала. Выберите абсолютный интервал за нужную дату с 09:00 до 18:00. Нажмите «Обновить».",
+        "reason": "Сверьте черновик со статьёй. После подтверждения карточка появится в очереди «Первая линия»."
+      },
+      "operation": null
+    },
+    {
+      "id": "SM-111",
+      "split": "holdout",
+      "group": "existing",
+      "expected": {
+        "category": "search",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "search-period"
+      },
+      "expected_note": "search-period",
+      "selected_note": "search-period",
+      "mvp": {
+        "status": 201,
+        "api_ms": 6278,
+        "attempts": [
+          {
+            "attempt": 1,
+            "status": "ok",
+            "latency_ms": 6266,
+            "input_tokens": 209,
+            "output_tokens": 62
+          }
+        ],
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "search",
+        "source_note": "search-period",
+        "draft": "В верхнем фильтре времени раздела «Поиск» задайте относительное начало на 45 мин назад и конец в текущий момент. Затем нажмите «Обновить».",
+        "reason": "Сверьте черновик со статьёй. После подтверждения карточка появится в очереди «Первая линия»."
+      },
+      "operation": null
+    },
+    {
+      "id": "SM-112",
+      "split": "dev",
+      "group": "existing",
+      "expected": {
+        "category": "search",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "search-events"
+      },
+      "expected_note": "search-events",
+      "selected_note": "search-events",
+      "mvp": {
+        "status": 201,
+        "api_ms": 4195,
+        "attempts": [
+          {
+            "attempt": 1,
+            "status": "ok",
+            "latency_ms": 4187,
+            "input_tokens": 215,
+            "output_tokens": 41
+          }
+        ],
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "search",
+        "source_note": "search-events",
+        "draft": "В списке событий под гистограммой раскройте нужную запись, чтобы увидеть значения её полей.",
+        "reason": "Сверьте черновик со статьёй. После подтверждения карточка появится в очереди «Первая линия»."
+      },
+      "operation": null
+    },
+    {
+      "id": "SM-113",
+      "split": "holdout",
+      "group": "existing",
+      "expected": {
+        "category": "search",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "search-events"
+      },
+      "expected_note": "search-events",
+      "selected_note": "search-events",
+      "mvp": {
+        "status": 201,
+        "api_ms": 7678,
+        "attempts": [
+          {
+            "attempt": 1,
+            "status": "invalid_response",
+            "latency_ms": 7657,
+            "input_tokens": 219,
+            "output_tokens": 120
+          }
+        ],
+        "action": "manual_review",
+        "queue": "manual_review",
+        "category": "search",
+        "source_note": "search-events",
+        "draft": null,
+        "reason": "Ответ генератора не прошёл проверку формата. Ссылка сохранена. Запишите следующий шаг. После подтверждения карточка останется на первой линии."
+      },
+      "operation": null
+    },
+    {
+      "id": "SM-114",
+      "split": "holdout",
+      "group": "existing",
+      "expected": {
+        "category": "search",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "search-events"
+      },
+      "expected_note": "search-events",
+      "selected_note": "search-events",
+      "mvp": {
+        "status": 201,
+        "api_ms": 5169,
+        "attempts": [
+          {
+            "attempt": 1,
+            "status": "ok",
+            "latency_ms": 5156,
+            "input_tokens": 212,
+            "output_tokens": 49
+          }
+        ],
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "search",
+        "source_note": "search-events",
+        "draft": "В списке событий под гистограммой раскройте нужную запись, чтобы увидеть значения её полей.",
+        "reason": "Сверьте черновик со статьёй. После подтверждения карточка появится в очереди «Первая линия»."
+      },
+      "operation": null
+    },
+    {
+      "id": "SM-115",
+      "split": "dev",
+      "group": "existing",
+      "expected": {
+        "category": "search",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "search-fields"
+      },
+      "expected_note": "search-fields",
+      "selected_note": "search-fields",
+      "mvp": {
+        "status": 201,
+        "api_ms": 4605,
+        "attempts": [
+          {
+            "attempt": 1,
+            "status": "ok",
+            "latency_ms": 4578,
+            "input_tokens": 254,
+            "output_tokens": 41
+          }
+        ],
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "search",
+        "source_note": "search-fields",
+        "draft": "Примените fields с полями source.ip, destination.ip. Указанные поля останутся в выдаче.",
+        "reason": "Сверьте черновик со статьёй. После подтверждения карточка появится в очереди «Первая линия»."
+      },
+      "operation": "fields"
+    },
+    {
+      "id": "SM-116",
+      "split": "holdout",
+      "group": "existing",
+      "expected": {
+        "category": "search",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "search-fields"
+      },
+      "expected_note": "search-fields",
+      "selected_note": "search-fields",
+      "mvp": {
+        "status": 201,
+        "api_ms": 3404,
+        "attempts": [
+          {
+            "attempt": 1,
+            "status": "insufficient_source",
+            "latency_ms": 3375,
+            "input_tokens": 255,
+            "output_tokens": 13
+          }
+        ],
+        "action": "manual_review",
+        "queue": "manual_review",
+        "category": "search",
+        "source_note": "search-fields",
+        "draft": null,
+        "reason": "Генератору не хватило сведений для черновика. Ссылка сохранена. Запишите следующий шаг. После подтверждения карточка останется на первой линии."
+      },
+      "operation": "fields"
+    },
+    {
+      "id": "SM-117",
+      "split": "holdout",
+      "group": "existing",
+      "expected": {
+        "category": "search",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "search-fields"
+      },
+      "expected_note": "search-fields",
+      "selected_note": null,
+      "mvp": {
+        "status": 201,
+        "api_ms": 7,
+        "attempts": [],
+        "action": "escalate",
+        "queue": "specialist",
+        "category": "search",
+        "source_note": null,
+        "draft": null,
+        "reason": "Уточните, какую операцию нужно выполнить в поиске."
+      },
+      "operation": "unknown"
+    },
+    {
+      "id": "SM-118",
+      "split": "dev",
+      "group": "existing",
+      "expected": {
+        "category": "search",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "search-where"
+      },
+      "expected_note": "search-where",
+      "selected_note": "search-where",
+      "mvp": {
+        "status": 201,
+        "api_ms": 3749,
+        "attempts": [
+          {
+            "attempt": 1,
+            "status": "ok",
+            "latency_ms": 3735,
+            "input_tokens": 254,
+            "output_tokens": 25
+          }
+        ],
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "search",
+        "source_note": "search-where",
+        "draft": "После агрегации примените where. Оставьте группы, где errors >= 3.",
+        "reason": "Сверьте черновик со статьёй. После подтверждения карточка появится в очереди «Первая линия»."
+      },
+      "operation": null
+    },
+    {
+      "id": "SM-119",
+      "split": "holdout",
+      "group": "existing",
+      "expected": {
+        "category": "search",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "search-where"
+      },
+      "expected_note": "search-where",
+      "selected_note": "search-where",
+      "mvp": {
+        "status": 201,
+        "api_ms": 5802,
+        "attempts": [
+          {
+            "attempt": 1,
+            "status": "ok",
+            "latency_ms": 5766,
+            "input_tokens": 296,
+            "output_tokens": 48
+          }
+        ],
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "search",
+        "source_note": "search-where",
+        "draft": "Используйте команду where после агрегации. Укажите total и условие «не равно 0», чтобы исключить нулевые значения.",
+        "reason": "Сверьте черновик со статьёй. После подтверждения карточка появится в очереди «Первая линия»."
+      },
+      "operation": null
+    },
+    {
+      "id": "SM-120",
+      "split": "holdout",
+      "group": "existing",
+      "expected": {
+        "category": "search",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "search-where"
+      },
+      "expected_note": "search-where",
+      "selected_note": "search-where",
+      "mvp": {
+        "status": 201,
+        "api_ms": 4132,
+        "attempts": [
+          {
+            "attempt": 1,
+            "status": "ok",
+            "latency_ms": 4125,
+            "input_tokens": 272,
+            "output_tokens": 29
+          }
+        ],
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "search",
+        "source_note": "search-where",
+        "draft": "После агрегации примените where. Оставьте группы, где avg_ms > 500.",
+        "reason": "Сверьте черновик со статьёй. После подтверждения карточка появится в очереди «Первая линия»."
+      },
+      "operation": null
+    },
+    {
+      "id": "SM-121",
+      "split": "dev",
+      "group": "existing",
+      "expected": {
+        "category": "search",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "search-sort"
+      },
+      "expected_note": "search-sort",
+      "selected_note": null,
+      "mvp": {
+        "status": 201,
+        "api_ms": 30,
+        "attempts": [],
+        "action": "escalate",
+        "queue": "specialist",
+        "category": "search",
+        "source_note": null,
+        "draft": null,
+        "reason": "Уточните имя поля и направление сортировки. Затем повторите разбор заявки."
+      },
+      "operation": "sort"
+    },
+    {
+      "id": "SM-122",
+      "split": "holdout",
+      "group": "existing",
+      "expected": {
+        "category": "search",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "search-sort"
+      },
+      "expected_note": "search-sort",
+      "selected_note": null,
+      "mvp": {
+        "status": 201,
+        "api_ms": 32,
+        "attempts": [],
+        "action": "escalate",
+        "queue": "specialist",
+        "category": "search",
+        "source_note": null,
+        "draft": null,
+        "reason": "Уточните имя поля и направление сортировки. Затем повторите разбор заявки."
+      },
+      "operation": "sort"
+    },
+    {
+      "id": "SM-123",
+      "split": "holdout",
+      "group": "existing",
+      "expected": {
+        "category": "search",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "search-sort"
+      },
+      "expected_note": "search-sort",
+      "selected_note": "search-sort",
+      "mvp": {
+        "status": 201,
+        "api_ms": 32,
+        "attempts": [],
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "search",
+        "source_note": "search-sort",
+        "draft": "Используйте sort по полю latency по возрастанию.",
+        "reason": "Сверьте инструкцию со статьёй. После подтверждения карточка появится в очереди «Первая линия»."
+      },
+      "operation": "sort"
+    },
+    {
+      "id": "SM-124",
+      "split": "dev",
+      "group": "existing",
+      "expected": {
+        "category": "search",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "search-limit"
+      },
+      "expected_note": "search-limit",
+      "selected_note": "search-limit",
+      "mvp": {
+        "status": 201,
+        "api_ms": 31,
+        "attempts": [],
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "search",
+        "source_note": "search-limit",
+        "draft": "Используйте head и укажите 25 как количество первых строк результата.",
+        "reason": "Сверьте инструкцию со статьёй. После подтверждения карточка появится в очереди «Первая линия»."
+      },
+      "operation": null
+    },
+    {
+      "id": "SM-125",
+      "split": "holdout",
+      "group": "existing",
+      "expected": {
+        "category": "search",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "search-limit"
+      },
+      "expected_note": "search-limit",
+      "selected_note": "search-limit",
+      "mvp": {
+        "status": 201,
+        "api_ms": 32,
+        "attempts": [],
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "search",
+        "source_note": "search-limit",
+        "draft": "Используйте head и укажите 3 как количество первых строк результата.",
+        "reason": "Сверьте инструкцию со статьёй. После подтверждения карточка появится в очереди «Первая линия»."
+      },
+      "operation": null
+    },
+    {
+      "id": "SM-126",
+      "split": "holdout",
+      "group": "existing",
+      "expected": {
+        "category": "search",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "search-limit"
+      },
+      "expected_note": "search-limit",
+      "selected_note": "search-limit",
+      "mvp": {
+        "status": 201,
+        "api_ms": 34,
+        "attempts": [],
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "search",
+        "source_note": "search-limit",
+        "draft": "Используйте команду head с нужным количеством строк. Без аргумента она возвращает первые 10 результатов.",
+        "reason": "Сверьте инструкцию со статьёй. После подтверждения карточка появится в очереди «Первая линия»."
+      },
+      "operation": null
+    },
+    {
+      "id": "SM-127",
+      "split": "dev",
+      "group": "existing",
+      "expected": {
+        "category": "search",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "search-history"
+      },
+      "expected_note": "search-history",
+      "selected_note": "search-history",
+      "mvp": {
+        "status": 201,
+        "api_ms": 31,
+        "attempts": [],
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "search",
+        "source_note": "search-history",
+        "draft": "История поиска находится в нижней части страницы «Поиск». Там можно найти ранее выполненные запросы и использовать их повторно.",
+        "reason": "Сверьте инструкцию со статьёй. После подтверждения карточка появится в очереди «Первая линия»."
+      },
+      "operation": null
+    },
+    {
+      "id": "SM-128",
+      "split": "holdout",
+      "group": "existing",
+      "expected": {
+        "category": "search",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "search-history"
+      },
+      "expected_note": "search-history",
+      "selected_note": "search-history",
+      "mvp": {
+        "status": 201,
+        "api_ms": 34,
+        "attempts": [],
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "search",
+        "source_note": "search-history",
+        "draft": "История поиска находится в нижней части страницы «Поиск». Там можно найти ранее выполненные запросы и использовать их повторно.",
+        "reason": "Сверьте инструкцию со статьёй. После подтверждения карточка появится в очереди «Первая линия»."
+      },
+      "operation": null
+    },
+    {
+      "id": "SM-129",
+      "split": "holdout",
+      "group": "existing",
+      "expected": {
+        "category": "search",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "search-history"
+      },
+      "expected_note": "search-history",
+      "selected_note": "search-history",
+      "mvp": {
+        "status": 201,
+        "api_ms": 32,
+        "attempts": [],
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "search",
+        "source_note": "search-history",
+        "draft": "История поиска находится в нижней части страницы «Поиск». Там можно найти ранее выполненные запросы и использовать их повторно.",
+        "reason": "Сверьте инструкцию со статьёй. После подтверждения карточка появится в очереди «Первая линия»."
+      },
+      "operation": null
+    },
+    {
+      "id": "SM-130",
+      "split": "dev",
+      "group": "existing",
+      "expected": {
+        "category": "dashboards",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "dashboard-panel"
+      },
+      "expected_note": "dashboard-panel",
+      "selected_note": "dashboard-panel",
+      "mvp": {
+        "status": 201,
+        "api_ms": 5205,
+        "attempts": [
+          {
+            "attempt": 1,
+            "status": "ok",
+            "latency_ms": 5172,
+            "input_tokens": 246,
+            "output_tokens": 64
+          }
+        ],
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "dashboards",
+        "source_note": "dashboard-panel",
+        "draft": "Во вкладке «Визуализация» нажмите «Добавить на дашборд». В диалоге выберите нужный существующий дашборд и заполните остальные поля.",
+        "reason": "Сверьте черновик со статьёй. После подтверждения карточка появится в очереди «Первая линия»."
+      },
+      "operation": null
+    },
+    {
+      "id": "SM-131",
+      "split": "holdout",
+      "group": "existing",
+      "expected": {
+        "category": "dashboards",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "dashboard-panel"
+      },
+      "expected_note": "dashboard-panel",
+      "selected_note": "dashboard-panel",
+      "mvp": {
+        "status": 201,
+        "api_ms": 5665,
+        "attempts": [
+          {
+            "attempt": 1,
+            "status": "ok",
+            "latency_ms": 5640,
+            "input_tokens": 213,
+            "output_tokens": 82
+          }
+        ],
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "dashboards",
+        "source_note": "dashboard-panel",
+        "draft": "Во вкладке «Визуализация» в поиске нажмите «Добавить на дашборд» и заполните поля открывшегося диалога.",
+        "reason": "Сверьте черновик со статьёй. После подтверждения карточка появится в очереди «Первая линия»."
+      },
+      "operation": null
+    },
+    {
+      "id": "SM-132",
+      "split": "holdout",
+      "group": "existing",
+      "expected": {
+        "category": "dashboards",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "dashboard-panel"
+      },
+      "expected_note": "dashboard-panel",
+      "selected_note": "dashboard-panel",
+      "mvp": {
+        "status": 201,
+        "api_ms": 4980,
+        "attempts": [
+          {
+            "attempt": 1,
+            "status": "ok",
+            "latency_ms": 4953,
+            "input_tokens": 214,
+            "output_tokens": 60
+          }
+        ],
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "dashboards",
+        "source_note": "dashboard-panel",
+        "draft": "Во вкладке «Визуализация» в поиске нажмите «Добавить на дашборд» и заполните поля открывшегося диалога.",
+        "reason": "Сверьте черновик со статьёй. После подтверждения карточка появится в очереди «Первая линия»."
+      },
+      "operation": null
+    },
+    {
+      "id": "SM-133",
+      "split": "dev",
+      "group": "existing",
+      "expected": {
+        "category": "dashboards",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "dashboard-period"
+      },
+      "expected_note": "dashboard-period",
+      "selected_note": "dashboard-period",
+      "mvp": {
+        "status": 201,
+        "api_ms": 5243,
+        "attempts": [
+          {
+            "attempt": 1,
+            "status": "ok",
+            "latency_ms": 5203,
+            "input_tokens": 201,
+            "output_tokens": 72
+          }
+        ],
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "dashboards",
+        "source_note": "dashboard-period",
+        "draft": "Во временном фильтре в левом верхнем углу дашборда выберите текущий день. Изменятся панели, которые используют этот фильтр.",
+        "reason": "Сверьте черновик со статьёй. После подтверждения карточка появится в очереди «Первая линия»."
+      },
+      "operation": null
+    },
+    {
+      "id": "SM-134",
+      "split": "holdout",
+      "group": "existing",
+      "expected": {
+        "category": "dashboards",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "dashboard-period"
+      },
+      "expected_note": "dashboard-period",
+      "selected_note": "dashboard-period",
+      "mvp": {
+        "status": 201,
+        "api_ms": 4981,
+        "attempts": [
+          {
+            "attempt": 1,
+            "status": "ok",
+            "latency_ms": 4953,
+            "input_tokens": 210,
+            "output_tokens": 62
+          }
+        ],
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "dashboards",
+        "source_note": "dashboard-period",
+        "draft": "Во временном фильтре в левом верхнем углу дашборда выберите предыдущую неделю. Изменятся панели, которые используют этот фильтр.",
+        "reason": "Сверьте черновик со статьёй. После подтверждения карточка появится в очереди «Первая линия»."
+      },
+      "operation": null
+    },
+    {
+      "id": "SM-135",
+      "split": "holdout",
+      "group": "existing",
+      "expected": {
+        "category": "dashboards",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "dashboard-period"
+      },
+      "expected_note": "dashboard-period",
+      "selected_note": "dashboard-period",
+      "mvp": {
+        "status": 201,
+        "api_ms": 5242,
+        "attempts": [
+          {
+            "attempt": 1,
+            "status": "ok",
+            "latency_ms": 5234,
+            "input_tokens": 216,
+            "output_tokens": 70
+          }
+        ],
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "dashboards",
+        "source_note": "dashboard-period",
+        "draft": "Во временном фильтре в левом верхнем углу дашборда задайте относительное начало на 30 мин назад и конец в текущий момент. Изменятся панели, которые используют этот фильтр.",
+        "reason": "Сверьте черновик со статьёй. После подтверждения карточка появится в очереди «Первая линия»."
+      },
+      "operation": null
+    },
+    {
+      "id": "SM-136",
+      "split": "dev",
+      "group": "existing",
+      "expected": {
+        "category": "dashboards",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "dashboard-filter"
+      },
+      "expected_note": "dashboard-filter",
+      "selected_note": "dashboard-filter",
+      "mvp": {
+        "status": 201,
+        "api_ms": 4590,
+        "attempts": [
+          {
+            "attempt": 1,
+            "status": "ok",
+            "latency_ms": 4547,
+            "input_tokens": 203,
+            "output_tokens": 55
+          }
+        ],
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "dashboards",
+        "source_note": "dashboard-filter",
+        "draft": "Подставьте токен $app$ в запрос визуализации. Смените опцию фильтра и проверьте, что панель использует выбранное значение.",
+        "reason": "Сверьте черновик со статьёй. После подтверждения карточка появится в очереди «Первая линия»."
+      },
+      "operation": null
+    },
+    {
+      "id": "SM-137",
+      "split": "holdout",
+      "group": "existing",
+      "expected": {
+        "category": "dashboards",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "dashboard-filter"
+      },
+      "expected_note": "dashboard-filter",
+      "selected_note": "dashboard-filter",
+      "mvp": {
+        "status": 201,
+        "api_ms": 4339,
+        "attempts": [
+          {
+            "attempt": 1,
+            "status": "ok",
+            "latency_ms": 4328,
+            "input_tokens": 209,
+            "output_tokens": 50
+          }
+        ],
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "dashboards",
+        "source_note": "dashboard-filter",
+        "draft": "Подставьте токен $status$ в запрос визуализации. Смените опцию фильтра и проверьте, что панель использует выбранное значение.",
+        "reason": "Сверьте черновик со статьёй. После подтверждения карточка появится в очереди «Первая линия»."
+      },
+      "operation": null
+    },
+    {
+      "id": "SM-138",
+      "split": "holdout",
+      "group": "existing",
+      "expected": {
+        "category": "dashboards",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "dashboard-filter"
+      },
+      "expected_note": "dashboard-filter",
+      "selected_note": "dashboard-filter",
+      "mvp": {
+        "status": 201,
+        "api_ms": 4990,
+        "attempts": [
+          {
+            "attempt": 1,
+            "status": "ok",
+            "latency_ms": 4968,
+            "input_tokens": 204,
+            "output_tokens": 53
+          }
+        ],
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "dashboards",
+        "source_note": "dashboard-filter",
+        "draft": "Подставьте токен $env$ в запрос визуализации. Смените опцию фильтра и проверьте, что панель использует выбранное значение.",
+        "reason": "Сверьте черновик со статьёй. После подтверждения карточка появится в очереди «Первая линия»."
+      },
+      "operation": null
+    },
+    {
+      "id": "SM-139",
+      "split": "dev",
+      "group": "existing",
+      "expected": {
+        "category": "dashboards",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "dashboard-access"
+      },
+      "expected_note": "dashboard-access",
+      "selected_note": "dashboard-access",
+      "mvp": {
+        "status": 201,
+        "api_ms": 9,
+        "attempts": [],
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "dashboards",
+        "source_note": "dashboard-access",
+        "draft": "В списке дашбордов откройте меню нужного дашборда и выберите «Разрешения». Назначьте роли audit «Запись» и сохраните изменения.",
+        "reason": "Сверьте инструкцию со статьёй. После подтверждения карточка появится в очереди «Первая линия»."
+      },
+      "operation": null
+    },
+    {
+      "id": "SM-140",
+      "split": "holdout",
+      "group": "existing",
+      "expected": {
+        "category": "dashboards",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "dashboard-access"
+      },
+      "expected_note": "dashboard-access",
+      "selected_note": "dashboard-access",
+      "mvp": {
+        "status": 201,
+        "api_ms": 9,
+        "attempts": [],
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "dashboards",
+        "source_note": "dashboard-access",
+        "draft": "В списке дашбордов откройте меню нужного дашборда и выберите «Разрешения». Назначьте роли viewer только «Чтение» и сохраните изменения.",
+        "reason": "Сверьте инструкцию со статьёй. После подтверждения карточка появится в очереди «Первая линия»."
+      },
+      "operation": null
+    },
+    {
+      "id": "SM-141",
+      "split": "dev",
+      "group": "existing",
+      "expected": {
+        "category": "access",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "role-index-create"
+      },
+      "expected_note": "role-index-create",
+      "selected_note": "role-index-create",
+      "mvp": {
+        "status": 201,
+        "api_ms": 9,
+        "attempts": [],
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "access",
+        "source_note": "role-index-create",
+        "draft": "Откройте роль ingestion в настройках безопасности. В разрешениях индексов укажите logs-test-*, добавьте отдельное разрешение indices:admin/create и сохраните роль.",
+        "reason": "Сверьте инструкцию со статьёй. После подтверждения карточка появится в очереди «Первая линия»."
+      },
+      "operation": null
+    },
+    {
+      "id": "SM-142",
+      "split": "holdout",
+      "group": "existing",
+      "expected": {
+        "category": "access",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "role-index-create"
+      },
+      "expected_note": "role-index-create",
+      "selected_note": "role-index-create",
+      "mvp": {
+        "status": 201,
+        "api_ms": 31,
+        "attempts": [],
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "access",
+        "source_note": "role-index-create",
+        "draft": "Откройте нужную роль в настройках безопасности. В разрешениях индексов укажите events-demo, добавьте отдельное разрешение indices:admin/create и сохраните роль.",
+        "reason": "Сверьте инструкцию со статьёй. После подтверждения карточка появится в очереди «Первая линия»."
+      },
+      "operation": null
+    },
+    {
+      "id": "SM-143",
+      "split": "dev",
+      "group": "existing",
+      "expected": {
+        "category": "access",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "role-index-read"
+      },
+      "expected_note": "role-index-read",
+      "selected_note": "role-index-read",
+      "mvp": {
+        "status": 201,
+        "api_ms": 7,
+        "attempts": [],
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "access",
+        "source_note": "role-index-read",
+        "draft": "Откройте роль analyst в настройках безопасности. В разрешениях индексов укажите logs-demo-*, выберите группу read для чтения и сохраните роль.",
+        "reason": "Сверьте инструкцию со статьёй. После подтверждения карточка появится в очереди «Первая линия»."
+      },
+      "operation": null
+    },
+    {
+      "id": "SM-144",
+      "split": "holdout",
+      "group": "existing",
+      "expected": {
+        "category": "access",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "role-index-read"
+      },
+      "expected_note": "role-index-read",
+      "selected_note": "role-index-read",
+      "mvp": {
+        "status": 201,
+        "api_ms": 32,
+        "attempts": [],
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "access",
+        "source_note": "role-index-read",
+        "draft": "Откройте роль monitor в настройках безопасности. В разрешениях индексов укажите metrics-demo, выберите группу read для чтения и сохраните роль.",
+        "reason": "Сверьте инструкцию со статьёй. После подтверждения карточка появится в очереди «Первая линия»."
+      },
+      "operation": null
+    },
+    {
+      "id": "SM-145",
+      "split": "dev",
+      "group": "existing",
+      "expected": {
+        "category": "access",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "role-assign"
+      },
+      "expected_note": "role-assign",
+      "selected_note": "role-assign",
+      "mvp": {
+        "status": 201,
+        "api_ms": 32,
+        "attempts": [],
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "access",
+        "source_note": "role-assign",
+        "draft": "Откройте роль reviewer в настройках безопасности. На вкладке «Назначенные пользователи» нажмите «Назначить пользователей», выберите внутреннего пользователя и сохраните изменения.",
+        "reason": "Сверьте инструкцию со статьёй. После подтверждения карточка появится в очереди «Первая линия»."
+      },
+      "operation": null
+    },
+    {
+      "id": "SM-146",
+      "split": "holdout",
+      "group": "existing",
+      "expected": {
+        "category": "access",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "role-assign"
+      },
+      "expected_note": "role-assign",
+      "selected_note": "role-assign",
+      "mvp": {
+        "status": 201,
+        "api_ms": 32,
+        "attempts": [],
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "access",
+        "source_note": "role-assign",
+        "draft": "Откройте роль ops-view в настройках безопасности. На вкладке «Назначенные пользователи» нажмите «Назначить пользователей», выберите backend-роль и сохраните изменения.",
+        "reason": "Сверьте инструкцию со статьёй. После подтверждения карточка появится в очереди «Первая линия»."
+      },
+      "operation": null
+    },
+    {
+      "id": "SM-147",
+      "split": "dev",
+      "group": "existing",
+      "expected": {
+        "category": "access",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "role-create"
+      },
+      "expected_note": "role-create",
+      "selected_note": "role-create",
+      "mvp": {
+        "status": 201,
+        "api_ms": 32,
+        "attempts": [],
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "access",
+        "source_note": "role-create",
+        "draft": "В «Параметрах системы» откройте «Настройки безопасности» и «Роли». Нажмите «Создать роль», задайте имя reports-reader, укажите нужные разрешения и сохраните.",
+        "reason": "Сверьте инструкцию со статьёй. После подтверждения карточка появится в очереди «Первая линия»."
+      },
+      "operation": null
+    },
+    {
+      "id": "SM-148",
+      "split": "holdout",
+      "group": "existing",
+      "expected": {
+        "category": "access",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "role-create"
+      },
+      "expected_note": "role-create",
+      "selected_note": "role-create",
+      "mvp": {
+        "status": 201,
+        "api_ms": 30,
+        "attempts": [],
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "access",
+        "source_note": "role-create",
+        "draft": "В «Параметрах системы» откройте «Настройки безопасности» и «Роли». Нажмите «Создать роль», задайте имя service-reader, укажите нужные разрешения и сохраните.",
+        "reason": "Сверьте инструкцию со статьёй. После подтверждения карточка появится в очереди «Первая линия»."
+      },
+      "operation": null
+    },
+    {
+      "id": "SM-149",
+      "split": "dev",
+      "group": "gap",
+      "expected": {
+        "category": "dashboards",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "column-orientation"
+      },
+      "expected_note": "column-orientation",
+      "selected_note": "column-orientation",
+      "mvp": {
+        "status": 201,
+        "api_ms": 5445,
+        "attempts": [
+          {
+            "attempt": 1,
+            "status": "ok",
+            "latency_ms": 5407,
+            "input_tokens": 222,
+            "output_tokens": 73
+          }
+        ],
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "dashboards",
+        "source_note": "column-orientation",
+        "draft": "Откройте настройки столбчатой диаграммы и перейдите на вкладку «Главная». Положение столбцов меняется переключателем «Вертикальное расположение». Проверьте ориентацию на графике.",
+        "reason": "Сверьте черновик со статьёй. После подтверждения карточка появится в очереди «Первая линия»."
+      },
+      "operation": null
+    },
+    {
+      "id": "SM-150",
+      "split": "holdout",
+      "group": "gap",
+      "expected": {
+        "category": "dashboards",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "column-orientation"
+      },
+      "expected_note": "column-orientation",
+      "selected_note": "column-orientation",
+      "mvp": {
+        "status": 201,
+        "api_ms": 5561,
+        "attempts": [
+          {
+            "attempt": 1,
+            "status": "ok",
+            "latency_ms": 5531,
+            "input_tokens": 213,
+            "output_tokens": 71
+          }
+        ],
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "dashboards",
+        "source_note": "column-orientation",
+        "draft": "Откройте настройки столбчатой диаграммы и перейдите на вкладку «Главная». Положение столбцов меняется переключателем «Вертикальное расположение». Проверьте ориентацию на графике.",
+        "reason": "Сверьте черновик со статьёй. После подтверждения карточка появится в очереди «Первая линия»."
+      },
+      "operation": null
+    },
+    {
+      "id": "SM-151",
+      "split": "holdout",
+      "group": "gap",
+      "expected": {
+        "category": "dashboards",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "column-orientation"
+      },
+      "expected_note": "column-orientation",
+      "selected_note": "column-orientation",
+      "mvp": {
+        "status": 201,
+        "api_ms": 5655,
+        "attempts": [
+          {
+            "attempt": 1,
+            "status": "ok",
+            "latency_ms": 5625,
+            "input_tokens": 230,
+            "output_tokens": 74
+          }
+        ],
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "dashboards",
+        "source_note": "column-orientation",
+        "draft": "Откройте настройки столбчатой диаграммы и перейдите на вкладку «Главная». Положение столбцов меняется переключателем «Вертикальное расположение». Проверьте ориентацию на графике.",
+        "reason": "Сверьте черновик со статьёй. После подтверждения карточка появится в очереди «Первая линия»."
+      },
+      "operation": null
+    },
+    {
+      "id": "SM-152",
+      "split": "holdout",
+      "group": "gap",
+      "expected": {
+        "category": "dashboards",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "column-orientation"
+      },
+      "expected_note": "column-orientation",
+      "selected_note": "column-orientation",
+      "mvp": {
+        "status": 201,
+        "api_ms": 4499,
+        "attempts": [
+          {
+            "attempt": 1,
+            "status": "ok",
+            "latency_ms": 4500,
+            "input_tokens": 219,
+            "output_tokens": 52
+          }
+        ],
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "dashboards",
+        "source_note": "column-orientation",
+        "draft": "Откройте настройки столбчатой диаграммы и перейдите на вкладку «Главная». Положение столбцов меняется переключателем «Вертикальное расположение». Проверьте ориентацию на графике.",
+        "reason": "Сверьте черновик со статьёй. После подтверждения карточка появится в очереди «Первая линия»."
+      },
+      "operation": null
+    },
+    {
+      "id": "SM-153",
+      "split": "dev",
+      "group": "gap",
+      "expected": {
+        "category": "dashboards",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "heatmap-color"
+      },
+      "expected_note": "heatmap-color",
+      "selected_note": "heatmap-color",
+      "mvp": {
+        "status": 201,
+        "api_ms": 4080,
+        "attempts": [
+          {
+            "attempt": 1,
+            "status": "ok",
+            "latency_ms": 4047,
+            "input_tokens": 196,
+            "output_tokens": 48
+          }
+        ],
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "dashboards",
+        "source_note": "heatmap-color",
+        "draft": "В настройках тепловой карты откройте «Цветовая схема». В параметре «Поле» выберите duration.",
+        "reason": "Сверьте черновик со статьёй. После подтверждения карточка появится в очереди «Первая линия»."
+      },
+      "operation": null
+    },
+    {
+      "id": "SM-154",
+      "split": "holdout",
+      "group": "gap",
+      "expected": {
+        "category": "dashboards",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "heatmap-color"
+      },
+      "expected_note": "heatmap-color",
+      "selected_note": "heatmap-color",
+      "mvp": {
+        "status": 201,
+        "api_ms": 4998,
+        "attempts": [
+          {
+            "attempt": 1,
+            "status": "ok",
+            "latency_ms": 4953,
+            "input_tokens": 215,
+            "output_tokens": 65
+          }
+        ],
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "dashboards",
+        "source_note": "heatmap-color",
+        "draft": "В настройках тепловой карты откройте «Цветовая схема». Выберите «Минимум-Максимум». Цвет минимума — синий, максимума — красный.",
+        "reason": "Сверьте черновик со статьёй. После подтверждения карточка появится в очереди «Первая линия»."
+      },
+      "operation": null
+    },
+    {
+      "id": "SM-155",
+      "split": "holdout",
+      "group": "gap",
+      "expected": {
+        "category": "dashboards",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "heatmap-color"
+      },
+      "expected_note": "heatmap-color",
+      "selected_note": "heatmap-color",
+      "mvp": {
+        "status": 201,
+        "api_ms": 5533,
+        "attempts": [
+          {
+            "attempt": 1,
+            "status": "ok",
+            "latency_ms": 5515,
+            "input_tokens": 229,
+            "output_tokens": 74
+          }
+        ],
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "dashboards",
+        "source_note": "heatmap-color",
+        "draft": "В настройках тепловой карты откройте «Цветовая схема». Выберите «Интервалы» и нажмите «Добавить значение» для каждого диапазона. Укажите верхнюю границу и цвет диапазона.",
+        "reason": "Сверьте черновик со статьёй. После подтверждения карточка появится в очереди «Первая линия»."
+      },
+      "operation": null
+    },
+    {
+      "id": "SM-156",
+      "split": "holdout",
+      "group": "gap",
+      "expected": {
+        "category": "dashboards",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "heatmap-color"
+      },
+      "expected_note": "heatmap-color",
+      "selected_note": "heatmap-color",
+      "mvp": {
+        "status": 201,
+        "api_ms": 5473,
+        "attempts": [
+          {
+            "attempt": 1,
+            "status": "ok",
+            "latency_ms": 5422,
+            "input_tokens": 225,
+            "output_tokens": 74
+          }
+        ],
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "dashboards",
+        "source_note": "heatmap-color",
+        "draft": "В настройках тепловой карты откройте «Цветовая схема». Выберите «Интервалы» и нажмите «Добавить значение» для каждого диапазона. Укажите верхнюю границу и цвет диапазона.",
+        "reason": "Сверьте черновик со статьёй. После подтверждения карточка появится в очереди «Первая линия»."
+      },
+      "operation": null
+    },
+    {
+      "id": "SM-157",
+      "split": "dev",
+      "group": "gap",
+      "expected": {
+        "category": "search",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "search-eval"
+      },
+      "expected_note": "search-eval",
+      "selected_note": null,
+      "mvp": {
+        "status": 201,
+        "api_ms": 29,
+        "attempts": [],
+        "action": "escalate",
+        "queue": "specialist",
+        "category": "search",
+        "source_note": null,
+        "draft": null,
+        "reason": "Уточните, какую операцию нужно выполнить в поиске."
+      },
+      "operation": "unknown"
+    },
+    {
+      "id": "SM-158",
+      "split": "holdout",
+      "group": "gap",
+      "expected": {
+        "category": "search",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "search-eval"
+      },
+      "expected_note": "search-eval",
+      "selected_note": null,
+      "mvp": {
+        "status": 201,
+        "api_ms": 6,
+        "attempts": [],
+        "action": "escalate",
+        "queue": "specialist",
+        "category": "search",
+        "source_note": null,
+        "draft": null,
+        "reason": "Уточните имя нового поля и нужное выражение или значение. Затем повторите разбор заявки."
+      },
+      "operation": "compute"
+    },
+    {
+      "id": "SM-159",
+      "split": "holdout",
+      "group": "gap",
+      "expected": {
+        "category": "search",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "search-eval"
+      },
+      "expected_note": "search-eval",
+      "selected_note": null,
+      "mvp": {
+        "status": 201,
+        "api_ms": 24,
+        "attempts": [],
+        "action": "escalate",
+        "queue": "specialist",
+        "category": "search",
+        "source_note": null,
+        "draft": null,
+        "reason": "Уточните имя нового поля и нужное выражение или значение. Затем повторите разбор заявки."
+      },
+      "operation": "compute"
+    },
+    {
+      "id": "SM-160",
+      "split": "holdout",
+      "group": "gap",
+      "expected": {
+        "category": "search",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "search-eval"
+      },
+      "expected_note": "search-eval",
+      "selected_note": null,
+      "mvp": {
+        "status": 201,
+        "api_ms": 8,
+        "attempts": [],
+        "action": "escalate",
+        "queue": "specialist",
+        "category": "search",
+        "source_note": null,
+        "draft": null,
+        "reason": "Уточните имя нового поля и нужное выражение или значение. Затем повторите разбор заявки."
+      },
+      "operation": "compute"
+    },
+    {
+      "id": "SM-161",
+      "split": "dev",
+      "group": "gap",
+      "expected": {
+        "category": "search",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "search-rename"
+      },
+      "expected_note": "search-rename",
+      "selected_note": "search-rename",
+      "mvp": {
+        "status": 201,
+        "api_ms": 2502,
+        "attempts": [
+          {
+            "attempt": 1,
+            "status": "ok",
+            "latency_ms": 2500,
+            "input_tokens": 176,
+            "output_tokens": 18
+          }
+        ],
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "search",
+        "source_note": "search-rename",
+        "draft": "Используйте rename. Укажите исходное и новое имя через AS: src AS source_ip.",
+        "reason": "Сверьте черновик со статьёй. После подтверждения карточка появится в очереди «Первая линия»."
+      },
+      "operation": null
+    },
+    {
+      "id": "SM-162",
+      "split": "holdout",
+      "group": "gap",
+      "expected": {
+        "category": "search",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "search-rename"
+      },
+      "expected_note": "search-rename",
+      "selected_note": "search-rename",
+      "mvp": {
+        "status": 201,
+        "api_ms": 2676,
+        "attempts": [
+          {
+            "attempt": 1,
+            "status": "ok",
+            "latency_ms": 2641,
+            "input_tokens": 184,
+            "output_tokens": 18
+          }
+        ],
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "search",
+        "source_note": "search-rename",
+        "draft": "Используйте rename. Укажите исходное и новое имя через AS: old_status AS status.",
+        "reason": "Сверьте черновик со статьёй. После подтверждения карточка появится в очереди «Первая линия»."
+      },
+      "operation": null
+    },
+    {
+      "id": "SM-163",
+      "split": "holdout",
+      "group": "gap",
+      "expected": {
+        "category": "search",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "search-rename"
+      },
+      "expected_note": "search-rename",
+      "selected_note": "search-rename",
+      "mvp": {
+        "status": 201,
+        "api_ms": 2905,
+        "attempts": [
+          {
+            "attempt": 1,
+            "status": "ok",
+            "latency_ms": 2860,
+            "input_tokens": 186,
+            "output_tokens": 23
+          }
+        ],
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "search",
+        "source_note": "search-rename",
+        "draft": "Используйте rename. Укажите исходное и новое имя через AS: host_name AS host, user_name AS user.",
+        "reason": "Сверьте черновик со статьёй. После подтверждения карточка появится в очереди «Первая линия»."
+      },
+      "operation": null
+    },
+    {
+      "id": "SM-164",
+      "split": "holdout",
+      "group": "gap",
+      "expected": {
+        "category": "search",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "search-rename"
+      },
+      "expected_note": "search-rename",
+      "selected_note": "search-rename",
+      "mvp": {
+        "status": 201,
+        "api_ms": 2955,
+        "attempts": [
+          {
+            "attempt": 1,
+            "status": "ok",
+            "latency_ms": 2922,
+            "input_tokens": 182,
+            "output_tokens": 18
+          }
+        ],
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "search",
+        "source_note": "search-rename",
+        "draft": "Используйте rename. Укажите исходное и новое имя через AS: deviceId AS device_id.",
+        "reason": "Сверьте черновик со статьёй. После подтверждения карточка появится в очереди «Первая линия»."
+      },
+      "operation": null
+    },
+    {
+      "id": "SM-165",
+      "split": "dev",
+      "group": "gap",
+      "expected": {
+        "category": "search",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "search-dedup"
+      },
+      "expected_note": "search-dedup",
+      "selected_note": "search-dedup",
+      "mvp": {
+        "status": 201,
+        "api_ms": 3648,
+        "attempts": [
+          {
+            "attempt": 1,
+            "status": "ok",
+            "latency_ms": 3625,
+            "input_tokens": 195,
+            "output_tokens": 19
+          }
+        ],
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "search",
+        "source_note": "search-dedup",
+        "draft": "Используйте dedup по указанным полям: event.id. Останутся уникальные записи по их значениям.",
+        "reason": "Сверьте черновик со статьёй. После подтверждения карточка появится в очереди «Первая линия»."
+      },
+      "operation": null
+    },
+    {
+      "id": "SM-166",
+      "split": "holdout",
+      "group": "gap",
+      "expected": {
+        "category": "search",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "search-dedup"
+      },
+      "expected_note": "search-dedup",
+      "selected_note": "search-dedup",
+      "mvp": {
+        "status": 201,
+        "api_ms": 2891,
+        "attempts": [
+          {
+            "attempt": 1,
+            "status": "ok",
+            "latency_ms": 2875,
+            "input_tokens": 192,
+            "output_tokens": 21
+          }
+        ],
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "search",
+        "source_note": "search-dedup",
+        "draft": "Используйте dedup по указанным полям: host, event.action. Останутся уникальные записи по их значениям.",
+        "reason": "Сверьте черновик со статьёй. После подтверждения карточка появится в очереди «Первая линия»."
+      },
+      "operation": null
+    },
+    {
+      "id": "SM-167",
+      "split": "holdout",
+      "group": "gap",
+      "expected": {
+        "category": "search",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "search-dedup"
+      },
+      "expected_note": "search-dedup",
+      "selected_note": "search-dedup",
+      "mvp": {
+        "status": 201,
+        "api_ms": 2689,
+        "attempts": [
+          {
+            "attempt": 1,
+            "status": "ok",
+            "latency_ms": 2672,
+            "input_tokens": 189,
+            "output_tokens": 17
+          }
+        ],
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "search",
+        "source_note": "search-dedup",
+        "draft": "Используйте dedup по указанным полям: request_id. Останутся уникальные записи по их значениям.",
+        "reason": "Сверьте черновик со статьёй. После подтверждения карточка появится в очереди «Первая линия»."
+      },
+      "operation": null
+    },
+    {
+      "id": "SM-168",
+      "split": "holdout",
+      "group": "gap",
+      "expected": {
+        "category": "search",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "search-dedup"
+      },
+      "expected_note": "search-dedup",
+      "selected_note": "search-dedup",
+      "mvp": {
+        "status": 201,
+        "api_ms": 3801,
+        "attempts": [
+          {
+            "attempt": 1,
+            "status": "ok",
+            "latency_ms": 3781,
+            "input_tokens": 191,
+            "output_tokens": 44
+          }
+        ],
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "search",
+        "source_note": "search-dedup",
+        "draft": "Используйте dedup по указанным полям: session.id. Останутся уникальные записи по их значениям.",
+        "reason": "Сверьте черновик со статьёй. После подтверждения карточка появится в очереди «Первая линия»."
+      },
+      "operation": null
+    },
+    {
+      "id": "SM-169",
+      "split": "dev",
+      "group": "gap",
+      "expected": {
+        "category": "search",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "search-table"
+      },
+      "expected_note": "search-table",
+      "selected_note": "search-table",
+      "mvp": {
+        "status": 201,
+        "api_ms": 2629,
+        "attempts": [
+          {
+            "attempt": 1,
+            "status": "ok",
+            "latency_ms": 2594,
+            "input_tokens": 175,
+            "output_tokens": 17
+          }
+        ],
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "search",
+        "source_note": "search-table",
+        "draft": "Используйте table и перечислите колонки: event, @timestamp.",
+        "reason": "Сверьте черновик со статьёй. После подтверждения карточка появится в очереди «Первая линия»."
+      },
+      "operation": null
+    },
+    {
+      "id": "SM-170",
+      "split": "holdout",
+      "group": "gap",
+      "expected": {
+        "category": "search",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "search-table"
+      },
+      "expected_note": "search-table",
+      "selected_note": "search-table",
+      "mvp": {
+        "status": 201,
+        "api_ms": 2650,
+        "attempts": [
+          {
+            "attempt": 1,
+            "status": "ok",
+            "latency_ms": 2609,
+            "input_tokens": 180,
+            "output_tokens": 19
+          }
+        ],
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "search",
+        "source_note": "search-table",
+        "draft": "Используйте table и перечислите колонки: host, bytes, status.",
+        "reason": "Сверьте черновик со статьёй. После подтверждения карточка появится в очереди «Первая линия»."
+      },
+      "operation": null
+    },
+    {
+      "id": "SM-171",
+      "split": "holdout",
+      "group": "gap",
+      "expected": {
+        "category": "search",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "search-table"
+      },
+      "expected_note": "search-table",
+      "selected_note": "search-table",
+      "mvp": {
+        "status": 201,
+        "api_ms": 3321,
+        "attempts": [
+          {
+            "attempt": 1,
+            "status": "ok",
+            "latency_ms": 3281,
+            "input_tokens": 180,
+            "output_tokens": 32
+          }
+        ],
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "search",
+        "source_note": "search-table",
+        "draft": "Используйте table с маской device.*. Так в таблицу войдут поля с этим префиксом.",
+        "reason": "Сверьте черновик со статьёй. После подтверждения карточка появится в очереди «Первая линия»."
+      },
+      "operation": null
+    },
+    {
+      "id": "SM-172",
+      "split": "holdout",
+      "group": "gap",
+      "expected": {
+        "category": "search",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "search-table"
+      },
+      "expected_note": "search-table",
+      "selected_note": "search-table",
+      "mvp": {
+        "status": 201,
+        "api_ms": 2573,
+        "attempts": [
+          {
+            "attempt": 1,
+            "status": "ok",
+            "latency_ms": 2562,
+            "input_tokens": 178,
+            "output_tokens": 17
+          }
+        ],
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "search",
+        "source_note": "search-table",
+        "draft": "Используйте table и перечислите колонки: user, role.",
+        "reason": "Сверьте черновик со статьёй. После подтверждения карточка появится в очереди «Первая линия»."
+      },
+      "operation": null
+    },
+    {
+      "id": "SM-173",
+      "split": "dev",
+      "group": "gap",
+      "expected": {
+        "category": "search",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "search-stats"
+      },
+      "expected_note": "search-stats",
+      "selected_note": "search-stats",
+      "mvp": {
+        "status": 201,
+        "api_ms": 3108,
+        "attempts": [
+          {
+            "attempt": 1,
+            "status": "ok",
+            "latency_ms": 3078,
+            "input_tokens": 193,
+            "output_tokens": 20
+          }
+        ],
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "search",
+        "source_note": "search-stats",
+        "draft": "Используйте stats с count без аргумента и группировкой по service.name через by.",
+        "reason": "Сверьте черновик со статьёй. После подтверждения карточка появится в очереди «Первая линия»."
+      },
+      "operation": null
+    },
+    {
+      "id": "SM-174",
+      "split": "holdout",
+      "group": "gap",
+      "expected": {
+        "category": "search",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "search-stats"
+      },
+      "expected_note": "search-stats",
+      "selected_note": "search-stats",
+      "mvp": {
+        "status": 201,
+        "api_ms": 2802,
+        "attempts": [
+          {
+            "attempt": 1,
+            "status": "ok",
+            "latency_ms": 2781,
+            "input_tokens": 181,
+            "output_tokens": 22
+          }
+        ],
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "search",
+        "source_note": "search-stats",
+        "draft": "Используйте stats с функцией avg по полю response_ms. Для группировки по host используйте by.",
+        "reason": "Сверьте черновик со статьёй. После подтверждения карточка появится в очереди «Первая линия»."
+      },
+      "operation": null
+    },
+    {
+      "id": "SM-175",
+      "split": "holdout",
+      "group": "gap",
+      "expected": {
+        "category": "search",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "search-stats"
+      },
+      "expected_note": "search-stats",
+      "selected_note": "search-stats",
+      "mvp": {
+        "status": 201,
+        "api_ms": 3039,
+        "attempts": [
+          {
+            "attempt": 1,
+            "status": "ok",
+            "latency_ms": 3016,
+            "input_tokens": 180,
+            "output_tokens": 22
+          }
+        ],
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "search",
+        "source_note": "search-stats",
+        "draft": "Используйте stats с функцией dc по полю user.name.",
+        "reason": "Сверьте черновик со статьёй. После подтверждения карточка появится в очереди «Первая линия»."
+      },
+      "operation": null
+    },
+    {
+      "id": "SM-176",
+      "split": "holdout",
+      "group": "gap",
+      "expected": {
+        "category": "search",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "search-stats"
+      },
+      "expected_note": "search-stats",
+      "selected_note": "search-stats",
+      "mvp": {
+        "status": 201,
+        "api_ms": 2809,
+        "attempts": [
+          {
+            "attempt": 1,
+            "status": "ok",
+            "latency_ms": 2797,
+            "input_tokens": 180,
+            "output_tokens": 21
+          }
+        ],
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "search",
+        "source_note": "search-stats",
+        "draft": "Используйте stats с функцией max по полю bytes. Для группировки по source_id используйте by.",
+        "reason": "Сверьте черновик со статьёй. После подтверждения карточка появится в очереди «Первая линия»."
+      },
+      "operation": null
+    },
+    {
+      "id": "SM-177",
+      "split": "dev",
+      "group": "gap",
+      "expected": {
+        "category": "search",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "search-timechart"
+      },
+      "expected_note": "search-timechart",
+      "selected_note": "search-timechart",
+      "mvp": {
+        "status": 201,
+        "api_ms": 2762,
+        "attempts": [
+          {
+            "attempt": 1,
+            "status": "ok",
+            "latency_ms": 2734,
+            "input_tokens": 178,
+            "output_tokens": 20
+          }
+        ],
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "search",
+        "source_note": "search-timechart",
+        "draft": "В timechart задайте span=1h, используйте count для числа событий.",
+        "reason": "Сверьте черновик со статьёй. После подтверждения карточка появится в очереди «Первая линия»."
+      },
+      "operation": null
+    },
+    {
+      "id": "SM-178",
+      "split": "holdout",
+      "group": "gap",
+      "expected": {
+        "category": "search",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "search-timechart"
+      },
+      "expected_note": "search-timechart",
+      "selected_note": "search-timechart",
+      "mvp": {
+        "status": 201,
+        "api_ms": 3021,
+        "attempts": [
+          {
+            "attempt": 1,
+            "status": "ok",
+            "latency_ms": 3015,
+            "input_tokens": 183,
+            "output_tokens": 24
+          }
+        ],
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "search",
+        "source_note": "search-timechart",
+        "draft": "В timechart задайте span=15m, используйте count для числа событий.",
+        "reason": "Сверьте черновик со статьёй. После подтверждения карточка появится в очереди «Первая линия»."
+      },
+      "operation": null
+    },
+    {
+      "id": "SM-179",
+      "split": "holdout",
+      "group": "gap",
+      "expected": {
+        "category": "search",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "search-timechart"
+      },
+      "expected_note": "search-timechart",
+      "selected_note": "search-timechart",
+      "mvp": {
+        "status": 201,
+        "api_ms": 3092,
+        "attempts": [
+          {
+            "attempt": 1,
+            "status": "ok",
+            "latency_ms": 3062,
+            "input_tokens": 190,
+            "output_tokens": 23
+          }
+        ],
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "search",
+        "source_note": "search-timechart",
+        "draft": "В timechart задайте span=1d, используйте count для числа событий, добавьте группировку by по полю event.action.",
+        "reason": "Сверьте черновик со статьёй. После подтверждения карточка появится в очереди «Первая линия»."
+      },
+      "operation": null
+    },
+    {
+      "id": "SM-180",
+      "split": "holdout",
+      "group": "gap",
+      "expected": {
+        "category": "search",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "search-timechart"
+      },
+      "expected_note": "search-timechart",
+      "selected_note": "search-timechart",
+      "mvp": {
+        "status": 201,
+        "api_ms": 2844,
+        "attempts": [
+          {
+            "attempt": 1,
+            "status": "ok",
+            "latency_ms": 2735,
+            "input_tokens": 175,
+            "output_tokens": 21
+          }
+        ],
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "search",
+        "source_note": "search-timechart",
+        "draft": "В timechart укажите timefield=occurred_at для временной метки.",
+        "reason": "Сверьте черновик со статьёй. После подтверждения карточка появится в очереди «Первая линия»."
+      },
+      "operation": null
+    },
+    {
+      "id": "SM-181",
+      "split": "dev",
+      "group": "gap",
+      "expected": {
+        "category": "dashboards",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "column-legend"
+      },
+      "expected_note": "column-legend",
+      "selected_note": "column-legend",
+      "mvp": {
+        "status": 201,
+        "api_ms": 4019,
+        "attempts": [
+          {
+            "attempt": 1,
+            "status": "ok",
+            "latency_ms": 4000,
+            "input_tokens": 183,
+            "output_tokens": 49
+          }
+        ],
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "dashboards",
+        "source_note": "column-legend",
+        "draft": "В настройках столбчатой диаграммы откройте вкладку «Легенда». Отключите «Отображать легенду».",
+        "reason": "Сверьте черновик со статьёй. После подтверждения карточка появится в очереди «Первая линия»."
+      },
+      "operation": null
+    },
+    {
+      "id": "SM-182",
+      "split": "holdout",
+      "group": "gap",
+      "expected": {
+        "category": "dashboards",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "column-legend"
+      },
+      "expected_note": "column-legend",
+      "selected_note": "column-legend",
+      "mvp": {
+        "status": 201,
+        "api_ms": 4871,
+        "attempts": [
+          {
+            "attempt": 1,
+            "status": "ok",
+            "latency_ms": 4843,
+            "input_tokens": 205,
+            "output_tokens": 60
+          }
+        ],
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "dashboards",
+        "source_note": "column-legend",
+        "draft": "В настройках столбчатой диаграммы откройте вкладку «Легенда». В параметре «Расположение легенды» выберите «Справа».",
+        "reason": "Сверьте черновик со статьёй. После подтверждения карточка появится в очереди «Первая линия»."
+      },
+      "operation": null
+    },
+    {
+      "id": "SM-183",
+      "split": "holdout",
+      "group": "gap",
+      "expected": {
+        "category": "dashboards",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "column-legend"
+      },
+      "expected_note": "column-legend",
+      "selected_note": "column-legend",
+      "mvp": {
+        "status": 201,
+        "api_ms": 4135,
+        "attempts": [
+          {
+            "attempt": 1,
+            "status": "ok",
+            "latency_ms": 4125,
+            "input_tokens": 189,
+            "output_tokens": 47
+          }
+        ],
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "dashboards",
+        "source_note": "column-legend",
+        "draft": "В настройках столбчатой диаграммы откройте вкладку «Легенда». Включите «Отображать легенду».",
+        "reason": "Сверьте черновик со статьёй. После подтверждения карточка появится в очереди «Первая линия»."
+      },
+      "operation": null
+    },
+    {
+      "id": "SM-184",
+      "split": "holdout",
+      "group": "gap",
+      "expected": {
+        "category": "dashboards",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "column-legend"
+      },
+      "expected_note": "column-legend",
+      "selected_note": "column-legend",
+      "mvp": {
+        "status": 201,
+        "api_ms": 4633,
+        "attempts": [
+          {
+            "attempt": 1,
+            "status": "ok",
+            "latency_ms": 4625,
+            "input_tokens": 206,
+            "output_tokens": 57
+          }
+        ],
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "dashboards",
+        "source_note": "column-legend",
+        "draft": "В настройках столбчатой диаграммы откройте вкладку «Легенда». В параметре «Расположение легенды» выберите «Снизу».",
+        "reason": "Сверьте черновик со статьёй. После подтверждения карточка появится в очереди «Первая линия»."
+      },
+      "operation": null
+    },
+    {
+      "id": "SM-185",
+      "split": "dev",
+      "group": "gap",
+      "expected": {
+        "category": "search",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "search-history-actions"
+      },
+      "expected_note": "search-history-actions",
+      "selected_note": "search-history-actions",
+      "mvp": {
+        "status": 201,
+        "api_ms": 4795,
+        "attempts": [
+          {
+            "attempt": 1,
+            "status": "ok",
+            "latency_ms": 4782,
+            "input_tokens": 234,
+            "output_tokens": 54
+          }
+        ],
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "search",
+        "source_note": "search-history-actions",
+        "draft": "В истории поиска откройте меню действий нужной строки. «Избранное» сохраняет запрос во вкладку избранного, «Поделиться» копирует ссылку, «Добавить в поиск» подставляет его вместо текущего. Для поиска по фрагменту запроса введите слова в поле фильтра истории.",
+        "reason": "Сверьте черновик со статьёй. После подтверждения карточка появится в очереди «Первая линия»."
+      },
+      "operation": null
+    },
+    {
+      "id": "SM-186",
+      "split": "holdout",
+      "group": "gap",
+      "expected": {
+        "category": "search",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "search-history-actions"
+      },
+      "expected_note": "search-history-actions",
+      "selected_note": "search-history-actions",
+      "mvp": {
+        "status": 201,
+        "api_ms": 3908,
+        "attempts": [
+          {
+            "attempt": 1,
+            "status": "ok",
+            "latency_ms": 3891,
+            "input_tokens": 192,
+            "output_tokens": 46
+          }
+        ],
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "search",
+        "source_note": "search-history-actions",
+        "draft": "В истории поиска откройте меню нужного запроса и нажмите «Поделиться». Ссылка на этот запрос скопируется.",
+        "reason": "Сверьте черновик со статьёй. После подтверждения карточка появится в очереди «Первая линия»."
+      },
+      "operation": "history-share"
+    },
+    {
+      "id": "SM-187",
+      "split": "holdout",
+      "group": "gap",
+      "expected": {
+        "category": "search",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "search-history-actions"
+      },
+      "expected_note": "search-history-actions",
+      "selected_note": "search-history-actions",
+      "mvp": {
+        "status": 201,
+        "api_ms": 6675,
+        "attempts": [
+          {
+            "attempt": 1,
+            "status": "ok",
+            "latency_ms": 6672,
+            "input_tokens": 236,
+            "output_tokens": 96
+          }
+        ],
+        "action": "draft_reply",
+        "queue": "first_line",
+        "category": "search",
+        "source_note": "search-history-actions",
+        "draft": "В истории поиска откройте меню действий нужной строки. «Избранное» сохраняет запрос во вкладку избранного, «Поделиться» копирует ссылку, «Добавить в поиск» подставляет его вместо текущего. Для поиска по фрагменту запроса введите слова в поле фильтра истории.",
+        "reason": "Сверьте черновик со статьёй. После подтверждения карточка появится в очереди «Первая линия»."
+      },
+      "operation": null
+    },
+    {
+      "id": "SM-188",
+      "split": "holdout",
+      "group": "gap",
+      "expected": {
+        "category": "search",
+        "action": "draft_reply",
+        "queue": "first_line",
+        "source_note": "search-history-actions"
+      },
+      "expected_note": "search-history-actions",
+      "selected_note": null,
+      "mvp": {
+        "status": 201,
+        "api_ms": 28,
+        "attempts": [],
+        "action": "escalate",
+        "queue": "specialist",
+        "category": "search",
+        "source_note": null,
+        "draft": null,
+        "reason": "Уточните фрагмент текста запроса. Затем повторите разбор заявки."
+      },
+      "operation": "history-filter"
+    }
+  ]
+}

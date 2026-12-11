@@ -7,6 +7,7 @@ from pathlib import Path
 from urllib.parse import quote
 from uuid import uuid4
 
+from app.operation_pilot import plan_operation
 from app.triage import select_source
 from ml.models.baseline import GenerationError
 from ml.models.draft_details import draft_details
@@ -29,11 +30,12 @@ def source_for_api(source_id, title, url):
 
 
 class Store:
-    def __init__(self, path, generator, *, knowledge_timeout_ms=250, observe_knowledge=None):
+    def __init__(self, path, generator, *, knowledge_timeout_ms=250, observe_knowledge=None, operation_pilot=False):
         self.path = Path(path)
         self.generator = generator
         self.knowledge_timeout_ms = knowledge_timeout_ms
         self.observe_knowledge = observe_knowledge
+        self.operation_pilot = operation_pilot
 
     def connect(self):
         connection = sqlite3.connect(self.path)
@@ -95,9 +97,16 @@ class Store:
         if version == 0:
             db.execute("PRAGMA user_version = 1")
 
+    def route(self, ticket_text):
+        category, source_id = select_source(ticket_text)
+        operation = plan_operation(ticket_text, source_id) if self.operation_pilot else None
+        if operation is None:
+            return category, source_id, operation
+        return "search" if operation.source_id else category, operation.source_id, operation
+
     def add_analysis(self, ticket_text):
         analysis_id = str(uuid4())
-        category, source_id = select_source(ticket_text)
+        category, source_id, operation = self.route(ticket_text)
         lookup_status, source = self.knowledge.lookup(source_id) if source_id else ("not_found", None)
         draft = None
         if lookup_status == "timeout":
@@ -105,19 +114,25 @@ class Store:
             reason = "База знаний не ответила вовремя. Проверьте статью вручную и запишите следующий шаг."
         elif source is None:
             outcome = "escalate"
-            reason = "Подходящий источник не подтверждён. Укажите, что нужно уточнить специалисту."
+            reason = (operation.reason if operation and operation.reason else
+                      "Подходящий источник не подтверждён. Укажите, что нужно уточнить специалисту.")
         elif source["id"] in self.reference_sources:
-            draft = draft_details(ticket_text, source["id"], source["excerpt"]).excerpt
+            draft = (operation.draft if operation else
+                     draft_details(ticket_text, source["id"], source["excerpt"], prefer_documented=True).excerpt)
             outcome = "draft_reply"
             reason = "Сверьте инструкцию со статьёй. После подтверждения карточка появится в очереди «Первая линия»."
         else:
             try:
-                draft = self.generator.draft(analysis_id, ticket_text, source["id"], source["excerpt"])
+                if operation:
+                    draft = self.generator.draft(analysis_id, ticket_text, source["id"], source["excerpt"],
+                                                 approved_draft=operation.draft)
+                else:
+                    draft = self.generator.draft(analysis_id, ticket_text, source["id"], source["excerpt"])
             except GenerationError as error:
                 outcome = "manual_review"
                 reason = (
                     f"{MANUAL_REASONS[error.status]} Ссылка сохранена. Запишите следующий шаг. "
-                    "После подтверждения карточка останется на первой линии."
+                    "После подтверждения карточка появится в очереди «Ручной разбор»."
                 )
             else:
                 outcome = "draft_reply"

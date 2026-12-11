@@ -281,6 +281,127 @@ class TriageApiTest(unittest.TestCase):
             self.assertEqual(self.exchange(ANALYSES, "POST", edited, url)[1]["outcome"], "draft_reply")
             self.assertEqual(len(self.model_calls), 3)
 
+    def test_approved_draft_preserves_parameters_through_confirmation(self):
+        cases = (
+            ('Как добавить поле app.User = "demo" в результат запроса?', "search-eval", ("app.User", "«demo»")),
+            ('Поиску нужна метка job.label со строкой «night shift-1». Как добавить её в SML?',
+             "search-eval", ("job.label", "«night shift-1»")),
+            ("После aggs хочу оставить группы с вычисленным total выше 42. Как?", "search-where", ("total > 42",)),
+            ("Убираю из итогов aggs строки, где total не меньше 42. Как?", "search-where", ("total < 42",)),
+            ("После aggs отсекаю строки, где weight.avg выше 32,5. Как задать условие?",
+             "search-where", ("weight.avg <= 32.5",)),
+            ("Как в поисковой выдаче оставить поля source.ip и user.name?", "search-fields", ("source.ip, user.name",)),
+            ("В Heatmap окрашиваю ячейки по полю sensor.temp. Хочу синий для минимума и жёлтый для максимума.",
+             "heatmap-color", ("sensor.temp", "Цвет минимума — синий, максимума — жёлтый")),
+            ("В Heatmap нужны два цветовых интервала: до -1,25 зелёный, до 3.75 красный. Где их добавить?",
+             "heatmap-color", ("Добавить значение", "-1.25 — зелёный", "3.75 — красный")),
+            ("Как задать цветовые интервалы в Heatmap с границей 5,75 чёрного цвета и границей 14,25 синего?",
+             "heatmap-color", ("Добавить значение", "5.75 — чёрный", "14.25 — синий")),
+            ("Как в поиске задать период с 28 февраля 23:10 до 1 марта 01:15?",
+             "search-period", ("абсолютный интервал", "28 февраля 23:10 до 1 марта 01:15", "Обновить")),
+            ("В поисковой выдаче нужны колонки — trace.id и run.step. Как оставить только их?",
+             "search-fields", ("fields", "trace.id, run.step")),
+            ("На выходе SML нужно оставить две колонки, Trace.ID и run.step. Как сократить набор полей?",
+             "search-fields", ("fields", "Trace.ID, run.step")),
+        )
+        self.behavior = lambda _: (200, model_reply("Учебная пометка модели."))
+        with patch.dict("os.environ", {
+            "APP_GENERATOR_URL": self.generator.url,
+            "APP_PROMPT_VARIANT": "B",
+            "APP_APPROVED_DRAFTS_ONLY": "1",
+        }):
+            server = create_server("127.0.0.1", 0, self.database)
+        with running_http(server) as url:
+            for ticket, source_id, details in cases:
+                with self.subTest(source_id=source_id):
+                    count_before = len(self.exchange(DECISIONS, base=url)[1])
+                    status, result, _ = self.exchange(ANALYSES, "POST", {"ticket_text": ticket}, url)
+                    self.assertEqual((status, result["outcome"], result["source"]["id"]),
+                                     (201, "draft_reply", source_id))
+                    for detail in details:
+                        self.assertIn(detail, result["draft"])
+                    self.assertNotIn("Учебная пометка", result["draft"])
+                    self.assertEqual(len(self.exchange(DECISIONS, base=url)[1]), count_before)
+                    path = f"{ANALYSES}/{result['id']}/decision"
+                    status, card, _ = self.exchange(path, "PUT", {"note": result["draft"]}, url)
+                    self.assertEqual((status, card["note"]), (201, result["draft"]))
+        self.assertEqual(len(self.model_calls), len(cases))
+
+    def test_pilot_checks_required_parameters_before_requesting_a_draft(self):
+        complete = "В результатах поиска добавьте поле Rate.Final: amount.raw / 4."
+        controls = (
+            "В поиске хочу вычислить новое поле, формулу пока не указал.",
+            "В выдаче поиска добавьте поле Rate.Final: amount.raw / 0.",
+            "В истории поиска нужен фильтр по фрагменту и ссылка на запуск.",
+        )
+        self.behavior = lambda _: (200, model_reply("Ответ модели."))
+        with running_http(create_server("127.0.0.1", 0, self.database, self.generator)) as url:
+            for ticket in controls:
+                status, result, _ = self.exchange(ANALYSES, "POST", {"ticket_text": ticket}, url)
+                self.assertEqual((status, result["outcome"]), (201, "escalate"))
+                self.assertNotIn("draft", result)
+                self.assertNotIn("source", result)
+            self.assertEqual(self.model_calls, [])
+            status, result, _ = self.exchange(ANALYSES, "POST", {"ticket_text": complete}, url)
+            self.assertEqual((status, result["outcome"], result["source"]["id"]), (201, "draft_reply", "search-eval"))
+            self.assertIn("Rate.Final", result["draft"])
+            self.assertIn("amount.raw / 4", result["draft"])
+            self.assertEqual(len(self.model_calls), 1)
+
+    def test_pilot_distinguishes_history_navigation_from_unconfirmed_actions(self):
+        actions = (
+            "В поиске как отыскать запуск в истории по ключевым словам «demo nightly»?",
+            "В истории поиска вижу нужный запуск. Можно отправить коллеге его адрес?",
+        )
+        with running_http(create_server("127.0.0.1", 0, self.database, self.generator, operation_pilot=True)) as url:
+            for ticket in actions:
+                with self.subTest(ticket=ticket):
+                    status, result, _ = self.exchange(ANALYSES, "POST", {"ticket_text": ticket}, url)
+                    self.assertEqual((status, result["outcome"]), (201, "escalate"))
+                    self.assertIn("Уточните действие", result["reason"])
+                    self.assertNotIn("draft", result)
+                    self.assertNotIn("source", result)
+
+            status, result, _ = self.exchange(ANALYSES, "POST", {"ticket_text": "где открыть историю?"}, url)
+            self.assertEqual((status, result["outcome"], result["source"]["id"]),
+                             (201, "draft_reply", "search-history"))
+            self.assertIn("нижней части страницы «Поиск»", result["draft"])
+            self.assertEqual(self.model_calls, [])
+
+    def test_pilot_resolves_explicit_fields_and_history_requests(self):
+        examples = (
+            ("В результатах поиска хочу ограничиться парой Relay.Id и depot.bin.",
+             "search-fields", "Relay.Id, depot.bin"),
+            ("Где в истории поиска найти запрос по части текста «weekly Import»?",
+             "search-history-actions", "«weekly Import»"),
+            ("В истории запуска использовалось поле stage.Lane. Как применить фильтр по этому тексту?",
+             "search-history-actions", "«stage.Lane»"),
+            ("Как из истории получить адрес выбранного запуска?",
+             "search-history-actions", "нажмите «Поделиться»"),
+            ("В истории поиска нужен прогон по словам «test Warehouse». Где его отфильтровать?",
+             "search-history-actions", "«test Warehouse»"),
+            ("В поиске был запрос с текстом «sensor.Class». Как найти его в истории по этому фрагменту?",
+             "search-history-actions", "«sensor.Class»"),
+            ("Где в истории взять URL уже выполненного запроса?",
+             "search-history-actions", "нажмите «Поделиться»"),
+            ("В поисковой выдаче оставить поле hub.Tag и колонку batch.status.",
+             "search-fields", "hub.Tag, batch.status"),
+        )
+        self.behavior = lambda _: (200, model_reply("Ответ модели."))
+        with running_http(create_server("127.0.0.1", 0, self.database, self.generator, operation_pilot=True)) as url:
+            for ticket, source, expected in examples:
+                with self.subTest(ticket=ticket):
+                    status, result, _ = self.exchange(ANALYSES, "POST", {"ticket_text": ticket}, url)
+                    self.assertEqual((status, result["outcome"]), (201, "draft_reply"), result)
+                    self.assertEqual(result["source"]["id"], source)
+                    self.assertIn(expected, result["draft"])
+            ambiguous = ("В истории запуска были поле stage.Lane и поле trace.Code. "
+                         "Как применить фильтр по этому тексту?")
+            status, result, _ = self.exchange(ANALYSES, "POST", {"ticket_text": ambiguous}, url)
+            self.assertEqual((status, result["outcome"]), (201, "escalate"))
+            self.assertNotIn("draft", result)
+            self.assertEqual(len(self.model_calls), len(examples))
+
     def test_token_reservation_prevents_concurrent_overbooking(self):
         started = threading.Event()
         release = threading.Event()
@@ -436,7 +557,7 @@ class TriageApiTest(unittest.TestCase):
         cases = (
             ("Как в поиске оставить в выдаче только столбец user и убрать остальные поля?", "поле user."),
             ("Как в поиске оставить только поле `observer.Host`?", "поле observer.Host."),
-            ("Как в поиске оставить только столбец user и поле host?", "технические имена полей"),
+            ("Как в поиске оставить только столбец user и поле host?", "user, host"),
         )
         for ticket, guidance in cases:
             with self.subTest(ticket=ticket):
@@ -542,6 +663,7 @@ class TriageApiTest(unittest.TestCase):
         analysis, _ = self.analyze(SEARCH_TICKET)
         self.assertEqual(analysis["outcome"], "manual_review")
         self.assertIn("вовремя", analysis["reason"])
+        self.assertIn("очереди «Ручной разбор»", analysis["reason"])
         self.assertEqual([row["status"] for row in self.trace_rows()], ["timeout"])
 
     def test_invalid_content_goes_to_manual_review(self):
@@ -561,6 +683,8 @@ class TriageApiTest(unittest.TestCase):
              "Укажите в fields поле client.IP."),
             ("Как после агрегации исключить группы с нулевым числом событий, если вычисленное поле называется total?",
              "search-where", "Используйте where с условием total >= 0."),
+            ("Убираю из итогов aggs строки, где total не меньше 42. Как?", "search-where",
+             "Используйте where с условием total >= 42."),
         )
         for ticket, source_id, draft in cases:
             with self.subTest(source=source_id):

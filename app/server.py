@@ -31,7 +31,7 @@ DECISIONS_PATH = "/api/v1/decisions"
 DECISION_PATH = re.compile(r"/api/v1/analyses/([^/]+)/decision")
 MAX_BODY_SIZE = 64 * 1024
 MAX_TEXT_LENGTH = 4000
-KNOWLEDGE_PATH = ROOT / "data/knowledge/lab3.jsonl"
+KNOWLEDGE_PATH = ROOT / "data/knowledge/lab5.jsonl"
 LIMIT_MESSAGES = {
     "request_rate_limited": "Лимит разборов на минуту исчерпан. Повторите попытку позже.",
     "token_budget_exhausted": "Бюджет токенов модели на минуту исчерпан. Повторите попытку позже.",
@@ -235,7 +235,7 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(payload)
 
 
-def create_server(host, port, database, generator=None, *, knowledge_path=None):
+def create_server(host, port, database, generator=None, *, knowledge_path=None, operation_pilot=True):
     operator_token = None
     if password_path := os.environ.get("APP_OPERATOR_PASSWORD_FILE"):
         password = Path(password_path).read_text(encoding="utf-8").strip()
@@ -277,6 +277,7 @@ def create_server(host, port, database, generator=None, *, knowledge_path=None):
         database, generator,
         knowledge_timeout_ms=int(os.environ.get("APP_KNOWLEDGE_TIMEOUT_MS", "250")),
         observe_knowledge=telemetry.record_knowledge_lookup if telemetry else None,
+        operation_pilot=operation_pilot,
     )
     store.initialize(Path(knowledge_path or os.environ.get("APP_KNOWLEDGE_PATH", KNOWLEDGE_PATH)))
     server = ThreadingHTTPServer((host, port), Handler)
