@@ -1,0 +1,275 @@
+{
+  "started_utc": "2026-12-11T18:34:03.814349+00:00",
+  "initial_cards": 3,
+  "profiles": {
+    "without_qwen": {
+      "rungs": [
+        1,
+        4,
+        8,
+        9,
+        10
+      ],
+      "requests": [
+        {
+          "status": 201,
+          "ms": 20.7,
+          "outcome": "escalate",
+          "start_ms": 62026.1,
+          "end_ms": 62047.1,
+          "model_attempts": []
+        },
+        {
+          "status": 201,
+          "ms": 9.7,
+          "outcome": "escalate",
+          "start_ms": 62047.1,
+          "end_ms": 62057.2,
+          "model_attempts": []
+        },
+        {
+          "status": 201,
+          "ms": 7.2,
+          "outcome": "escalate",
+          "start_ms": 62057.2,
+          "end_ms": 62064.7,
+          "model_attempts": []
+        },
+        {
+          "status": 201,
+          "ms": 6.9,
+          "outcome": "escalate",
+          "start_ms": 62064.7,
+          "end_ms": 62072.0,
+          "model_attempts": []
+        },
+        {
+          "status": 201,
+          "ms": 8.1,
+          "outcome": "escalate",
+          "start_ms": 62072.0,
+          "end_ms": 62080.4,
+          "model_attempts": []
+        },
+        {
+          "status": 201,
+          "ms": 7.6,
+          "outcome": "escalate",
+          "start_ms": 62080.4,
+          "end_ms": 62088.5,
+          "model_attempts": []
+        },
+        {
+          "status": 201,
+          "ms": 6.4,
+          "outcome": "escalate",
+          "start_ms": 62088.5,
+          "end_ms": 62095.2,
+          "model_attempts": []
+        },
+        {
+          "status": 201,
+          "ms": 5.9,
+          "outcome": "escalate",
+          "start_ms": 62095.2,
+          "end_ms": 62101.5,
+          "model_attempts": []
+        },
+        {
+          "status": 429,
+          "ms": 1.9,
+          "retry_after_s": 60,
+          "code": "request_rate_limited",
+          "start_ms": 62101.5,
+          "end_ms": 62103.7,
+          "model_attempts": []
+        },
+        {
+          "status": 429,
+          "ms": 1.1,
+          "retry_after_s": 60,
+          "code": "request_rate_limited",
+          "start_ms": 62103.7,
+          "end_ms": 62105.1,
+          "model_attempts": []
+        }
+      ],
+      "queue_read": {
+        "status": 200,
+        "ms": 1.7
+      },
+      "health": {
+        "status": 200,
+        "ms": 1.1
+      }
+    },
+    "overlapping_qwen": {
+      "rungs": [
+        1,
+        2
+      ],
+      "requests": [
+        {
+          "status": 201,
+          "ms": 6465.0,
+          "outcome": "draft_reply",
+          "start_ms": 124027.3,
+          "end_ms": 130492.8,
+          "model_attempts": [
+            {
+              "attempt": 1,
+              "status": "ok",
+              "input_tokens": 207,
+              "output_tokens": 55,
+              "latency_ms": 6439
+            }
+          ]
+        },
+        {
+          "status": 429,
+          "ms": 6.0,
+          "retry_after_s": 60,
+          "code": "token_budget_exhausted",
+          "start_ms": 124278.8,
+          "end_ms": 124285.4,
+          "model_attempts": []
+        }
+      ],
+      "without_qwen_afterwards": {
+        "status": 201,
+        "ms": 7.1,
+        "outcome": "escalate",
+        "start_ms": 130493.1,
+        "end_ms": 130500.5,
+        "model_attempts": []
+      },
+      "queue_read": {
+        "status": 200,
+        "ms": 2.2
+      },
+      "health": {
+        "status": 200,
+        "ms": 1.4
+      }
+    },
+    "sequential_qwen": {
+      "rungs": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "requests": [
+        {
+          "status": 201,
+          "ms": 4991.9,
+          "outcome": "draft_reply",
+          "start_ms": 186041.5,
+          "end_ms": 191033.7,
+          "model_attempts": [
+            {
+              "attempt": 1,
+              "status": "ok",
+              "input_tokens": 207,
+              "output_tokens": 55,
+              "latency_ms": 4980
+            }
+          ]
+        },
+        {
+          "status": 201,
+          "ms": 4976.8,
+          "outcome": "draft_reply",
+          "start_ms": 191033.7,
+          "end_ms": 196010.8,
+          "model_attempts": [
+            {
+              "attempt": 1,
+              "status": "ok",
+              "input_tokens": 207,
+              "output_tokens": 55,
+              "latency_ms": 4964
+            }
+          ]
+        },
+        {
+          "status": 201,
+          "ms": 4935.5,
+          "outcome": "draft_reply",
+          "start_ms": 196010.9,
+          "end_ms": 200946.7,
+          "model_attempts": [
+            {
+              "attempt": 1,
+              "status": "ok",
+              "input_tokens": 207,
+              "output_tokens": 55,
+              "latency_ms": 4918
+            }
+          ]
+        },
+        {
+          "status": 201,
+          "ms": 5049.9,
+          "outcome": "draft_reply",
+          "start_ms": 200946.7,
+          "end_ms": 205996.9,
+          "model_attempts": [
+            {
+              "attempt": 1,
+              "status": "ok",
+              "input_tokens": 207,
+              "output_tokens": 55,
+              "latency_ms": 5042
+            }
+          ]
+        },
+        {
+          "status": 429,
+          "ms": 3.6,
+          "retry_after_s": 41,
+          "code": "token_budget_exhausted",
+          "start_ms": 205996.9,
+          "end_ms": 206000.9,
+          "model_attempts": []
+        }
+      ],
+      "without_qwen_afterwards": {
+        "status": 201,
+        "ms": 7.1,
+        "outcome": "escalate",
+        "start_ms": 206000.9,
+        "end_ms": 206008.3,
+        "model_attempts": []
+      },
+      "queue_read": {
+        "status": 200,
+        "ms": 2.1
+      },
+      "health": {
+        "status": 200,
+        "ms": 1.3
+      }
+    }
+  },
+  "recovery": {
+    "status": 201,
+    "ms": 5269.0,
+    "outcome": "draft_reply",
+    "start_ms": 248042.7,
+    "end_ms": 253312.1,
+    "model_attempts": [
+      {
+        "attempt": 1,
+        "status": "ok",
+        "input_tokens": 207,
+        "output_tokens": 55,
+        "latency_ms": 5257
+      }
+    ]
+  },
+  "cards_preserved": true,
+  "final_cards": 3,
+  "finished_utc": "2026-12-11T18:38:27.432975+00:00"
+}
