@@ -132,7 +132,7 @@ class Store:
                 outcome = "manual_review"
                 reason = (
                     f"{MANUAL_REASONS[error.status]} Ссылка сохранена. Запишите следующий шаг. "
-                    "После подтверждения карточка останется на первой линии."
+                    "После подтверждения карточка появится в очереди «Ручной разбор»."
                 )
             else:
                 outcome = "draft_reply"

@@ -235,7 +235,7 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(payload)
 
 
-def create_server(host, port, database, generator=None, *, knowledge_path=None, operation_pilot=False):
+def create_server(host, port, database, generator=None, *, knowledge_path=None, operation_pilot=True):
     operator_token = None
     if password_path := os.environ.get("APP_OPERATOR_PASSWORD_FILE"):
         password = Path(password_path).read_text(encoding="utf-8").strip()

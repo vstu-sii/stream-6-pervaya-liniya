@@ -4,7 +4,8 @@ import re
 from dataclasses import dataclass
 
 from app.triage import DASHBOARD, HISTORY, INCIDENT, OUTSIDE_OR_PRIVATE, SEARCH, SEARCH_RESULT, SOURCE_EXCLUSIONS
-from ml.models.ticket_parameters import F, FIELD, FIELDS, NUMBER, captures, names
+from ml.models.draft_details import SINGLE_FIELD
+from ml.models.ticket_parameters import F, FIELD, FIELDS, NUMBER, captures, names, parameterized_draft
 
 
 @dataclass(frozen=True)
@@ -20,6 +21,7 @@ FIELD_PAIR = FIELD_PAIR_PREFIX + FIELDS
 FIELD_LABEL = r"(?:пол[еяй]|колонк\w*|столбец|столбц\w*|атрибут\w*)"
 FIELD_INTRO = rf"\b(?:{FIELD_LABEL}|fields)\s*[:—]?\s+|\b(?:только|лишь)\s+(?:значени\w*\s+)?"
 FIELD_TOKEN = rf"[\x60«]?{FIELD}[\x60»]?"
+FIELD_COMMAND_GUIDANCE = r"\b(?:какая\s+команда|какую\s+команду|какой\s+командой|чем\s+оставить)\b"
 LABELED_FIELDS = (
     rf"(?:{FIELD_INTRO})({FIELD_TOKEN}(?:\s*(?:,\s*(?:и\s+)?|\bи\b\s*)"
     rf"(?:{FIELD_LABEL}\s+)?{FIELD_TOKEN}){{1,15}})(?=\s|$|[.,!?;])"
@@ -165,9 +167,9 @@ def plan_operation(ticket, current_source):
         explicit = [action for action, pattern in EXPLICIT.items() if re.search(pattern, text)]
         candidates = explicit or [action for action, pattern in SEARCH_ACTIONS.items() if re.search(pattern, text)]
         if not candidates:
-            if current_source in {"search-fields", "search-eval", "search-sort"}:
-                return OperationPlan("unknown", reason="Уточните, какую операцию нужно выполнить в поиске.")
-            return None
+            candidates = [action for action in SEARCH_ACTIONS if SOURCE_FOR[action] == current_source]
+            if not candidates:
+                return None
     if len(candidates) != 1:
         return OperationPlan("ambiguous", reason="Уточните одну операцию для этой заявки.")
     action = candidates[0]
@@ -178,6 +180,13 @@ def plan_operation(ticket, current_source):
     if action == "history-share":
         return OperationPlan(action, source, "В истории поиска откройте меню нужного запроса и нажмите «Поделиться». "
                                              "Ссылка на этот запрос скопируется.")
-    if draft := RENDER[action](ticket):
+    if current_source == source == "search-fields" and SINGLE_FIELD.search(ticket):
+        return None  # The existing single-field renderer also checks the generated field name.
+    draft = RENDER[action](ticket)
+    if draft is None and current_source == source and action in SEARCH_ACTIONS:
+        draft = parameterized_draft(ticket, source)
+    if draft:
         return OperationPlan(action, source, draft)
+    if current_source == source == "search-fields" and re.search(FIELD_COMMAND_GUIDANCE, text):
+        return None
     return report_missing(action)

@@ -335,7 +335,7 @@ class TriageApiTest(unittest.TestCase):
             "В истории поиска нужен фильтр по фрагменту и ссылка на запуск.",
         )
         self.behavior = lambda _: (200, model_reply("Ответ модели."))
-        with running_http(create_server("127.0.0.1", 0, self.database, self.generator, operation_pilot=True)) as url:
+        with running_http(create_server("127.0.0.1", 0, self.database, self.generator)) as url:
             for ticket in controls:
                 status, result, _ = self.exchange(ANALYSES, "POST", {"ticket_text": ticket}, url)
                 self.assertEqual((status, result["outcome"]), (201, "escalate"))
@@ -557,7 +557,7 @@ class TriageApiTest(unittest.TestCase):
         cases = (
             ("Как в поиске оставить в выдаче только столбец user и убрать остальные поля?", "поле user."),
             ("Как в поиске оставить только поле `observer.Host`?", "поле observer.Host."),
-            ("Как в поиске оставить только столбец user и поле host?", "технические имена полей"),
+            ("Как в поиске оставить только столбец user и поле host?", "user, host"),
         )
         for ticket, guidance in cases:
             with self.subTest(ticket=ticket):
@@ -663,6 +663,7 @@ class TriageApiTest(unittest.TestCase):
         analysis, _ = self.analyze(SEARCH_TICKET)
         self.assertEqual(analysis["outcome"], "manual_review")
         self.assertIn("вовремя", analysis["reason"])
+        self.assertIn("очереди «Ручной разбор»", analysis["reason"])
         self.assertEqual([row["status"] for row in self.trace_rows()], ["timeout"])
 
     def test_invalid_content_goes_to_manual_review(self):
