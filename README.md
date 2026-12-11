@@ -58,7 +58,9 @@
 
 ## Лабораторная № 5
 
-[Отчёт по качеству](docs/quality/final-quality-report.md) · [Исходный замер](docs/experiments/lab5-baseline-v2.md) · [Сравнение с пилотом](docs/experiments/lab5-operation-pilot-holdout-2.md)
+[Отчёт по качеству](docs/quality/final-quality-report.md) · [Финальные метрики AI](docs/ml-final-metrics.md) · [Воспроизведение AI-части](docs/ml-documentation.md) · [Ноутбук сравнения с пилотом](docs/experiments/lab5.ipynb)
+
+[Итоговая приёмка лабы № 5](docs/acceptance.md#итоговая-приёмка-лабы--5) · [Нарратив Demo Day](docs/demo-narrative.md)
 
 ## Локальный запуск
 
