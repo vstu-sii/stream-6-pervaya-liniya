@@ -60,7 +60,9 @@
 
 [Отчёт по качеству](docs/quality/final-quality-report.md) · [Финальные метрики AI](docs/ml-final-metrics.md) · [Воспроизведение AI-части](docs/ml-documentation.md) · [Ноутбук сравнения с пилотом](docs/experiments/lab5.ipynb)
 
-[Итоговая приёмка лабы № 5](docs/acceptance.md#итоговая-приёмка-лабы--5) · [Нарратив Demo Day](docs/demo-narrative.md)
+[Итоговая приёмка лабы № 5](docs/acceptance.md#итоговая-приёмка-лабы--5) · [Замер North Star](docs/north-star.md) · [Нарратив Demo Day](docs/demo-narrative.md)
+
+[Нагрузочный тест](docs/load-testing.md) · [Надёжность и доступность](docs/reliability.md)
 
 ## Локальный запуск
 
