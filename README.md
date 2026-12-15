@@ -70,7 +70,7 @@
 
 Для показа нужен вход под тестовым оператором. Очередь содержит только учебные заявки. Стенд работает через Tailscale Funnel, пока на компьютере запущены приложение и локальная Qwen. Проверка доступности открывается без входа и проверяет только приложение.
 
-[Презентация](docs/demo/presentation.pdf) · [Сценарий](docs/demo/scenario.md) · [Результаты прогона](docs/demo-run.md) · [План Б](docs/demo/plan-b.md)
+[Презентация](docs/demo/presentation.pdf) · [Видеодемонстрация](https://youtu.be/hosRSt_5WMo) · [Сценарий](docs/demo/scenario.md) · [Результаты прогона](docs/demo-run.md) · [План Б](docs/demo/plan-b.md)
 
 [Версия для показа](docs/demo-run.md#версия-для-показа) · [Демо-данные и сброс очереди](scripts/demo-seed/README.md) · [Три сценария](docs/demo/ai-cases.md) · [Прогон через API](docs/experiments/lab6.ipynb)
 
