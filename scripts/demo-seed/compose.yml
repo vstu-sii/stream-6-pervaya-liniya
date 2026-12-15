@@ -1,0 +1,10 @@
+name: pervaya-liniya-lab6-demo-staging
+
+services:
+  app:
+    environment:
+      APP_DB_PATH: /srv/data/demo-queue.sqlite3
+    ports: !override
+      - "127.0.0.1:${DEMO_STAGING_PORT:-18082}:8000"
+    volumes:
+      - ./scripts/demo-seed:/opt/demo-seed:ro

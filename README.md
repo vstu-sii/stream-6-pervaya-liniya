@@ -30,7 +30,7 @@
 
 ## Лабораторная № 3
 
-[Публичный MVP «Первая линия»](https://pervaya-liniya.tail05a295.ts.net/)
+[Публичный MVP «Первая линия»](https://pervaya-liniya.tail05a295.ts.net/) · По этому адресу сейчас работает [релиз для Demo Day](#demo-day).
 
 Рабочий сценарий связывает [форму](frontend/index.html), [API](api/openapi.yaml), [генератор черновика](ml/models/baseline.py) и [хранилище SQLite](database/schema.sql). Заявка появляется в очереди после подтверждения оператором. При правке текста нужен новый разбор. Кнопка «Не сохранять» возвращает к вводу.
 
@@ -63,6 +63,18 @@
 [Итоговая приёмка лабы № 5](docs/acceptance.md#итоговая-приёмка-лабы--5) · [Замер North Star](docs/north-star.md) · [Нарратив Demo Day](docs/demo-narrative.md)
 
 [Нагрузочный тест](docs/load-testing.md) · [Надёжность и доступность](docs/reliability.md)
+
+## Demo Day
+
+[Публичный стенд](https://pervaya-liniya.tail05a295.ts.net/) · [Проверка доступности](https://pervaya-liniya.tail05a295.ts.net/health) · [Релиз lab5-v1.0.0](https://github.com/vstu-sii/stream-6-pervaya-liniya/tree/lab5-v1.0.0) (`f0b31b1`)
+
+Для показа нужен вход под тестовым оператором. Очередь содержит только учебные заявки. Стенд работает через Tailscale Funnel, пока на компьютере запущены приложение и локальная Qwen. Проверка доступности открывается без входа и проверяет только приложение.
+
+[Презентация](docs/demo/presentation.pdf) · [Видеодемонстрация](https://youtu.be/hosRSt_5WMo) · [Сценарий](docs/demo/scenario.md) · [Результаты прогона](docs/demo-run.md) · [План Б](docs/demo/plan-b.md)
+
+[Версия для показа](docs/demo-run.md#версия-для-показа) · [Демо-данные и сброс очереди](scripts/demo-seed/README.md) · [Три сценария](docs/demo/ai-cases.md) · [Прогон через API](docs/experiments/lab6.ipynb)
+
+[Как работает помощник](docs/demo/ai-block.md) · [Метрики и ограничения](docs/demo/trust-block.md) · [Проверка защиты](docs/demo/redteam-check.md) · [Проверки релиза](docs/demo-run.md#quality-gates-на-версии-показа)
 
 ## Локальный запуск
 
